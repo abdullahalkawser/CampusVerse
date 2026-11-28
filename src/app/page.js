@@ -869,204 +869,12 @@ export default function Home() {
 
       {/* =================================================================
           HEADER / HERO SECTION (3D ANIMATED SHOWCASE + EXPANDED FEATURES)
+
+          
       ================================================================== */}
-      <section className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pt-24">
-        <div className="grid items-center gap-14 lg:grid-cols-12">
-          {/* LEFT COLUMN: WHY WE BUILT THIS & EXPANDED FEATURES */}
-          <motion.div
-            initial={{ opacity: 0, x: -35 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="lg:col-span-6"
-          >
-            {/* Team & University Pill */}
-            <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 backdrop-blur-xl">
-              <Sparkles size={14} className="text-cyan-400" />
-              <span>Team Byteslab · BUBT CSE 57 (Section 4)</span>
-            </div>
 
-            <h1 className="text-3xl font-black leading-[1.18] tracking-tight text-white sm:text-5xl">
-              কেন আমরা{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-                CampusVerse
-              </span>{" "}
-              সফটওয়্যারটি তৈরি করেছি?
-            </h1>
+   
 
-            <p className="mt-5 text-sm leading-8 text-slate-300 sm:text-base">
-              বিশ্ববিদ্যালয় জীবনে শিক্ষার্থীদের প্রতিদিনের একাডেমিক পড়াশোনা, ক্যাম্পাস তথ্য, নোট সংগ্রহ, খরচ ব্যবস্থাপনা এবং ক্যারিয়ার প্রস্তুতি—সবকিছু ভিন্ন ভিন্ন জায়গায় ছড়িয়ে থাকায় অনেক সময় নষ্ট হয়।{" "}
-              <span className="font-semibold text-cyan-300">
-                “Turning Ideas into Impact”
-              </span>{" "}
-              লক্ষ্য নিয়ে আমরা এমন একটি অল-ইন-ওয়ান AI স্টুডেন্ট ইকোসিস্টেম তৈরি করেছি, যেখানে একটি প্ল্যাটফর্মেই ক্যাম্পাস লাইফ থেকে শুরু করে জব প্রিপারেশন পর্যন্ত সব সমাধান মিলবে।
-            </p>
-
-            {/* WHAT WE HAVE DONE / BUILT HIGHLIGHTS */}
-            <div className="mt-7 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-2xl sm:p-6">
-              <div className="mb-4 flex items-center justify-between gap-2">
-                <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-300">
-                  <Cpu size={16} /> এই সফটওয়্যারে যা যা করা হয়েছে
-                </span>
-                <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-0.5 text-[10px] font-bold text-cyan-300">
-                  6 CORE HIGHLIGHTS
-                </span>
-              </div>
-
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                {heroHighlights.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.title}
-                      className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3 transition hover:border-cyan-400/25 hover:bg-white/[0.05]"
-                    >
-                      <Icon size={18} className={`mt-0.5 shrink-0 ${item.accent}`} />
-                      <div>
-                        <p className="text-xs font-bold text-white">{item.title}</p>
-                        <p className="mt-0.5 text-[11px] leading-5 text-slate-400">{item.desc}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* ACTION BUTTONS */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => goTo("features-section")}
-                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-[1.02] hover:from-cyan-400 hover:to-blue-500"
-              >
-                সব ফিচার দেখুন <ArrowRight size={17} />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => goTo("roadmap-section")}
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.05] px-6 py-3.5 text-sm font-bold text-slate-200 backdrop-blur-xl transition hover:border-white/30 hover:bg-white/10"
-              >
-                ডেভেলপমেন্ট রোডম্যাপ
-              </button>
-            </div>
-          </motion.div>
-
-          {/* RIGHT COLUMN: 3D ORBITAL RINGS, FLOATING BADGES & FULL SHOWCASE IMAGE */}
-          <motion.div
-            initial={{ opacity: 0, x: 35 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="lg:col-span-6"
-          >
-            <div className="relative mx-auto max-w-2xl py-6 [perspective:1400px]">
-              {/* Ambient Glow & Rotating 3D Aura Rings Behind Image */}
-              <div className="pointer-events-none absolute -inset-5 rounded-[40px] bg-gradient-to-r from-cyan-500/25 via-blue-600/20 to-purple-600/25 blur-2xl" />
-
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-                className="pointer-events-none absolute -inset-6 hidden rounded-[44px] border border-dashed border-cyan-400/20 sm:block"
-              />
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 38, repeat: Infinity, ease: "linear" }}
-                className="pointer-events-none absolute -inset-10 hidden rounded-[52px] border border-purple-400/15 sm:block"
-              />
-
-              {/* 3D Floating & Interactive Tilt Container */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                whileHover={{
-                  rotateY: -6,
-                  rotateX: 5,
-                  scale: 1.015,
-                  transition: { duration: 0.35 }
-                }}
-                style={{ transformStyle: "preserve-3d" }}
-                className="relative overflow-hidden rounded-[28px] border border-cyan-400/35 bg-[#0d1527]/95 p-2.5 shadow-[0_30px_80px_-15px_rgba(6,182,212,0.4)] backdrop-blur-2xl"
-              >
-                {/* Top Browser/Showcase Header Bar */}
-                <div className="mb-2.5 flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-                  </div>
-                  <span className="text-[11px] font-bold tracking-wider text-cyan-300">
-                    TEAM BYTESLAB · SOFTWARE SHOWCASE
-                  </span>
-                  <motion.span
-                    animate={{ opacity: [0.65, 1, 0.65] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="rounded-md bg-cyan-500/20 px-2 py-0.5 text-[10px] font-semibold text-cyan-200"
-                  >
-                    LIVE VISION
-                  </motion.span>
-                </div>
-
-                {/* Main Showcase Image (object-contain ensures full image without cropping) */}
-                <div className="relative overflow-hidden rounded-2xl bg-[#070d1a]">
-                  <img
-                    src="/1.png"
-                    alt="Team Byteslab - Software Showcase Team (BUBT CSE 57 Section 4)"
-                    className="block h-auto w-full object-contain transition duration-500 hover:scale-[1.02]"
-                  />
-
-                  {/* Subtle Bottom Gradient Overlay */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070b16]/75 via-transparent to-transparent" />
-                </div>
-
-                {/* Image Bottom Caption Strip */}
-                <div className="mt-2.5 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-center">
-                  <motion.div whileHover={{ y: -2 }} className="transition">
-                    <div className="text-xs font-black text-emerald-400">PLAN</div>
-                    <div className="text-[11px] text-slate-400">Project Strategy</div>
-                  </motion.div>
-                  <motion.div whileHover={{ y: -2 }} className="border-x border-white/10 transition">
-                    <div className="text-xs font-black text-cyan-400">BUILD</div>
-                    <div className="text-[11px] text-slate-400">Full-Stack & AI</div>
-                  </motion.div>
-                  <motion.div whileHover={{ y: -2 }} className="transition">
-                    <div className="text-xs font-black text-purple-400">INNOVATE</div>
-                    <div className="text-[11px] text-slate-400">UI/UX & System</div>
-                  </motion.div>
-                </div>
-              </motion.div>
-
-              {/* Floating 3D Badge (Top Right) */}
-              <motion.div
-                animate={{ y: [0, 8, 0], rotate: [-1, 1.5, -1] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -right-3 top-1 hidden rounded-2xl border border-purple-400/35 bg-[#111a30]/95 px-4 py-2.5 shadow-xl backdrop-blur-xl sm:flex sm:items-center sm:gap-2.5"
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 text-white">
-                  <ShieldCheck size={16} />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold text-white">23+ AI Modules</div>
-                  <div className="text-[10px] text-cyan-300">Built for Students</div>
-                </div>
-              </motion.div>
-
-              {/* Floating 3D Badge (Bottom Left) */}
-              <motion.div
-                animate={{ y: [0, -8, 0], rotate: [1, -1.5, 1] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-1 -left-3 hidden rounded-2xl border border-cyan-400/35 bg-[#111a30]/95 px-4 py-2.5 shadow-xl backdrop-blur-xl sm:flex sm:items-center sm:gap-2.5"
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 text-white">
-                  <BrainCircuit size={16} />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold text-white">BUBT CSE 57 · Sec 4</div>
-                  <div className="text-[10px] text-emerald-300">Smart Campus Vision</div>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* =================================================================
           CATEGORY OVERVIEW CARDS
@@ -1382,3 +1190,202 @@ export default function Home() {
     </main>
   );
 }
+
+
+      //    <section className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pt-24">
+      //   <div className="grid items-center gap-14 lg:grid-cols-12">
+      //     {/* LEFT COLUMN: WHY WE BUILT THIS & EXPANDED FEATURES */}
+      //     <motion.div
+      //       initial={{ opacity: 0, x: -35 }}
+      //       animate={{ opacity: 1, x: 0 }}
+      //       transition={{ duration: 0.65, ease: "easeOut" }}
+      //       className="lg:col-span-6"
+      //     >
+      //       {/* Team & University Pill */}
+      //       <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 backdrop-blur-xl">
+      //         <Sparkles size={14} className="text-cyan-400" />
+      //         <span>Team Byteslab · BUBT CSE 57 (Section 4)</span>
+      //       </div>
+
+      //       <h1 className="text-3xl font-black leading-[1.18] tracking-tight text-white sm:text-5xl">
+      //         কেন আমরা{" "}
+      //         <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+      //           CampusVerse
+      //         </span>{" "}
+      //         সফটওয়্যারটি তৈরি করেছি?
+      //       </h1>
+
+      //       <p className="mt-5 text-sm leading-8 text-slate-300 sm:text-base">
+      //         বিশ্ববিদ্যালয় জীবনে শিক্ষার্থীদের প্রতিদিনের একাডেমিক পড়াশোনা, ক্যাম্পাস তথ্য, নোট সংগ্রহ, খরচ ব্যবস্থাপনা এবং ক্যারিয়ার প্রস্তুতি—সবকিছু ভিন্ন ভিন্ন জায়গায় ছড়িয়ে থাকায় অনেক সময় নষ্ট হয়।{" "}
+      //         <span className="font-semibold text-cyan-300">
+      //           “Turning Ideas into Impact”
+      //         </span>{" "}
+      //         লক্ষ্য নিয়ে আমরা এমন একটি অল-ইন-ওয়ান AI স্টুডেন্ট ইকোসিস্টেম তৈরি করেছি, যেখানে একটি প্ল্যাটফর্মেই ক্যাম্পাস লাইফ থেকে শুরু করে জব প্রিপারেশন পর্যন্ত সব সমাধান মিলবে।
+      //       </p>
+
+      //       {/* WHAT WE HAVE DONE / BUILT HIGHLIGHTS */}
+      //       <div className="mt-7 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-2xl sm:p-6">
+      //         <div className="mb-4 flex items-center justify-between gap-2">
+      //           <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-300">
+      //             <Cpu size={16} /> এই সফটওয়্যারে যা যা করা হয়েছে
+      //           </span>
+      //           <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-0.5 text-[10px] font-bold text-cyan-300">
+      //             6 CORE HIGHLIGHTS
+      //           </span>
+      //         </div>
+
+      //         <div className="grid gap-3.5 sm:grid-cols-2">
+      //           {heroHighlights.map((item) => {
+      //             const Icon = item.icon;
+      //             return (
+      //               <div
+      //                 key={item.title}
+      //                 className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3 transition hover:border-cyan-400/25 hover:bg-white/[0.05]"
+      //               >
+      //                 <Icon size={18} className={`mt-0.5 shrink-0 ${item.accent}`} />
+      //                 <div>
+      //                   <p className="text-xs font-bold text-white">{item.title}</p>
+      //                   <p className="mt-0.5 text-[11px] leading-5 text-slate-400">{item.desc}</p>
+      //                 </div>
+      //               </div>
+      //             );
+      //           })}
+      //         </div>
+      //       </div>
+
+      //       {/* ACTION BUTTONS */}
+      //       <div className="mt-8 flex flex-wrap items-center gap-4">
+      //         <button
+      //           type="button"
+      //           onClick={() => goTo("features-section")}
+      //           className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-[1.02] hover:from-cyan-400 hover:to-blue-500"
+      //         >
+      //           সব ফিচার দেখুন <ArrowRight size={17} />
+      //         </button>
+
+      //         <button
+      //           type="button"
+      //           onClick={() => goTo("roadmap-section")}
+      //           className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.05] px-6 py-3.5 text-sm font-bold text-slate-200 backdrop-blur-xl transition hover:border-white/30 hover:bg-white/10"
+      //         >
+      //           ডেভেলপমেন্ট রোডম্যাপ
+      //         </button>
+      //       </div>
+      //     </motion.div>
+
+      //     {/* RIGHT COLUMN: 3D ORBITAL RINGS, FLOATING BADGES & FULL SHOWCASE IMAGE */}
+      //     <motion.div
+      //       initial={{ opacity: 0, x: 35 }}
+      //       animate={{ opacity: 1, x: 0 }}
+      //       transition={{ duration: 0.7, ease: "easeOut" }}
+      //       className="lg:col-span-6"
+      //     >
+      //       <div className="relative mx-auto max-w-2xl py-6 [perspective:1400px]">
+      //         {/* Ambient Glow & Rotating 3D Aura Rings Behind Image */}
+      //         <div className="pointer-events-none absolute -inset-5 rounded-[40px] bg-gradient-to-r from-cyan-500/25 via-blue-600/20 to-purple-600/25 blur-2xl" />
+
+      //         <motion.div
+      //           animate={{ rotate: 360 }}
+      //           transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+      //           className="pointer-events-none absolute -inset-6 hidden rounded-[44px] border border-dashed border-cyan-400/20 sm:block"
+      //         />
+      //         <motion.div
+      //           animate={{ rotate: -360 }}
+      //           transition={{ duration: 38, repeat: Infinity, ease: "linear" }}
+      //           className="pointer-events-none absolute -inset-10 hidden rounded-[52px] border border-purple-400/15 sm:block"
+      //         />
+
+      //         {/* 3D Floating & Interactive Tilt Container */}
+      //         <motion.div
+      //           animate={{ y: [0, -10, 0] }}
+      //           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      //           whileHover={{
+      //             rotateY: -6,
+      //             rotateX: 5,
+      //             scale: 1.015,
+      //             transition: { duration: 0.35 }
+      //           }}
+      //           style={{ transformStyle: "preserve-3d" }}
+      //           className="relative overflow-hidden rounded-[28px] border border-cyan-400/35 bg-[#0d1527]/95 p-2.5 shadow-[0_30px_80px_-15px_rgba(6,182,212,0.4)] backdrop-blur-2xl"
+      //         >
+      //           {/* Top Browser/Showcase Header Bar */}
+      //           <div className="mb-2.5 flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2">
+      //             <div className="flex items-center gap-1.5">
+      //               <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+      //               <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+      //               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+      //             </div>
+      //             <span className="text-[11px] font-bold tracking-wider text-cyan-300">
+      //               TEAM BYTESLAB · SOFTWARE SHOWCASE
+      //             </span>
+      //             <motion.span
+      //               animate={{ opacity: [0.65, 1, 0.65] }}
+      //               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+      //               className="rounded-md bg-cyan-500/20 px-2 py-0.5 text-[10px] font-semibold text-cyan-200"
+      //             >
+      //               LIVE VISION
+      //             </motion.span>
+      //           </div>
+
+      //           {/* Main Showcase Image (object-contain ensures full image without cropping) */}
+      //           <div className="relative overflow-hidden rounded-2xl bg-[#070d1a]">
+      //             <img
+      //               src="/1.png"
+      //               alt="Team Byteslab - Software Showcase Team (BUBT CSE 57 Section 4)"
+      //               className="block h-auto w-full object-contain transition duration-500 hover:scale-[1.02]"
+      //             />
+
+      //             {/* Subtle Bottom Gradient Overlay */}
+      //             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070b16]/75 via-transparent to-transparent" />
+      //           </div>
+
+      //           {/* Image Bottom Caption Strip */}
+      //           <div className="mt-2.5 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-center">
+      //             <motion.div whileHover={{ y: -2 }} className="transition">
+      //               <div className="text-xs font-black text-emerald-400">PLAN</div>
+      //               <div className="text-[11px] text-slate-400">Project Strategy</div>
+      //             </motion.div>
+      //             <motion.div whileHover={{ y: -2 }} className="border-x border-white/10 transition">
+      //               <div className="text-xs font-black text-cyan-400">BUILD</div>
+      //               <div className="text-[11px] text-slate-400">Full-Stack & AI</div>
+      //             </motion.div>
+      //             <motion.div whileHover={{ y: -2 }} className="transition">
+      //               <div className="text-xs font-black text-purple-400">INNOVATE</div>
+      //               <div className="text-[11px] text-slate-400">UI/UX & System</div>
+      //             </motion.div>
+      //           </div>
+      //         </motion.div>
+
+      //         {/* Floating 3D Badge (Top Right) */}
+      //         <motion.div
+      //           animate={{ y: [0, 8, 0], rotate: [-1, 1.5, -1] }}
+      //           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      //           className="absolute -right-3 top-1 hidden rounded-2xl border border-purple-400/35 bg-[#111a30]/95 px-4 py-2.5 shadow-xl backdrop-blur-xl sm:flex sm:items-center sm:gap-2.5"
+      //         >
+      //           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 text-white">
+      //             <ShieldCheck size={16} />
+      //           </div>
+      //           <div>
+      //             <div className="text-[11px] font-bold text-white">23+ AI Modules</div>
+      //             <div className="text-[10px] text-cyan-300">Built for Students</div>
+      //           </div>
+      //         </motion.div>
+
+      //         {/* Floating 3D Badge (Bottom Left) */}
+      //         <motion.div
+      //           animate={{ y: [0, -8, 0], rotate: [1, -1.5, 1] }}
+      //           transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+      //           className="absolute -bottom-1 -left-3 hidden rounded-2xl border border-cyan-400/35 bg-[#111a30]/95 px-4 py-2.5 shadow-xl backdrop-blur-xl sm:flex sm:items-center sm:gap-2.5"
+      //         >
+      //           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 text-white">
+      //             <BrainCircuit size={16} />
+      //           </div>
+      //           <div>
+      //             <div className="text-[11px] font-bold text-white">BUBT CSE 57 · Sec 4</div>
+      //             <div className="text-[10px] text-emerald-300">Smart Campus Vision</div>
+      //           </div>
+      //         </motion.div>
+      //       </div>
+      //     </motion.div>
+      //   </div>
+      // </section>
