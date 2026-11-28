@@ -9,7 +9,7 @@ import {
   Sparkles,
   Wallet,
 } from "lucide-react";
-// import CampusIQView from "@/components/modules/campus-iq/ampusIQView";
+import CampusIQView from "@/components/modules/campus-iq/ampusIQView";
 import PocketCampusView from "@/components/modules/pocket-campus/PocketCampusView";
 import FindItAIView from "@/components/modules/find-it/FindItAIView";
 
@@ -166,7 +166,7 @@ function Page() {
 
         {/* Active Module Details View */}
         <section>
-          {/* {activeModule === "campus-iq" && <CampusIQView notify={notify} />} */}
+          {activeModule === "campus-iq" && <CampusIQView notify={notify} />}
           {activeModule === "pocket-campus" && <PocketCampusView notify={notify} />}
           {activeModule === "find-it" && <FindItAIView notify={notify} />}
 
