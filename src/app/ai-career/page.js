@@ -132,8 +132,7 @@ export default function CareerHubPage() {
         {/* Active Module Details View */}
         <section>
           {activeModule === "career-path" && <CareerPathView notify={notify} />}
-          {activeModule === "exchange-skills" && <ExchangeSkillsView notify={notify} />}
-          {activeModule === "portfolio" && <PortfolioView notify={notify} />}
+
           {activeModule === "practice-interviews" && <PracticeInterviewsView notify={notify} />}
           {activeModule === "projects" && <ProjectsHubView notify={notify} />}
         </section>

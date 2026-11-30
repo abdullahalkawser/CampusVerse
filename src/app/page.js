@@ -872,10 +872,10 @@ export default function Home() {
 
           
       ================================================================== */}
-            //    <section className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pt-24">
-      //   <div className="grid items-center gap-14 lg:grid-cols-12">
-      //     {/* LEFT COLUMN: WHY WE BUILT THIS & EXPANDED FEATURES */}
-      //     <motion.div
+              <section className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pt-24">
+        <div className="grid items-center gap-14 lg:grid-cols-12">
+           {/* LEFT COLUMN: WHY WE BUILT THIS & EXPANDED FEATURES */}
+         <motion.div
             initial={{ opacity: 0, x: -35 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.65, ease: "easeOut" }}
