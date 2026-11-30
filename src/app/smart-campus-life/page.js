@@ -12,6 +12,7 @@ import {
 import CampusIQView from "@/components/modules/campus-iq/ampusIQView";
 import PocketCampusView from "@/components/modules/pocket-campus/PocketCampusView";
 import FindItAIView from "@/components/modules/find-it/FindItAIView";
+import Hostel from "@/components/modules/hostel/hostelFiinder";
 
 
 // 4th module placeholder view (jodi alada file thake, tahole direct import kore nite parbe)
@@ -68,7 +69,7 @@ const MODULES = [
   },
   {
     id: "pocket-campus",
-    label: "PocketCampus",
+    label: "Expense & Bill Split",
     subtitle: "Expense & Bill Split",
     icon: Wallet,
     badgeClass: "text-amber-300 bg-amber-500/15 border-amber-400/30",
@@ -76,14 +77,14 @@ const MODULES = [
   },
   {
     id: "find-it",
-    label: "FindIt AI",
+    label: "Lost & Found Hub",
     subtitle: "Lost & Found Hub",
     icon: ScanSearch,
     badgeClass: "text-fuchsia-300 bg-fuchsia-500/15 border-fuchsia-400/30",
     activeNavClass: "bg-fuchsia-500 text-white border-fuchsia-300",
   },
   {
-    id: "campus-housing",
+    id: "listing-form",
     label: "Hostel & Transit",
     subtitle: "Seats & Shuttle Routes",
     icon: GraduationCap,
@@ -166,8 +167,9 @@ function Page() {
 
         {/* Active Module Details View */}
         <section>
-          {activeModule === "campus-iq" && <CampusIQView notify={notify} />}
+          {/* {activeModule === "campus-iq" && <CampusIQView notify={notify} />} */}
           {activeModule === "pocket-campus" && <PocketCampusView notify={notify} />}
+          {activeModule === "listing-form" && <Hostel notify={notify} />}
           {activeModule === "find-it" && <FindItAIView notify={notify} />}
 
         </section>
