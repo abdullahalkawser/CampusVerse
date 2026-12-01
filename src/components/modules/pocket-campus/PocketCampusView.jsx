@@ -78,6 +78,20 @@ import {
 // ============================================================================
 
 const STORAGE_KEY = "spendwise_bd_student_v1";
+const ANCHOR_DATE = "2026-12-01";
+
+const shiftISODate = (baseISO, deltaDays = 0) => {
+  const [y, m, d] = (baseISO || ANCHOR_DATE).split("-").map(Number);
+  const dt = new Date(Date.UTC(y || 2026, (m || 12) - 1, (d || 1) - Number(deltaDays || 0)));
+  const year = dt.getUTCFullYear();
+  const month = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(dt.getUTCDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+const todayISO = (refDate = ANCHOR_DATE) => shiftISODate(refDate, 0);
+
+const daysAgoISO = (days, refDate = ANCHOR_DATE) => shiftISODate(refDate, days);
 
 const DEFAULT_CATEGORIES = [
   { id: "c1", name: "Food & Dining", type: "Expense", color: "#38bdf8", icon: "Utensils" },
@@ -106,13 +120,6 @@ const INITIAL_WALLETS = [
   { id: "w_bank", name: "Student Bank Account", type: "Bank", balance: 18500, color: "#38bdf8" }
 ];
 
-const todayISO = () => new Date().toISOString().split("T")[0];
-const daysAgoISO = (days) => {
-  const d = new Date();
-  d.setDate(d.getDate() - days);
-  return d.toISOString().split("T")[0];
-};
-
 const INITIAL_TRANSACTIONS = [
   {
     id: "TXN-1001",
@@ -120,7 +127,7 @@ const INITIAL_TRANSACTIONS = [
     title: "Web & React Project Milestone",
     amount: 18000,
     category: "Freelance / Coding",
-    date: daysAgoISO(12),
+    date: ANCHOR_DATE,
     time: "14:20",
     paymentMethod: "bKash",
     walletId: "w_bkash",
@@ -136,7 +143,7 @@ const INITIAL_TRANSACTIONS = [
     title: "Monthly Family Allowance",
     amount: 12000,
     category: "Family Allowance",
-    date: daysAgoISO(6),
+    date: "2026-11-30",
     time: "10:05",
     paymentMethod: "Bank",
     walletId: "w_bank",
@@ -152,7 +159,7 @@ const INITIAL_TRANSACTIONS = [
     title: "Semester Registration & Lab Fee",
     amount: 6500,
     category: "Semester Fee",
-    date: daysAgoISO(9),
+    date: "2026-11-29",
     time: "11:30",
     paymentMethod: "Bank",
     walletId: "w_bank",
@@ -170,7 +177,7 @@ const INITIAL_TRANSACTIONS = [
     title: "CNG & Bus Commute to Campus",
     amount: 320,
     category: "Bus / Rickshaw / CNG",
-    date: daysAgoISO(2),
+    date: ANCHOR_DATE,
     time: "08:15",
     paymentMethod: "Cash",
     walletId: "w_cash",
@@ -188,7 +195,7 @@ const INITIAL_TRANSACTIONS = [
     title: "Mess Weekly Bazar (Rice, Chicken, Veg)",
     amount: 2450,
     category: "Mess Bazar",
-    date: daysAgoISO(3),
+    date: "2026-11-28",
     time: "18:45",
     paymentMethod: "Nagad",
     walletId: "w_nagad",
@@ -204,7 +211,7 @@ const INITIAL_TRANSACTIONS = [
     title: "Discrete Math & Linear Algebra Notes",
     amount: 480,
     category: "Photocopy & Printing",
-    date: daysAgoISO(1),
+    date: "2026-11-27",
     time: "15:10",
     paymentMethod: "bKash",
     walletId: "w_bkash",
@@ -222,7 +229,7 @@ const INITIAL_TRANSACTIONS = [
     title: "Campus Cafeteria Lunch & Coffee",
     amount: 210,
     category: "Food & Dining",
-    date: todayISO(),
+    date: "2026-11-30",
     time: "13:15",
     paymentMethod: "Cash",
     walletId: "w_cash",
@@ -240,7 +247,7 @@ const INITIAL_TRANSACTIONS = [
     title: "Mobile Data & Cloud Hosting Pack",
     amount: 599,
     category: "Mobile & Internet",
-    date: todayISO(),
+    date: "2026-11-26",
     time: "09:40",
     paymentMethod: "bKash",
     walletId: "w_bkash",
@@ -256,7 +263,7 @@ const INITIAL_TRANSACTIONS = [
 
 const INITIAL_MESS_STATE = {
   messName: "Rupnagar Tech & Scholars Mess",
-  month: "November 2026",
+  month: "December 2026",
   gasBill: 1200,
   electricityBill: 1850,
   wifiBill: 1000,
@@ -268,9 +275,9 @@ const INITIAL_MESS_STATE = {
     { id: "m4", name: "Piyash Kormokar", role: "Member", contribution: 3000, breakfast: 14, lunch: 18, dinner: 17, guestMeals: 1 }
   ],
   bazarEntries: [
-    { id: "bz1", date: daysAgoISO(7), item: "Miniket Rice (25kg) & Lentils", category: "Grocery", amount: 2150, paidBy: "Abdullah Al Kawser" },
-    { id: "bz2", date: daysAgoISO(3), item: "Broiler Chicken, Fish & Seasonal Vegetables", category: "Daily Bazar", amount: 2450, paidBy: "Emon Islam" },
-    { id: "bz3", date: daysAgoISO(1), item: "Cooking Oil, Spices & Eggs", category: "Grocery", amount: 1320, paidBy: "Faysal Islam Tamim" }
+    { id: "bz1", date: "2026-11-27", item: "Miniket Rice (25kg) & Lentils", category: "Grocery", amount: 2150, paidBy: "Abdullah Al Kawser" },
+    { id: "bz2", date: "2026-11-29", item: "Broiler Chicken, Fish & Seasonal Vegetables", category: "Daily Bazar", amount: 2450, paidBy: "Emon Islam" },
+    { id: "bz3", date: "2026-11-30", item: "Cooking Oil, Spices & Eggs", category: "Grocery", amount: 1320, paidBy: "Faysal Islam Tamim" }
   ]
 };
 
@@ -279,13 +286,13 @@ const INITIAL_BILLS = [
     id: "bill1",
     title: "Team Project Hosting & Domain",
     totalAmount: 2400,
-    splitMode: "equal", // equal | custom | percentage | individual
+    splitMode: "equal",
     paidBy: "Abdullah Al Kawser",
     participants: ["Abdullah Al Kawser", "Emon Islam", "Faysal Islam Tamim", "Piyash Kormokar"],
     customAmounts: { "Abdullah Al Kawser": 600, "Emon Islam": 600, "Faysal Islam Tamim": 600, "Piyash Kormokar": 600 },
     percentages: { "Abdullah Al Kawser": 25, "Emon Islam": 25, "Faysal Islam Tamim": 25, "Piyash Kormokar": 25 },
     settledMap: { "Abdullah Al Kawser": true, "Emon Islam": false, "Faysal Islam Tamim": true, "Piyash Kormokar": false },
-    date: daysAgoISO(4)
+    date: "2026-11-28"
   },
   {
     id: "bill2",
@@ -294,10 +301,10 @@ const INITIAL_BILLS = [
     splitMode: "equal",
     paidBy: "Emon Islam",
     participants: ["Abdullah Al Kawser", "Emon Islam", "Faysal Islam Tamim", "Piyash Kormokar"],
-    customAmounts: { "Abdullah Al Kawser": 400, "Emon Islam": 400, "Faysal Islam Tamim": 400, "Paysal Kormokar": 400 },
+    customAmounts: { "Abdullah Al Kawser": 400, "Emon Islam": 400, "Faysal Islam Tamim": 400, "Piyash Kormokar": 400 },
     percentages: { "Abdullah Al Kawser": 25, "Emon Islam": 25, "Faysal Islam Tamim": 25, "Piyash Kormokar": 25 },
     settledMap: { "Abdullah Al Kawser": true, "Emon Islam": true, "Faysal Islam Tamim": false, "Piyash Kormokar": true },
-    date: daysAgoISO(2)
+    date: "2026-11-30"
   }
 ];
 
@@ -309,14 +316,14 @@ const INITIAL_GOALS = [
 ];
 
 const INITIAL_DEBTS = [
-  { id: "d1", direction: "Lent", person: "Raiyan", amount: 1200, dueDate: daysAgoISO(-5), settled: false, note: "Book & lab print advance" },
-  { id: "d2", direction: "Borrowed", person: "Sahitto", amount: 800, dueDate: daysAgoISO(-3), settled: false, note: "Emergency rickshaw & snacks" }
+  { id: "d1", direction: "Lent", person: "Raiyan", amount: 1200, dueDate: "2026-12-08", settled: false, note: "Book & lab print advance" },
+  { id: "d2", direction: "Borrowed", person: "Sahitto", amount: 800, dueDate: "2026-12-06", settled: false, note: "Emergency rickshaw & snacks" }
 ];
 
 const INITIAL_SUBSCRIPTIONS = [
-  { id: "s1", name: "GitHub Copilot / Cloud AI", amount: 1100, cycle: "Monthly", nextBilling: daysAgoISO(-10), active: true },
-  { id: "s2", name: "Spotify Student", amount: 199, cycle: "Monthly", nextBilling: daysAgoISO(-4), active: true },
-  { id: "s3", name: "Domain & Hosting Bundle", amount: 3600, cycle: "Yearly", nextBilling: daysAgoISO(-45), active: true }
+  { id: "s1", name: "GitHub Copilot / Cloud AI", amount: 1100, cycle: "Monthly", active: true },
+  { id: "s2", name: "Spotify Student", amount: 199, cycle: "Monthly", active: true },
+  { id: "s3", name: "Domain & Hosting Bundle", amount: 3600, cycle: "Yearly", active: true }
 ];
 
 const INITIAL_NOTIFICATIONS = [
@@ -400,6 +407,15 @@ export default function SpendWisePage() {
   const [showNotifDropdown, setShowNotifDropdown] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [toast, setToast] = useState(null);
+  const [referenceDate, setReferenceDate] = useState(ANCHOR_DATE);
+
+  useEffect(() => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    setReferenceDate(`${y}-${m}-${d}`);
+  }, []);
 
   // Core Financial State (Persisted to localStorage)
   const [transactions, setTransactions] = useState(INITIAL_TRANSACTIONS);
@@ -437,12 +453,26 @@ export default function SpendWisePage() {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed.transactions)) setTransactions(parsed.transactions);
+        if (Array.isArray(parsed.transactions)) {
+          setTransactions(
+            parsed.transactions.map((t, idx) => ({
+              ...t,
+              date: t.date || daysAgoISO(idx, ANCHOR_DATE)
+            }))
+          );
+        }
         if (Array.isArray(parsed.wallets)) setWallets(parsed.wallets);
         if (Array.isArray(parsed.categories)) setCategories(parsed.categories);
         if (parsed.budgets) setBudgets(parsed.budgets);
         if (parsed.messData) setMessData(parsed.messData);
-        if (Array.isArray(parsed.bills)) setBills(parsed.bills);
+        if (Array.isArray(parsed.bills)) {
+          setBills(
+            parsed.bills.map((b, idx) => ({
+              ...b,
+              date: b.date || daysAgoISO(idx + 1, ANCHOR_DATE)
+            }))
+          );
+        }
         if (Array.isArray(parsed.goals)) setGoals(parsed.goals);
         if (Array.isArray(parsed.debts)) setDebts(parsed.debts);
         if (Array.isArray(parsed.subscriptions)) setSubscriptions(parsed.subscriptions);
@@ -511,12 +541,11 @@ export default function SpendWisePage() {
       .filter((t) => t.type === "Expense")
       .reduce((acc, t) => acc + Number(t.amount || 0), 0);
 
-    // Balance = Total Income - Total Expense; Savings = Total Income - Total Expense
     const netBalance = totalIncome - totalExpense;
     const netSavings = totalIncome - totalExpense;
 
-    const todayStr = todayISO();
-    const weekAgoStr = daysAgoISO(7);
+    const todayStr = todayISO(referenceDate);
+    const weekAgoStr = daysAgoISO(7, referenceDate);
     const monthPrefix = todayStr.slice(0, 7);
 
     const todayExpense = transactions
@@ -524,15 +553,15 @@ export default function SpendWisePage() {
       .reduce((acc, t) => acc + Number(t.amount || 0), 0);
 
     const weekExpense = transactions
-      .filter((t) => t.type === "Expense" && t.date >= weekAgoStr)
+      .filter((t) => t.type === "Expense" && (t.date || "") >= weekAgoStr)
       .reduce((acc, t) => acc + Number(t.amount || 0), 0);
 
     const monthExpense = transactions
-      .filter((t) => t.type === "Expense" && t.date.startsWith(monthPrefix))
+      .filter((t) => t.type === "Expense" && (t.date || "").startsWith(monthPrefix))
       .reduce((acc, t) => acc + Number(t.amount || 0), 0);
 
     const monthIncome = transactions
-      .filter((t) => t.type === "Income" && t.date.startsWith(monthPrefix))
+      .filter((t) => t.type === "Income" && (t.date || "").startsWith(monthPrefix))
       .reduce((acc, t) => acc + Number(t.amount || 0), 0);
 
     const savingsRate =
@@ -541,7 +570,6 @@ export default function SpendWisePage() {
     const budgetUsagePct =
       budgets.monthly > 0 ? Math.min(150, Math.round((monthExpense / budgets.monthly) * 100)) : 0;
 
-    // Category totals dynamically calculated
     const categoryTotals = {};
     transactions
       .filter((t) => t.type === "Expense")
@@ -553,7 +581,6 @@ export default function SpendWisePage() {
       .map(([name, value]) => ({ name, value }))
       .sort((a, b) => b.value - a.value);
 
-    // Pending mess / bill split dues
     const pendingBillDue = bills.reduce((sum, bill) => {
       const share = bill.totalAmount / Math.max(1, bill.participants.length);
       if (bill.paidBy !== studentProfile.name && !bill.settledMap?.[studentProfile.name]) {
@@ -582,12 +609,8 @@ export default function SpendWisePage() {
       pendingBillDue,
       healthScore
     };
-  }, [transactions, budgets.monthly, bills, studentProfile.name]);
+  }, [transactions, budgets.monthly, bills, studentProfile.name, referenceDate]);
 
-  // Mess Calculations:
-  // Meal Rate = Total Meal Expenses / Total Meals
-  // Individual Meal Cost = Individual Meals * Meal Rate
-  // Member Balance = Contribution - Individual Share
   const messSummary = useMemo(() => {
     const totalBazarCost = messData.bazarEntries.reduce((sum, b) => sum + Number(b.amount || 0), 0);
     const fixedSharedBills =
@@ -597,7 +620,12 @@ export default function SpendWisePage() {
       Number(messData.otherSharedBill || 0);
 
     const totalMeals = messData.members.reduce(
-      (sum, m) => sum + Number(m.breakfast || 0) + Number(m.lunch || 0) + Number(m.dinner || 0) + Number(m.guestMeals || 0),
+      (sum, m) =>
+        sum +
+        Number(m.breakfast || 0) +
+        Number(m.lunch || 0) +
+        Number(m.dinner || 0) +
+        Number(m.guestMeals || 0),
       0
     );
 
@@ -613,7 +641,7 @@ export default function SpendWisePage() {
         Number(m.guestMeals || 0);
       const individualMealCost = mealsCount * mealRate;
       const individualShare = individualMealCost + perMemberFixedShare;
-      const balance = Number(m.contribution || 0) - individualShare; // +ve = receivable, -ve = payable
+      const balance = Number(m.contribution || 0) - individualShare;
       return {
         ...m,
         mealsCount,
@@ -646,7 +674,7 @@ export default function SpendWisePage() {
     title: "",
     amount: "",
     category: "Food & Dining",
-    date: todayISO(),
+    date: ANCHOR_DATE,
     time: "12:30",
     paymentMethod: "bKash",
     walletId: "w_bkash",
@@ -683,7 +711,6 @@ export default function SpendWisePage() {
       };
       setTransactions((prev) => [newTxn, ...prev]);
 
-      // Update wallet balance automatically
       setWallets((prev) =>
         prev.map((w) => {
           if (w.id !== txnForm.walletId) return w;
@@ -700,7 +727,7 @@ export default function SpendWisePage() {
       title: "",
       amount: "",
       category: "Food & Dining",
-      date: todayISO(),
+      date: todayISO(referenceDate),
       time: "12:30",
       paymentMethod: "bKash",
       walletId: "w_bkash",
@@ -726,7 +753,7 @@ export default function SpendWisePage() {
       title: txn.title,
       amount: String(txn.amount),
       category: txn.category,
-      date: txn.date,
+      date: txn.date || todayISO(referenceDate),
       time: txn.time || "12:00",
       paymentMethod: txn.paymentMethod,
       walletId: txn.walletId || "w_bkash",
@@ -740,7 +767,6 @@ export default function SpendWisePage() {
     setActiveTab("add");
   };
 
-  // All Transactions Table Filters & Sorting
   const [filterType, setFilterType] = useState("All");
   const [filterCategory, setFilterCategory] = useState("All");
   const [filterMethod, setFilterMethod] = useState("All");
@@ -754,6 +780,7 @@ export default function SpendWisePage() {
     return transactions
       .filter((t) => {
         const q = globalSearch.trim().toLowerCase();
+        const tDate = t.date || "";
         const matchesSearch =
           !q ||
           t.title.toLowerCase().includes(q) ||
@@ -763,15 +790,15 @@ export default function SpendWisePage() {
         const matchesType = filterType === "All" || t.type === filterType;
         const matchesCat = filterCategory === "All" || t.category === filterCategory;
         const matchesPay = filterMethod === "All" || t.paymentMethod === filterMethod;
-        const matchesFrom = !filterDateFrom || t.date >= filterDateFrom;
-        const matchesTo = !filterDateTo || t.date <= filterDateTo;
+        const matchesFrom = !filterDateFrom || tDate >= filterDateFrom;
+        const matchesTo = !filterDateTo || tDate <= filterDateTo;
         return matchesSearch && matchesType && matchesCat && matchesPay && matchesFrom && matchesTo;
       })
       .sort((a, b) => {
         if (sortBy === "amount_desc") return b.amount - a.amount;
         if (sortBy === "amount_asc") return a.amount - b.amount;
-        if (sortBy === "date_asc") return a.date.localeCompare(b.date);
-        return b.date.localeCompare(a.date);
+        if (sortBy === "date_asc") return (a.date || "").localeCompare(b.date || "");
+        return (b.date || "").localeCompare(a.date || "");
       });
   }, [
     transactions,
@@ -790,12 +817,11 @@ export default function SpendWisePage() {
     currentPage * pageSize
   );
 
-  // Export CSV & JSON Helpers
   const exportTransactionsCSV = (rows = filteredTransactions, filename = "spendwise_report.csv") => {
     const headers = ["ID,Title,Type,Category,Date,Time,PaymentMethod,Amount_BDT,Status"];
     const lines = rows.map(
       (r) =>
-        `"${r.id}","${r.title.replace(/"/g, '""')}","${r.type}","${r.category}","${r.date}","${r.time || ""}","${r.paymentMethod}",${r.amount},"${r.status}"`
+        `"${r.id}","${r.title.replace(/"/g, '""')}","${r.type}","${r.category}","${r.date || ""}","${r.time || ""}","${r.paymentMethod}",${r.amount},"${r.status}"`
     );
     const blob = new Blob([headers.concat(lines).join("\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -823,27 +849,27 @@ export default function SpendWisePage() {
   // ==========================================================================
 
   const [analyticsPeriod, setAnalyticsPeriod] = useState("Monthly");
-  const [customStart, setCustomStart] = useState(daysAgoISO(30));
-  const [customEnd, setCustomEnd] = useState(todayISO());
+  const [customStart, setCustomStart] = useState("2026-11-01");
+  const [customEnd, setCustomEnd] = useState(ANCHOR_DATE);
 
   const analyticsData = useMemo(() => {
-    const now = new Date();
     let cutoffDate = null;
 
-    if (analyticsPeriod === "Last 7 Days") cutoffDate = daysAgoISO(7);
-    else if (analyticsPeriod === "Monthly") cutoffDate = daysAgoISO(30);
-    else if (analyticsPeriod === "Last 6 Months") cutoffDate = daysAgoISO(180);
-    else if (analyticsPeriod === "Last 1 Year") cutoffDate = daysAgoISO(365);
-    else if (analyticsPeriod === "Last 2 Years") cutoffDate = daysAgoISO(730);
-    else if (analyticsPeriod === "Last 4 Years") cutoffDate = daysAgoISO(1460);
+    if (analyticsPeriod === "Last 7 Days") cutoffDate = daysAgoISO(7, referenceDate);
+    else if (analyticsPeriod === "Monthly") cutoffDate = daysAgoISO(30, referenceDate);
+    else if (analyticsPeriod === "Last 6 Months") cutoffDate = daysAgoISO(180, referenceDate);
+    else if (analyticsPeriod === "Last 1 Year") cutoffDate = daysAgoISO(365, referenceDate);
+    else if (analyticsPeriod === "Last 2 Years") cutoffDate = daysAgoISO(730, referenceDate);
+    else if (analyticsPeriod === "Last 4 Years") cutoffDate = daysAgoISO(1460, referenceDate);
     else if (analyticsPeriod === "Custom Date Range") cutoffDate = customStart;
 
     const scopedTxns = transactions.filter((t) => {
-      if (analyticsPeriod === "Lifetime") return true;
+      const tDate = t.date || "";
+      if (analyticsPeriod === "Lifetime" || !cutoffDate) return true;
       if (analyticsPeriod === "Custom Date Range") {
-        return t.date >= customStart && t.date <= customEnd;
+        return tDate >= customStart && tDate <= customEnd;
       }
-      return t.date >= cutoffDate;
+      return tDate >= cutoffDate;
     });
 
     const income = scopedTxns
@@ -854,13 +880,13 @@ export default function SpendWisePage() {
       .reduce((s, t) => s + Number(t.amount || 0), 0);
     const savings = income - expense;
 
-    // Group by date for trend charts
     const dayMap = {};
     scopedTxns.forEach((t) => {
-      if (!dayMap[t.date]) dayMap[t.date] = { date: t.date, income: 0, expense: 0, savings: 0 };
-      if (t.type === "Income") dayMap[t.date].income += Number(t.amount || 0);
-      else dayMap[t.date].expense += Number(t.amount || 0);
-      dayMap[t.date].savings = dayMap[t.date].income - dayMap[t.date].expense;
+      const key = t.date || todayISO(referenceDate);
+      if (!dayMap[key]) dayMap[key] = { date: key, income: 0, expense: 0, savings: 0 };
+      if (t.type === "Income") dayMap[key].income += Number(t.amount || 0);
+      else dayMap[key].expense += Number(t.amount || 0);
+      dayMap[key].savings = dayMap[key].income - dayMap[key].expense;
     });
 
     const series = Object.values(dayMap).sort((a, b) => a.date.localeCompare(b.date));
@@ -900,13 +926,12 @@ export default function SpendWisePage() {
       avgMonthlyExpense,
       categoryBreakdown
     };
-  }, [transactions, analyticsPeriod, customStart, customEnd, categories]);
+  }, [transactions, analyticsPeriod, customStart, customEnd, categories, referenceDate]);
 
   // ==========================================================================
   // SECTION 6: SUB-MODULE INTERACTIVE FORMS (MESS, BILLS, GOALS, DEBTS)
   // ==========================================================================
 
-  // Mess Bazar Entry Form
   const [bazarForm, setBazarForm] = useState({
     item: "",
     category: "Daily Bazar",
@@ -925,7 +950,7 @@ export default function SpendWisePage() {
     setMessData((prev) => ({
       ...prev,
       bazarEntries: [
-        { id: `bz_${Date.now()}`, date: todayISO(), ...bazarForm, amount: amt },
+        { id: `bz_${Date.now()}`, date: todayISO(referenceDate), ...bazarForm, amount: amt },
         ...prev.bazarEntries
       ]
     }));
@@ -964,7 +989,6 @@ export default function SpendWisePage() {
     }));
   };
 
-  // Bill Splitter Form
   const [newBillTitle, setNewBillTitle] = useState("");
   const [newBillAmount, setNewBillAmount] = useState("");
   const [newBillPaidBy, setNewBillPaidBy] = useState("Abdullah Al Kawser");
@@ -978,13 +1002,13 @@ export default function SpendWisePage() {
       return;
     }
     const membersList = messData.members.map((m) => m.name);
-    const equalShare = amt / membersList.length;
+    const equalShare = amt / Math.max(1, membersList.length);
     const customAmounts = {};
     const percentages = {};
     const settledMap = {};
     membersList.forEach((name) => {
       customAmounts[name] = equalShare;
-      percentages[name] = Number((100 / membersList.length).toFixed(1));
+      percentages[name] = Number((100 / Math.max(1, membersList.length)).toFixed(1));
       settledMap[name] = name === newBillPaidBy;
     });
 
@@ -999,7 +1023,7 @@ export default function SpendWisePage() {
         customAmounts,
         percentages,
         settledMap,
-        date: todayISO()
+        date: todayISO(referenceDate)
       },
       ...prev
     ]);
@@ -1024,7 +1048,6 @@ export default function SpendWisePage() {
     notify(`Updated settlement status for ${personName}`);
   };
 
-  // Savings Goals Form
   const [goalForm, setGoalForm] = useState({
     name: "",
     category: "Laptop Fund",
@@ -1069,12 +1092,11 @@ export default function SpendWisePage() {
     );
   };
 
-  // Debt Manager Form & Wallet Transfer Form
   const [debtForm, setDebtForm] = useState({
     direction: "Lent",
     person: "",
     amount: "",
-    dueDate: daysAgoISO(-7),
+    dueDate: "2026-12-08",
     note: ""
   });
 
@@ -1086,7 +1108,7 @@ export default function SpendWisePage() {
       { id: `d_${Date.now()}`, ...debtForm, amount: amt, settled: false },
       ...prev
     ]);
-    setDebtForm({ direction: "Lent", person: "", amount: "", dueDate: daysAgoISO(-7), note: "" });
+    setDebtForm({ direction: "Lent", person: "", amount: "", dueDate: daysAgoISO(-7, referenceDate), note: "" });
     notify("Recorded debt entry");
   };
 
@@ -1114,7 +1136,6 @@ export default function SpendWisePage() {
     notify(`Transferred ${formatBDT(amt)} between wallets`);
   };
 
-  // Custom Category Form
   const [customCatName, setCustomCatName] = useState("");
   const [customCatType, setCustomCatType] = useState("Expense");
   const [customCatColor, setCustomCatColor] = useState("#38bdf8");
@@ -1136,7 +1157,6 @@ export default function SpendWisePage() {
     notify("Added custom category");
   };
 
-  // Navigation Menu Items (12 Core + Quick Access Modules)
   const navItems = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
     { id: "add", label: "Add Transaction", icon: PlusCircle },
@@ -1155,14 +1175,16 @@ export default function SpendWisePage() {
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  // Chart Data for Dashboard
   const monthlyTrendData = useMemo(() => {
-    const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+    const months = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     return months.map((m, idx) => ({
       month: m,
       Income: idx === 5 ? financialSummary.monthIncome || 30000 : 22000 + idx * 1800,
       Expense: idx === 5 ? financialSummary.monthExpense || 10529 : 13500 + idx * 950,
-      Savings: idx === 5 ? Math.max(0, (financialSummary.monthIncome || 30000) - (financialSummary.monthExpense || 10529)) : 7500 + idx * 800
+      Savings:
+        idx === 5
+          ? Math.max(0, (financialSummary.monthIncome || 30000) - (financialSummary.monthExpense || 10529))
+          : 7500 + idx * 800
     }));
   }, [financialSummary]);
 
@@ -1762,7 +1784,8 @@ export default function SpendWisePage() {
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-400 mt-1">
-                          Meal Rate: {formatBDT(messSummary.mealRate)}/meal • {subscriptions.length} active subscriptions
+                          Meal Rate: {formatBDT(Math.round(messSummary.mealRate))}/meal •{" "}
+                          {subscriptions.length} active subscriptions
                         </p>
                       </div>
 
@@ -1841,7 +1864,6 @@ export default function SpendWisePage() {
                       ))}
                     </div>
 
-                    {/* Quick Category Chips */}
                     <div>
                       <label className="text-xs text-slate-400 block mb-1.5">Quick Category Select</label>
                       <div className="flex flex-wrap gap-1.5">
