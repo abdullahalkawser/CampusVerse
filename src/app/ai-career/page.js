@@ -11,8 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import CareerPathView from "@/components/modules/career/career";
-import ExchangeSkillsView from "@/components/modules/Skill Exchange/Skill Exchange";
-import PortfolioView from "@/components/modules/PortfolioX/PortfolioX";
+
 import PracticeInterviewsView from "@/components/modules/interviews/interviews";
 import ProjectsHubView from "@/components/modules/projects/projects";
 
@@ -26,20 +25,7 @@ const MODULES = [
     icon: Compass,
     activeNavClass: "bg-cyan-500 text-slate-950 border-cyan-300",
   },
-  {
-    id: "exchange-skills",
-    label: "Exchange Skills",
-    subtitle: "Peer Skill Barter",
-    icon: Repeat,
-    activeNavClass: "bg-amber-500 text-slate-950 border-amber-300",
-  },
-  {
-    id: "portfolio",
-    label: "Portfolio",
-    subtitle: "Live CV & Stats",
-    icon: Briefcase,
-    activeNavClass: "bg-fuchsia-500 text-white border-fuchsia-300",
-  },
+
   {
     id: "practice-interviews",
     label: "Practice Interviews",
