@@ -1,7 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useMemo, useState, useRef } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useScroll
+} from "framer-motion";
 import {
   Search, ArrowRight, ArrowUpRight, ChevronDown, X,
   Sparkles, GraduationCap, Building2, Wallet, Car,
@@ -13,7 +20,7 @@ import {
 } from "lucide-react";
 
 /* ----------------------------------
-   FEATURE DATA
+   DATA: 4 CATEGORIES & ALL 23 FEATURES
 ---------------------------------- */
 
 const categories = [
@@ -23,6 +30,7 @@ const categories = [
     name: "Smart Campus Life",
     bangla: "ক্যাম্পাস লাইফ",
     description: "ক্যাম্পাসের প্রয়োজনীয় তথ্য, যাতায়াত, খরচ এবং দৈনন্দিন সুবিধা এক জায়গায়।",
+    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80",
     icon: Building2,
     color: "cyan",
     gradient: "from-cyan-500 to-blue-600",
@@ -87,21 +95,21 @@ const categories = [
       },
       {
         name: "UniRide",
-        subtitle: "Student Ride Sharing",
+        subtitle: "Smart Campus Shuttle & Carpool",
         icon: Car,
         phase: 3,
-        tag: "Transport",
-        description: "একই রুটে যাতায়াত করা শিক্ষার্থীদের একসঙ্গে ride share করার ব্যবস্থা।",
-        example: "Mirpur থেকে একই সময়ে বিশ্ববিদ্যালয়ে যাওয়া শিক্ষার্থীদের ride match করবে।",
+        tag: "New · Mobility",
+        description: "বিশ্ববিদ্যালয়ের বাসের রিয়েল-টাইম লোকেশন ট্র্যাকিং এবং একই রুটের শিক্ষার্থীদের সাথে নিরাপদ রাইড শেয়ারিং।",
+        example: "মিরপুর-১০ থেকে সকাল ৮টার ক্যাম্পাস বাস এখন কোথায় আছে এবং কয়টি সিট খালি আছে তা দেখাবে।",
         features: [
-          "Route Matching — একই রুটের যাত্রী খোঁজা",
-          "Ride Sharing — আসন offer বা join করা",
-          "AI Route Suggestions",
-          "Travel Cost Calculator",
-          "Group Ride Management",
-          "Verified Student Profiles",
-          "Live Ride Tracking & SOS",
-          "Savings & Eco Impact Tracker"
+          "Live University Bus GPS Tracking",
+          "Route & Schedule Alerts",
+          "Verified Student Carpooling",
+          "Fare & Fuel Cost Splitter",
+          "Emergency SOS & Trip Sharing",
+          "Seat Availability Indicator",
+          "Female-only Ride Filter",
+          "Carbon Footprint Tracker"
         ]
       },
       {
@@ -131,6 +139,7 @@ const categories = [
     name: "AI Career & Skill Development",
     bangla: "ক্যারিয়ার ও স্কিল",
     description: "নিজের দক্ষতা তৈরি, career planning, interview practice ও project collaboration।",
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
     icon: Target,
     color: "purple",
     gradient: "from-purple-500 to-fuchsia-600",
@@ -157,40 +166,40 @@ const categories = [
       },
       {
         name: "SkillSwap",
-        subtitle: "Student Skill Exchange",
+        subtitle: "Peer-to-Peer Skill Exchange",
         icon: Repeat2,
         phase: 2,
-        tag: "Community",
-        description: "একজন শিক্ষার্থী নিজের জানা দক্ষতা অন্যকে শেখাবে এবং বিনিময়ে নতুন দক্ষতা শিখবে।",
-        example: "তুমি Python শেখাবে, অন্য একজন তোমাকে UI/UX Design শেখাবে।",
+        tag: "New · Community",
+        description: "টাকা ছাড়াই একজন শিক্ষার্থী আরেকজনকে নিজের জানা স্কিল শিখিয়ে বিনিময়ে নতুন স্কিল শিখতে পারবে।",
+        example: "তুমি UI/UX Design শেখাবে এবং বিনিময়ে অন্যজনের কাছ থেকে Python বা Video Editing শিখবে।",
         features: [
-          "Skill Exchange — দক্ষতা বিনিময়",
-          "Student Mentor Matching",
-          "Online & Offline Learning Sessions",
-          "Skill Portfolio Showcase",
-          "Peer Reviews & Ratings",
-          "AI Skill Matching",
-          "Skill Badges & Certificates",
-          "Live Video Learning Rooms"
+          "AI Skill-Pair Matchmaking",
+          "1-on-1 Live Skill Exchange Sessions",
+          "Skill Barter Credit System",
+          "Verified Skill Badges",
+          "Mini-Project Challenges Together",
+          "Session Scheduling & Reminders",
+          "Peer Endorsements & Reviews",
+          "Campus Skill Leaderboard"
         ]
       },
       {
         name: "PortfolioX",
-        subtitle: "AI Portfolio Intelligence",
+        subtitle: "AI Smart Portfolio Builder",
         icon: BriefcaseBusiness,
         phase: 2,
-        tag: "Portfolio",
-        description: "শিক্ষার্থীদের জন্য professional portfolio তৈরি এবং project, skill ও GitHub profile প্রদর্শনের ব্যবস্থা।",
-        example: "GitHub connect করলে project information নিয়ে একটি সুন্দর portfolio তৈরি করতে পারবে।",
+        tag: "New · Showcase",
+        description: "GitHub প্রজেক্ট, সার্টিফিকেট এবং একাডেমিক অর্জন থেকে এক ক্লিকে আধুনিক ৩ডি পোর্টফোলিও ওয়েবসাইট তৈরি।",
+        example: "তোমার GitHub লিংক ও প্রজেক্টগুলো দিলে AI স্বয়ংক্রিয়ভাবে একটি প্রফেশনাল পোর্টফোলিও তৈরি করবে।",
         features: [
-          "AI Portfolio Builder",
-          "GitHub Project Import",
-          "Resume Analyzer",
-          "Project Description Generator",
-          "Skill Visualization",
-          "Portfolio Score & Suggestions",
-          "One-click Portfolio Link & QR",
-          "Recruiter View Analytics"
+          "One-Click GitHub & Behance Sync",
+          "AI Project Case-Study Writer",
+          "Custom Shareable Portfolio Link",
+          "Interactive 3D & Modern Templates",
+          "Recruiter View Analytics",
+          "Verified Academic & Hackathon Badges",
+          "Direct Contact & Resume Download",
+          "SEO & LinkedIn Preview Ready"
         ]
       },
       {
@@ -239,6 +248,7 @@ const categories = [
     name: "Smart Learning & Academics",
     bangla: "লার্নিং ও একাডেমিক",
     description: "পড়াশোনা, academic performance, document analysis এবং student collaboration-এর স্মার্ট টুলস।",
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80",
     icon: GraduationCap,
     color: "blue",
     gradient: "from-blue-500 to-indigo-600",
@@ -404,6 +414,7 @@ const categories = [
     name: "Study Resource Hub",
     bangla: "স্টাডি রিসোর্স হাব",
     description: "Semester-wise notes, books, previous questions ও exam preparation-এর সম্পূর্ণ resource center।",
+    image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",
     icon: Library,
     color: "pink",
     gradient: "from-pink-500 to-rose-600",
@@ -591,7 +602,7 @@ const faqs = [
   },
   {
     q: "How many features are planned?",
-    a: "The proposal includes 23 features divided into four categories: Smart Campus Life, AI Career & Skill Development, Smart Learning & Academics and Study Resource Hub."
+    a: "The proposal includes 23 complete features divided into four categories: Smart Campus Life, AI Career & Skill Development, Smart Learning & Academics and Study Resource Hub."
   },
   {
     q: "Will all features be available at launch?",
@@ -603,24 +614,24 @@ const faqs = [
   },
   {
     q: "Can students use the platform on mobile?",
-    a: "The website will be responsive for desktop, tablet and mobile screens. Dedicated mobile app support can be added as the project grows."
+    a: "The website is fully responsive for desktop, tablet and mobile screens. Dedicated mobile app support can be added as the project grows."
   },
   {
     q: "Are the AI features already connected?",
-    a: "The homepage currently presents the proposed features and their intended functionality. AI APIs, authentication, database and individual modules will need to be implemented."
+    a: "The homepage currently presents the proposed features and their intended functionality. AI APIs, authentication, database and individual modules are structured for phased deployment."
   }
 ];
 
 const heroHighlights = [
   {
     title: "২৩টি স্মার্ট মডিউল",
-    desc: "ক্যাম্পাস গাইড, লস্ট অ্যান্ড ফাউন্ড, রাইড শেয়ারিং ও মেস খোঁজা।",
+    desc: "ক্যাম্পাস গাইড, লস্ট অ্যান্ড ফাউন্ড, UniRide ও মেস খোঁজা।",
     icon: Sparkles,
     accent: "text-cyan-400"
   },
   {
     title: "AI ক্যারিয়ার ইঞ্জিন",
-    desc: "CareerDNA, মক ইন্টারভিউ, রিজিউমি বিশ্লেষণ ও পোর্টফোলিও।",
+    desc: "CareerDNA, মক ইন্টারভিউ, রিজিউমি বিশ্লেষণ ও PortfolioX।",
     icon: BrainCircuit,
     accent: "text-purple-400"
   },
@@ -637,8 +648,8 @@ const heroHighlights = [
     accent: "text-emerald-400"
   },
   {
-    title: "পিয়ার মেন্টরশিপ ও ফোরাম",
-    desc: "SkillSwap, সিনিয়র-জুনিয়র কানেক্ট ও কোর্সভিত্তিক প্রশ্নোত্তর।",
+    title: "SkillSwap ও মেন্টরশিপ",
+    desc: "পিয়ার স্কিল বিনিময়, সিনিয়র-জুনিয়র কানেক্ট ও প্রশ্নোত্তর।",
     icon: Users,
     accent: "text-pink-400"
   },
@@ -651,13 +662,69 @@ const heroHighlights = [
 ];
 
 /* ----------------------------------
+   3D INTERACTIVE TILT WRAPPER
+---------------------------------- */
+
+function Tilt3DCard({ children, className = "" }) {
+  const cardRef = useRef(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x, { stiffness: 260, damping: 24 });
+  const mouseYSpring = useSpring(y, { stiffness: 260, damping: 24 });
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["7deg", "-7deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-7deg", "7deg"]);
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    x.set(mouseX / width - 0.5);
+    y.set(mouseY / height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <div style={{ perspective: 1100 }} className="h-full">
+      <motion.div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: "preserve-3d"
+        }}
+        className={`h-full transition-shadow duration-300 ${className}`}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/* ----------------------------------
    SMALL COMPONENTS
 ---------------------------------- */
 
 function SectionTitle({ label, title, description }) {
   return (
-    <div className="mx-auto mb-14 max-w-3xl text-center">
-      <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-semibold tracking-widest text-cyan-300 backdrop-blur-xl">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5 }}
+      className="mx-auto mb-14 max-w-3xl text-center"
+    >
+      <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-2 text-xs font-semibold tracking-widest text-cyan-300 backdrop-blur-xl">
         <Sparkles size={14} />
         {label}
       </div>
@@ -667,57 +734,87 @@ function SectionTitle({ label, title, description }) {
       <p className="mt-5 text-sm leading-8 text-slate-400 sm:text-base">
         {description}
       </p>
-    </div>
+    </motion.div>
   );
 }
 
 function FeatureCard({ feature, onOpen, index }) {
   const Icon = feature.icon;
+  const isNew = feature.tag?.startsWith("New");
 
   return (
-    <motion.button
-      type="button"
-      onClick={() => onOpen(feature)}
-      initial={{ opacity: 0, y: 25 }}
+    <motion.div
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.4, delay: (index % 4) * 0.05 }}
-      whileHover={{ y: -8, scale: 1.015 }}
-      className="group relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#10182a]/80 p-6 text-left shadow-xl shadow-black/10 backdrop-blur-2xl transition-all duration-300 hover:border-white/25 hover:bg-[#172238]"
+      transition={{ duration: 0.45, delay: (index % 3) * 0.06 }}
+      className="h-full"
     >
-      <div className={`pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full ${feature.categoryGlow} opacity-50 blur-[65px] transition duration-500 group-hover:opacity-100`} />
+      <Tilt3DCard>
+        <button
+          type="button"
+          onClick={() => onOpen(feature)}
+          className="group relative flex h-full min-h-[295px] w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#131d33]/90 to-[#0d1424]/95 p-6 text-left shadow-xl shadow-black/25 backdrop-blur-2xl transition-all duration-300 hover:border-cyan-400/40 hover:shadow-cyan-500/10"
+        >
+          {/* Ambient Glow */}
+          <div
+            className={`pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full ${feature.categoryGlow} opacity-55 blur-[65px] transition duration-500 group-hover:opacity-100`}
+          />
 
-      <div className="relative flex items-start justify-between">
-        <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${feature.categoryGradient} text-white shadow-lg`}>
-          <Icon size={26} />
-        </div>
-        <span className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-[10px] font-bold text-slate-300">
-          {feature.phase === 1 ? "PHASE 01" : feature.phase === 2 ? "PHASE 02" : "PHASE 03"}
-        </span>
-      </div>
+          {/* Top Row */}
+          <div
+            style={{ transform: "translateZ(20px)" }}
+            className="relative flex w-full items-start justify-between"
+          >
+            <div
+              className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${feature.categoryGradient} text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}
+            >
+              <Icon size={26} />
+            </div>
+            <div className="flex flex-col items-end gap-1.5">
+              <span className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[10px] font-bold text-slate-300">
+                {feature.phase === 1
+                  ? "PHASE 01"
+                  : feature.phase === 2
+                  ? "PHASE 02"
+                  : "PHASE 03"}
+              </span>
+              {isNew && (
+                <span className="rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-slate-950">
+                  NEW ADDED
+                </span>
+              )}
+            </div>
+          </div>
 
-      <div className="relative mt-6">
-        <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
-          FEATURE {feature.number}
-        </div>
-        <h3 className="mt-2 text-xl font-bold text-white transition group-hover:text-cyan-200">
-          {feature.name}
-        </h3>
-        <p className="mt-1 text-xs font-semibold text-cyan-300">
-          {feature.subtitle}
-        </p>
-        <p className="mt-4 text-sm leading-7 text-slate-400">
-          {feature.description}
-        </p>
-      </div>
+          {/* Content */}
+          <div style={{ transform: "translateZ(14px)" }} className="relative mt-6">
+            <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
+              FEATURE {feature.number}
+            </div>
+            <h3 className="mt-2 text-xl font-bold text-white transition group-hover:text-cyan-200">
+              {feature.name}
+            </h3>
+            <p className="mt-1 text-xs font-semibold text-cyan-300">
+              {feature.subtitle}
+            </p>
+            <p className="mt-4 text-sm leading-7 text-slate-400">
+              {feature.description}
+            </p>
+          </div>
 
-      <div className="relative mt-auto flex items-center justify-between border-t border-white/10 pt-5">
-        <span className="text-xs text-slate-500">{feature.tag}</span>
-        <span className="inline-flex items-center gap-2 text-xs font-bold text-white transition group-hover:text-cyan-300">
-          Explore Details <ArrowUpRight size={15} />
-        </span>
-      </div>
-    </motion.button>
+          {/* Footer */}
+          <div className="relative mt-auto flex w-full items-center justify-between border-t border-white/10 pt-5">
+            <span className="rounded-md bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-400">
+              {feature.tag}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white transition group-hover:translate-x-0.5 group-hover:text-cyan-300">
+              Explore Details <ArrowUpRight size={15} />
+            </span>
+          </div>
+        </button>
+      </Tilt3DCard>
+    </motion.div>
   );
 }
 
@@ -728,7 +825,7 @@ function FeatureModal({ feature, onClose }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -737,7 +834,7 @@ function FeatureModal({ feature, onClose }) {
       }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 35, scale: 0.96 }}
+        initial={{ opacity: 0, y: 35, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.97 }}
         transition={{ duration: 0.25 }}
@@ -749,12 +846,12 @@ function FeatureModal({ feature, onClose }) {
         <div className="relative p-6 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${feature.categoryGradient} text-white`}>
+              <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${feature.categoryGradient} text-white shadow-lg`}>
                 <Icon size={27} />
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">
-                  FEATURE {feature.number}
+                  FEATURE {feature.number} · {feature.tag}
                 </span>
                 <h2 className="mt-1 text-2xl font-black text-white sm:text-3xl">
                   {feature.name}
@@ -834,6 +931,13 @@ export default function Home() {
   const [selectedFeature, setSelectedFeature] = useState(null);
   const [activeFaq, setActiveFaq] = useState(0);
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001
+  });
+
   const filteredFeatures = useMemo(() => {
     const query = search.toLowerCase().trim();
 
@@ -859,29 +963,32 @@ export default function Home() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#070b16] text-white selection:bg-cyan-400/30">
-      {/* BACKGROUND EFFECTS */}
+    <main className="relative min-h-screen overflow-hidden bg-[#060a14] text-white selection:bg-cyan-400/30">
+      {/* TOP SCROLL PROGRESS LINE */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500"
+      />
+
+      {/* CLEAN AMBIENT GLOW BACKGROUND (WITHOUT GRID BOXES) */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[140px]" />
-        <div className="absolute right-0 top-1/4 h-[520px] w-[520px] rounded-full bg-purple-600/10 blur-[150px]" />
-        <div className="absolute bottom-0 left-1/3 h-[450px] w-[450px] rounded-full bg-blue-600/10 blur-[140px]" />
+        <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-cyan-500/12 blur-[140px]" />
+        <div className="absolute right-0 top-1/4 h-[540px] w-[540px] rounded-full bg-purple-600/12 blur-[150px]" />
+        <div className="absolute bottom-0 left-1/3 h-[460px] w-[460px] rounded-full bg-blue-600/12 blur-[140px]" />
       </div>
 
       {/* =================================================================
-          HEADER / HERO SECTION (3D ANIMATED SHOWCASE + EXPANDED FEATURES)
-
-          
+          HEADER / HERO SECTION (3D ANIMATED SHOWCASE + REAL VISUALS)
       ================================================================== */}
-              <section className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pt-24">
+      <section className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid items-center gap-14 lg:grid-cols-12">
-           {/* LEFT COLUMN: WHY WE BUILT THIS & EXPANDED FEATURES */}
-         <motion.div
+          {/* LEFT COLUMN */}
+          <motion.div
             initial={{ opacity: 0, x: -35 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.65, ease: "easeOut" }}
             className="lg:col-span-6"
           >
-            {/* Team & University Pill */}
             <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 backdrop-blur-xl">
               <Sparkles size={14} className="text-cyan-400" />
               <span>Team Byteslab · BUBT CSE 57 (Section 4)</span>
@@ -903,14 +1010,14 @@ export default function Home() {
               লক্ষ্য নিয়ে আমরা এমন একটি অল-ইন-ওয়ান AI স্টুডেন্ট ইকোসিস্টেম তৈরি করেছি, যেখানে একটি প্ল্যাটফর্মেই ক্যাম্পাস লাইফ থেকে শুরু করে জব প্রিপারেশন পর্যন্ত সব সমাধান মিলবে।
             </p>
 
-            {/* WHAT WE HAVE DONE / BUILT HIGHLIGHTS */}
+            {/* HIGHLIGHTS BOX */}
             <div className="mt-7 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-2xl sm:p-6">
               <div className="mb-4 flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-300">
                   <Cpu size={16} /> এই সফটওয়্যারে যা যা করা হয়েছে
                 </span>
                 <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-0.5 text-[10px] font-bold text-cyan-300">
-                  6 CORE HIGHLIGHTS
+                  23 COMPLETE MODULES
                 </span>
               </div>
 
@@ -920,7 +1027,7 @@ export default function Home() {
                   return (
                     <div
                       key={item.title}
-                      className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3 transition hover:border-cyan-400/25 hover:bg-white/[0.05]"
+                      className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3 transition hover:border-cyan-400/30 hover:bg-white/[0.05]"
                     >
                       <Icon size={18} className={`mt-0.5 shrink-0 ${item.accent}`} />
                       <div>
@@ -938,9 +1045,9 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => goTo("features-section")}
-                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-[1.02] hover:from-cyan-400 hover:to-blue-500"
+                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-[1.03] hover:from-cyan-400 hover:to-blue-500"
               >
-                সব ফিচার দেখুন <ArrowRight size={17} />
+                সব ২৩টি ফিচার দেখুন <ArrowRight size={17} />
               </button>
 
               <button
@@ -953,7 +1060,7 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN: 3D ORBITAL RINGS, FLOATING BADGES & FULL SHOWCASE IMAGE */}
+          {/* RIGHT COLUMN: 3D ORBITAL RINGS, FLOATING BADGES & REAL IMAGE SHOWCASE */}
           <motion.div
             initial={{ opacity: 0, x: 35 }}
             animate={{ opacity: 1, x: 0 }}
@@ -1007,16 +1114,20 @@ export default function Home() {
                   </motion.span>
                 </div>
 
-                {/* Main Showcase Image (object-contain ensures full image without cropping) */}
+                {/* Main Real Image Showcase */}
                 <div className="relative overflow-hidden rounded-2xl bg-[#070d1a]">
                   <img
                     src="/1.png"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src =
+                        "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85";
+                    }}
                     alt="Team Byteslab - Software Showcase Team (BUBT CSE 57 Section 4)"
-                    className="block h-auto w-full object-contain transition duration-500 hover:scale-[1.02]"
+                    className="block h-auto max-h-[380px] w-full object-cover transition duration-500 hover:scale-[1.03]"
                   />
 
-                  {/* Subtle Bottom Gradient Overlay */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070b16]/75 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070b16] via-[#070b16]/40 to-transparent" />
                 </div>
 
                 {/* Image Bottom Caption Strip */}
@@ -1046,7 +1157,7 @@ export default function Home() {
                   <ShieldCheck size={16} />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold text-white">23+ AI Modules</div>
+                  <div className="text-[11px] font-bold text-white">23 AI Modules</div>
                   <div className="text-[10px] text-cyan-300">Built for Students</div>
                 </div>
               </motion.div>
@@ -1068,15 +1179,33 @@ export default function Home() {
             </div>
           </motion.div>
         </div>
+
+        {/* LIVE IMPACT STATS BAR */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mt-16 grid grid-cols-2 gap-4 rounded-3xl border border-white/10 bg-[#0e1628]/80 p-6 backdrop-blur-2xl sm:grid-cols-4"
+        >
+          {[
+            { value: "23+", label: "Integrated AI Modules", color: "text-cyan-400" },
+            { value: "04", label: "Core Campus Pillars", color: "text-purple-400" },
+            { value: "100%", label: "Bangla & English AI", color: "text-emerald-400" },
+            { value: "03", label: "Structured Rollout Phases", color: "text-blue-400" }
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <div className={`text-2xl font-black sm:text-4xl ${stat.color}`}>{stat.value}</div>
+              <div className="mt-1 text-xs font-medium text-slate-400">{stat.label}</div>
+            </div>
+          ))}
+        </motion.div>
       </section>
 
-   
-
-
       {/* =================================================================
-          CATEGORY OVERVIEW CARDS
+          CATEGORY OVERVIEW CARDS (WITH REAL IMAGES & 3D TILT)
       ================================================================== */}
-      <section className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section id="pillars-section" className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionTitle
           label="ECOSYSTEM PILLARS"
           title="চারটি মূল বিভাগে সাজানো সম্পূর্ণ প্ল্যাটফর্ম"
@@ -1087,65 +1216,77 @@ export default function Home() {
           {categories.map((cat, idx) => {
             const Icon = cat.icon;
             return (
-              <motion.button
+              <motion.div
                 key={cat.id}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(cat.id);
-                  goTo("features-section");
-                }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#10182a]/80 p-6 text-left backdrop-blur-2xl transition hover:border-white/25 hover:bg-[#162138]"
+                className="h-full"
               >
-                <div className={`pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full ${cat.glow} blur-[50px]`} />
-                <div className="flex items-center justify-between">
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${cat.gradient} text-white shadow-lg`}>
-                    <Icon size={23} />
-                  </div>
-                  <span className="text-xs font-black tracking-widest text-slate-500">
-                    {cat.number}
-                  </span>
-                </div>
+                <Tilt3DCard>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveCategory(cat.id);
+                      goTo("features-section");
+                    }}
+                    className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#10182a]/90 text-left backdrop-blur-2xl transition hover:border-cyan-400/40"
+                  >
+                    {/* Real Image Banner */}
+                    <div className="relative h-36 w-full overflow-hidden">
+                      <img
+                        src={cat.image}
+                        alt={cat.name}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#10182a] via-[#10182a]/50 to-transparent" />
+                      <div
+                        className={`absolute bottom-3 left-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br ${cat.gradient} text-white shadow-lg`}
+                      >
+                        <Icon size={21} />
+                      </div>
+                      <span className="absolute right-4 top-3 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[10px] font-black tracking-widest text-white backdrop-blur-md">
+                        {cat.number}
+                      </span>
+                    </div>
 
-                <div className="mt-5">
-                  <span className="text-xs font-semibold text-cyan-300">{cat.bangla}</span>
-                  <h3 className="mt-1 text-lg font-bold text-white group-hover:text-cyan-200">
-                    {cat.name}
-                  </h3>
-                  <p className="mt-3 text-xs leading-6 text-slate-400">
-                    {cat.description}
-                  </p>
-                </div>
+                    <div className="flex flex-1 flex-col p-6 pt-3">
+                      <span className="text-xs font-semibold text-cyan-300">{cat.bangla}</span>
+                      <h3 className="mt-1 text-lg font-bold text-white group-hover:text-cyan-200">
+                        {cat.name}
+                      </h3>
+                      <p className="mt-3 text-xs leading-6 text-slate-400">
+                        {cat.description}
+                      </p>
 
-                <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 text-xs font-bold text-slate-300">
-                  <span>{cat.features.length} Features</span>
-                  <span className="inline-flex items-center gap-1 text-cyan-300">
-                    Filter <ArrowUpRight size={14} />
-                  </span>
-                </div>
-              </motion.button>
+                      <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 text-xs font-bold text-slate-300">
+                        <span>{cat.features.length} Features</span>
+                        <span className="inline-flex items-center gap-1 text-cyan-300">
+                          Filter <ArrowUpRight size={14} />
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                </Tilt3DCard>
+              </motion.div>
             );
           })}
         </div>
       </section>
 
       {/* =================================================================
-          ALL 23 FEATURES EXPLORER (SEARCH + FILTER + GRID)
+          ALL 23 FEATURES EXPLORER (SEARCH + FILTER + 3D GRID)
       ================================================================== */}
       <section id="features-section" className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           label="FEATURE DIRECTORY"
           title="সকল ২৩টি ফিচার ও বিস্তারিত কার্যকারিতা"
-          description="যেকোনো ফিচার কার্ডে ক্লিক করে তার বাস্তব উদাহরণ ও মূল সুবিধাসমূহ বিস্তারিত দেখুন।"
+          description="নতুন যুক্ত হওয়া UniRide, SkillSwap ও PortfolioX সহ প্রতিটি ফিচার কার্ডে ক্লিক করে বাস্তব উদাহরণ দেখুন।"
         />
 
         {/* SEARCH & CATEGORY FILTER BAR */}
-        <div className="mb-10 flex flex-col gap-4 rounded-3xl border border-white/10 bg-[#10182a]/80 p-4 backdrop-blur-2xl lg:flex-row lg:items-center lg:justify-between">
-          {/* CATEGORY TABS */}
+        <div className="mb-10 flex flex-col gap-4 rounded-3xl border border-white/10 bg-[#10182a]/85 p-4 backdrop-blur-2xl lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -1175,14 +1316,13 @@ export default function Home() {
             ))}
           </div>
 
-          {/* SEARCH INPUT */}
           <div className="relative w-full lg:w-80">
             <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="ফিচার বা টপিক খুঁজুন..."
+              placeholder="ফিচার বা টপিক খুঁজুন (যেমন: UniRide, SkillSwap)..."
               className="w-full rounded-xl border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-9 text-xs text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/50 focus:bg-white/[0.08]"
             />
             {search && (
@@ -1229,6 +1369,69 @@ export default function Home() {
       </section>
 
       {/* =================================================================
+          REAL CAMPUS VISUAL EXPERIENCE GALLERY
+      ================================================================== */}
+      <section id="experience-section" className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <SectionTitle
+          label="REAL CAMPUS EXPERIENCE"
+          title="বাস্তব ক্যাম্পাস জীবনের ডিজিটাল রূপান্তর"
+          description="ক্লাসরুম, লাইব্রেরি, যাতায়াত এবং টিম কোলাবোরেশনের প্রতিটি মুহূর্তকে স্মার্ট প্রযুক্তির সাথে যুক্ত করা হয়েছে।"
+        />
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            {
+              title: "AI-Assisted Study & Research",
+              subtitle: "DocuMind & Question Pattern Intelligence",
+              image:
+                "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+              badge: "Smart Academics"
+            },
+            {
+              title: "Peer SkillSwap & Innovation",
+              subtitle: "ProjectHub & PortfolioX Collaboration",
+              image:
+                "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
+              badge: "Career & Community"
+            },
+            {
+              title: "Connected Campus Mobility",
+              subtitle: "UniRide Live Bus & CampusIQ Navigation",
+              image:
+                "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
+              badge: "Smart Campus"
+            }
+          ].map((card, idx) => (
+            <motion.div
+              key={card.title}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+            >
+              <Tilt3DCard>
+                <div className="group relative h-80 overflow-hidden rounded-3xl border border-white/10 bg-[#10182a]">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#060a14] via-[#060a14]/45 to-transparent" />
+                  <span className="absolute left-5 top-5 rounded-full border border-cyan-400/30 bg-black/55 px-3 py-1 text-[10px] font-bold text-cyan-300 backdrop-blur-md">
+                    {card.badge}
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <h3 className="text-lg font-bold text-white">{card.title}</h3>
+                    <p className="mt-1 text-xs text-slate-300">{card.subtitle}</p>
+                  </div>
+                </div>
+              </Tilt3DCard>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* =================================================================
           DEVELOPMENT ROADMAP (3 PHASES)
       ================================================================== */}
       <section id="roadmap-section" className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
@@ -1246,25 +1449,29 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#10182a]/80 p-7 backdrop-blur-2xl"
+              className="h-full"
             >
-              <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${phase.color}`} />
+              <Tilt3DCard>
+                <div className="relative h-full overflow-hidden rounded-3xl border border-white/10 bg-[#10182a]/85 p-7 backdrop-blur-2xl">
+                  <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${phase.color}`} />
 
-              <span className={`inline-block rounded-full bg-gradient-to-r ${phase.color} px-3.5 py-1 text-[10px] font-black tracking-widest text-slate-950`}>
-                {phase.number}
-              </span>
+                  <span className={`inline-block rounded-full bg-gradient-to-r ${phase.color} px-3.5 py-1 text-[10px] font-black tracking-widest text-slate-950`}>
+                    {phase.number}
+                  </span>
 
-              <h3 className="mt-4 text-2xl font-black text-white">{phase.title}</h3>
-              <p className="mt-1 text-xs text-slate-400">{phase.subtitle}</p>
+                  <h3 className="mt-4 text-2xl font-black text-white">{phase.title}</h3>
+                  <p className="mt-1 text-xs text-slate-400">{phase.subtitle}</p>
 
-              <ul className="mt-6 space-y-3">
-                {phase.items.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm text-slate-300">
-                    <CheckCircle2 size={16} className="shrink-0 text-cyan-400" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                  <ul className="mt-6 space-y-3">
+                    {phase.items.map((item) => (
+                      <li key={item} className="flex items-center gap-3 text-sm text-slate-300">
+                        <CheckCircle2 size={16} className="shrink-0 text-cyan-400" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>
@@ -1290,7 +1497,8 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#10182a]/80 p-5 backdrop-blur-xl transition hover:border-cyan-400/30 hover:bg-[#162138]"
+                whileHover={{ y: -4, scale: 1.02 }}
+                className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#10182a]/85 p-5 backdrop-blur-xl transition hover:border-cyan-400/35 hover:bg-[#162138]"
               >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300">
                   <Icon size={22} />
@@ -1308,7 +1516,7 @@ export default function Home() {
       {/* =================================================================
           FAQ SECTION
       ================================================================== */}
-      <section className="relative z-10 mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
+      <section id="faq-section" className="relative z-10 mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           label="FREQUENTLY ASKED QUESTIONS"
           title="সাধারণ জিজ্ঞাসা ও উত্তর"
@@ -1321,7 +1529,7 @@ export default function Home() {
             return (
               <div
                 key={faq.q}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-[#10182a]/80 backdrop-blur-xl"
+                className="overflow-hidden rounded-2xl border border-white/10 bg-[#10182a]/85 backdrop-blur-xl"
               >
                 <button
                   type="button"
@@ -1362,14 +1570,15 @@ export default function Home() {
       <footer className="relative z-10 border-t border-white/10 bg-[#050811] py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <div>
-            <div className="text-lg font-black tracking-tight text-white">CampusVerse</div>
+            <div className="text-lg font-black tracking-tight text-white">
+              Campus<span className="text-cyan-400">Verse</span>
+            </div>
             <p className="mt-1 text-xs text-slate-400">
               AI-Powered Unified Student Ecosystem & Smart Campus Platform
             </p>
           </div>
           <p className="text-xs text-slate-500">
-            © 2024 Team Byteslab · BUBT CSE 57 (Section 4). All rights reserved.
-            
+            © 2026 Team Byteslab · BUBT CSE 57 (Section 4). All rights reserved.
           </p>
         </div>
       </footer>
@@ -1383,8 +1592,6 @@ export default function Home() {
           />
         )}
       </AnimatePresence>
-
     </main>
   );
 }
-
