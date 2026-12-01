@@ -22,7 +22,6 @@ import {
   BarChart3,
   Bookmark,
   Search,
-  Menu,
   X,
   Download,
   Eye,
@@ -39,22 +38,19 @@ import {
   Grid,
   List,
   ArrowUp,
-  ArrowUpRight,
   CheckCircle2,
   Database,
   Sun,
   Moon,
-  Flame,
   Clock,
   FileCheck2,
   ZoomIn,
   ZoomOut,
-  Check,
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
   BookMarked,
-  Layers3,
+  Home,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -81,11 +77,11 @@ import {
 
 /**
  * ============================================================================
- * BUBT ACADEMIC RESOURCE HUB — 3D GLASSMORPHISM, VISUAL PDF & ANALYTICS EDITION
- * Step 1: Select Department (e.g. CSE)
- * Step 2: Select Semester (1 - 12)
- * Step 3: Explore Visual 3D PDFs (Books, Notes, Assignments, Labs, Midterm/Final)
- * Step 4: Comprehensive Statistical Report (Pie, Bar, Area, Line & Radar Charts)
+ * BUBT ACADEMIC RESOURCE HUB — PROGRESSIVE 3-STAGE MODERN UI EDITION
+ * Stage 1: ONLY Departments visible
+ * Stage 2: Click Department -> ONLY 12 Semesters visible
+ * Stage 3: Click Semester -> All Resources (Books, Notes, Labs, Exams) +
+ *          Bottom Statistical Dashboard (5 Interactive Animated Charts)
  * ============================================================================
  */
 
@@ -99,7 +95,6 @@ const DEPARTMENTS = [
     resources: 420,
     gradient: "from-violet-600 via-indigo-600 to-cyan-500",
     softBg: "from-violet-500/20 via-indigo-500/10 to-cyan-500/20",
-    accentHex: "#6366f1",
     badge: "Most Popular",
     iconName: "Cpu",
   },
@@ -112,7 +107,6 @@ const DEPARTMENTS = [
     resources: 245,
     gradient: "from-amber-500 via-orange-500 to-rose-500",
     softBg: "from-amber-500/20 via-orange-500/10 to-rose-500/20",
-    accentHex: "#f97316",
     badge: "Engineering",
     iconName: "Zap",
   },
@@ -125,7 +119,6 @@ const DEPARTMENTS = [
     resources: 165,
     gradient: "from-fuchsia-600 via-pink-500 to-rose-500",
     softBg: "from-fuchsia-500/20 via-pink-500/10 to-rose-500/20",
-    accentHex: "#d946ef",
     badge: "Applied Tech",
     iconName: "Scissors",
   },
@@ -138,7 +131,6 @@ const DEPARTMENTS = [
     resources: 180,
     gradient: "from-emerald-500 via-teal-500 to-cyan-500",
     softBg: "from-emerald-500/20 via-teal-500/10 to-cyan-500/20",
-    accentHex: "#10b981",
     badge: "Business",
     iconName: "Briefcase",
   },
@@ -151,7 +143,6 @@ const DEPARTMENTS = [
     resources: 85,
     gradient: "from-rose-500 via-pink-500 to-amber-500",
     softBg: "from-rose-500/20 via-pink-500/10 to-amber-500/20",
-    accentHex: "#f43f5e",
     badge: "Humanities",
     iconName: "Globe",
   },
@@ -164,7 +155,6 @@ const DEPARTMENTS = [
     resources: 65,
     gradient: "from-purple-600 via-violet-500 to-blue-500",
     softBg: "from-purple-500/20 via-violet-500/10 to-blue-500/20",
-    accentHex: "#8b5cf6",
     badge: "Social Science",
     iconName: "Coins",
   },
@@ -177,7 +167,6 @@ const DEPARTMENTS = [
     resources: 55,
     gradient: "from-sky-500 via-blue-600 to-indigo-600",
     softBg: "from-sky-500/20 via-blue-500/10 to-indigo-500/20",
-    accentHex: "#0284c7",
     badge: "Legal Studies",
     iconName: "Scale",
   },
@@ -190,7 +179,6 @@ const DEPARTMENTS = [
     resources: 35,
     gradient: "from-teal-500 via-cyan-500 to-indigo-500",
     softBg: "from-teal-500/20 via-cyan-500/10 to-indigo-500/20",
-    accentHex: "#14b8a6",
     badge: "Foundation",
     iconName: "GraduationCap",
   },
@@ -201,88 +189,43 @@ const CSE_SEMESTER_3_SUBJECTS = [
     id: "cse-211",
     code: "CSE 211",
     name: "Data Structures & Algorithms",
-    credits: 3.0,
     color: "from-violet-500 to-indigo-600",
   },
   {
     id: "cse-213",
     code: "CSE 213",
     name: "Object Oriented Programming",
-    credits: 3.0,
     color: "from-cyan-500 to-blue-600",
   },
   {
     id: "cse-205",
     code: "CSE 205",
     name: "Discrete Mathematics",
-    credits: 3.0,
     color: "from-fuchsia-500 to-pink-600",
   },
   {
     id: "mat-201",
     code: "MAT 201",
     name: "Coordinate Geometry & Vector Calculus",
-    credits: 3.0,
     color: "from-emerald-500 to-teal-600",
   },
   {
     id: "ben-101",
     code: "BEN 101",
     name: "Functional Bengali",
-    credits: 2.0,
     color: "from-amber-500 to-orange-600",
   },
 ];
 
 const ACADEMIC_MODULES = [
-  {
-    id: "ALL",
-    title: "All PDFs",
-    gradient: "from-indigo-600 to-cyan-600",
-    iconName: "Layers",
-  },
-  {
-    id: "Books",
-    title: "Books",
-    gradient: "from-violet-600 via-purple-600 to-indigo-600",
-    iconName: "BookOpen",
-  },
-  {
-    id: "Lecture Notes",
-    title: "Lecture Notes",
-    gradient: "from-cyan-500 via-sky-500 to-blue-600",
-    iconName: "FileText",
-  },
-  {
-    id: "Assignments",
-    title: "Assignments",
-    gradient: "from-emerald-500 via-teal-500 to-green-600",
-    iconName: "ClipboardList",
-  },
-  {
-    id: "Lab Reports",
-    title: "Lab & Lab Reports",
-    gradient: "from-amber-500 via-orange-500 to-red-500",
-    iconName: "FlaskConical",
-  },
-  {
-    id: "Suggestions",
-    title: "Suggestions",
-    gradient: "from-pink-500 via-rose-500 to-fuchsia-600",
-    iconName: "Lightbulb",
-  },
-  {
-    id: "Midterm Questions",
-    title: "Midterm Qs",
-    gradient: "from-blue-500 via-indigo-500 to-violet-600",
-    iconName: "FileQuestion",
-  },
-  {
-    id: "Final Questions",
-    title: "Final Qs",
-    gradient: "from-fuchsia-500 via-purple-600 to-pink-600",
-    iconName: "Award",
-  },
+  { id: "ALL", title: "All PDFs", gradient: "from-indigo-600 to-cyan-600", iconName: "Layers" },
+  { id: "Books", title: "Books", gradient: "from-violet-600 via-purple-600 to-indigo-600", iconName: "BookOpen" },
+  { id: "Lecture Notes", title: "Lecture Notes", gradient: "from-cyan-500 via-sky-500 to-blue-600", iconName: "FileText" },
+  { id: "Assignments", title: "Assignments", gradient: "from-emerald-500 via-teal-500 to-green-600", iconName: "ClipboardList" },
+  { id: "Lab Reports", title: "Lab Reports", gradient: "from-amber-500 via-orange-500 to-red-500", iconName: "FlaskConical" },
+  { id: "Suggestions", title: "Suggestions", gradient: "from-pink-500 via-rose-500 to-fuchsia-600", iconName: "Lightbulb" },
+  { id: "Midterm Questions", title: "Midterm Qs", gradient: "from-blue-500 via-indigo-500 to-violet-600", iconName: "FileQuestion" },
+  { id: "Final Questions", title: "Final Qs", gradient: "from-fuchsia-500 via-purple-600 to-pink-600", iconName: "Award" },
 ];
 
 const CATEGORY_STYLES = {
@@ -744,114 +687,7 @@ function buildResourcesForDeptAndSemester(deptCode, semesterNum) {
   }));
 }
 
-const QUESTION_PATTERNS = {
-  MIDTERM: [
-    {
-      id: "qp-mid-1",
-      qNum: "Question 01",
-      subject: "Data Structures & Algorithms (CSE 211)",
-      topic: "Asymptotic Complexity, Recurrence Relations & Array Memory Addressing",
-      marks: 6,
-      bloomLevel: "Analyze & Evaluate",
-      breakdown: "Part A: Big-O Proof (3M) • Part B: 2D Array Calculation (3M)",
-      gradient: "from-violet-500 to-indigo-600",
-    },
-    {
-      id: "qp-mid-2",
-      qNum: "Question 02",
-      subject: "Object Oriented Programming (CSE 213)",
-      topic: "Class Encapsulation, Friend Functions & Constructor Overloading",
-      marks: 6,
-      bloomLevel: "Apply & Create",
-      breakdown: "Part A: C++ Class Design (4M) • Part B: Object Trace (2M)",
-      gradient: "from-cyan-500 to-blue-600",
-    },
-    {
-      id: "qp-mid-3",
-      qNum: "Question 03",
-      subject: "Discrete Mathematics (CSE 205)",
-      topic: "Predicate Logic, Nested Quantifiers & Rules of Inference",
-      marks: 6,
-      bloomLevel: "Understand & Apply",
-      breakdown: "Part A: Validity Proof (3M) • Part B: Contrapositive (3M)",
-      gradient: "from-fuchsia-500 to-pink-600",
-    },
-    {
-      id: "qp-mid-4",
-      qNum: "Question 04",
-      subject: "Coordinate Geometry & Vector Calculus (MAT 201)",
-      topic: "Direction Cosines, Equation of Planes & Angle Between Lines",
-      marks: 6,
-      bloomLevel: "Apply",
-      breakdown: "Part A: Plane Derivation (3M) • Part B: Shortest Distance (3M)",
-      gradient: "from-emerald-500 to-teal-600",
-    },
-    {
-      id: "qp-mid-5",
-      qNum: "Question 05",
-      subject: "Functional Bengali (BEN 101)",
-      topic: "প্রমিত বাংলা বানান শুদ্ধিকরণ ও ভাবসম্প্রসারণ",
-      marks: 6,
-      bloomLevel: "Remember & Analyze",
-      breakdown: "Part A: Spelling Correction (3M) • Part B: Amplification (3M)",
-      gradient: "from-amber-500 to-orange-600",
-    },
-  ],
-  FINAL: [
-    {
-      id: "qp-fin-1",
-      qNum: "Question 01",
-      subject: "Data Structures & Algorithms (CSE 211)",
-      topic: "AVL Tree Rotations, Dijkstra's Shortest Path & Hashing",
-      marks: 8,
-      bloomLevel: "Analyze & Design",
-      breakdown: "Part A: AVL Insertion (4M) • Part B: Dijkstra Relaxation (4M)",
-      gradient: "from-violet-500 to-indigo-600",
-    },
-    {
-      id: "qp-fin-2",
-      qNum: "Question 02",
-      subject: "Object Oriented Programming (CSE 213)",
-      topic: "Virtual Base Classes, Templates & Custom Exception Handling",
-      marks: 8,
-      bloomLevel: "Create & Evaluate",
-      breakdown: "Part A: Diamond Inheritance (3M) • Part B: Exception Module (5M)",
-      gradient: "from-cyan-500 to-blue-600",
-    },
-    {
-      id: "qp-fin-3",
-      qNum: "Question 03",
-      subject: "Discrete Mathematics (CSE 205)",
-      topic: "Mathematical Induction, Graph Isomorphism & Spanning Trees",
-      marks: 8,
-      bloomLevel: "Analyze",
-      breakdown: "Part A: Strong Induction (4M) • Part B: Kruskal's MST (4M)",
-      gradient: "from-fuchsia-500 to-pink-600",
-    },
-    {
-      id: "qp-fin-4",
-      qNum: "Question 04",
-      subject: "Coordinate Geometry & Vector Calculus (MAT 201)",
-      topic: "Vector Differentiation, Gradient, Divergence, Curl & Green's Theorem",
-      marks: 8,
-      bloomLevel: "Apply & Evaluate",
-      breakdown: "Part A: Vector Field Test (3M) • Part B: Theorem Proof (5M)",
-      gradient: "from-emerald-500 to-teal-600",
-    },
-    {
-      id: "qp-fin-5",
-      qNum: "Question 05",
-      subject: "Functional Bengali (BEN 101)",
-      topic: "দাপ্তরিক প্রতিবেদন রচনা ও নির্বাচিত সাহিত্য বিশ্লেষণ",
-      marks: 8,
-      bloomLevel: "Evaluate & Create",
-      breakdown: "Part A: Report Drafting (4M) • Part B: Critical Essay (4M)",
-      gradient: "from-amber-500 to-orange-600",
-    },
-  ],
-};
-
-// Statistical Report Datasets (5 Charts)
+// 5 Statistical Report Datasets (Bottom Dashboard)
 const DISTRIBUTION_DATA = [
   { name: "Lecture Notes", value: 32, count: 400, color: "#06b6d4" },
   { name: "Books (PDF)", value: 24, count: 300, color: "#8b5cf6" },
@@ -901,10 +737,6 @@ const SUBJECT_COVERAGE_RADAR = [
   { subject: "Lab Manuals", coverage: 95, examPrep: 94 },
 ];
 
-/**
- * Generates a real valid multi-page PDF binary blob in pure client-side JS
- * so clicking "Download PDF" saves an authentic, readable .pdf file!
- */
 function createRealPdfBlob(resource) {
   const escapePdfText = (str) =>
     String(str)
@@ -1045,11 +877,6 @@ function AnimatedCounter({ value, duration = 900 }) {
   return <span>{displayValue.toLocaleString()}</span>;
 }
 
-/**
- * Realistic 3D Visual Book & PDF Document Cover Component
- * Renders a tactile 3D book jacket with spine grooves, page-edge stack,
- * realistic document lines, BUBT seal, and interactive hover lift.
- */
 function Visual3DPdfCover({ resource, onPreview }) {
   const style = CATEGORY_STYLES[resource.category] || CATEGORY_STYLES["Lecture Notes"];
   const isBook = resource.category === "Books";
@@ -1059,7 +886,6 @@ function Visual3DPdfCover({ resource, onPreview }) {
       onClick={onPreview}
       className={`relative h-52 w-full rounded-2xl bg-gradient-to-br ${style.coverBg} p-4 text-white overflow-hidden cursor-pointer group select-none shadow-xl border border-white/10`}
     >
-      {/* Subtle Blueprint Grid */}
       <div
         className="absolute inset-0 opacity-15"
         style={{
@@ -1068,11 +894,8 @@ function Visual3DPdfCover({ resource, onPreview }) {
           backgroundSize: "14px 14px",
         }}
       />
-
-      {/* Ambient Neon Glow */}
       <div className="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none" />
 
-      {/* Top Metadata Strip */}
       <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="px-2.5 py-1 rounded-lg bg-black/45 backdrop-blur-md text-[10px] font-black tracking-wider uppercase border border-white/15 flex items-center gap-1.5">
           <FileCheck2 className="w-3 h-3 text-cyan-300" />
@@ -1083,7 +906,6 @@ function Visual3DPdfCover({ resource, onPreview }) {
         </span>
       </div>
 
-      {/* Main Content + Realistic 3D Hardcover Book / Document Sheet */}
       <div className="relative z-10 mt-3 flex items-end justify-between gap-3 h-36">
         <div className="flex-1 min-w-0 pb-1">
           <span className="inline-block px-2 py-0.5 rounded bg-amber-400/20 border border-amber-300/30 text-amber-200 text-[9px] font-black tracking-wider">
@@ -1100,13 +922,10 @@ function Visual3DPdfCover({ resource, onPreview }) {
           </span>
         </div>
 
-        {/* Realistic 3D Book / Multi-Page PDF Stack */}
         <div className="relative w-28 h-36 shrink-0 transform group-hover:-translate-y-2.5 group-hover:-rotate-2 transition-all duration-300">
-          {/* Stacked Paper Edges (Page Thickness Effect) */}
           <div className="absolute inset-0 translate-x-2 translate-y-1.5 rounded-r-lg rounded-l-sm bg-slate-300 shadow-md" />
           <div className="absolute inset-0 translate-x-1 translate-y-0.5 rounded-r-lg rounded-l-sm bg-slate-100 border-r border-slate-300" />
 
-          {/* Front Book Cover / Document Sheet */}
           <div
             className={`relative w-full h-full rounded-r-lg rounded-l-sm bg-gradient-to-b from-white via-slate-50 to-slate-100 text-slate-900 p-2.5 shadow-2xl border-t-4 ${
               style.accentBorder
@@ -1114,9 +933,7 @@ function Visual3DPdfCover({ resource, onPreview }) {
               isBook ? "border-l-[8px] border-l-slate-900" : "border-l-[4px] border-l-indigo-600"
             }`}
           >
-            {/* Realistic Spine Crease */}
             <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-r from-black/20 to-transparent pointer-events-none" />
-
             <div>
               <div className="flex items-center justify-between border-b border-slate-200 pb-1">
                 <span className="text-[7px] font-black text-indigo-800 tracking-tight flex items-center gap-0.5">
@@ -1131,7 +948,6 @@ function Visual3DPdfCover({ resource, onPreview }) {
                 {resource.title}
               </p>
 
-              {/* Simulated Realistic Document Paragraphs & Diagram Box */}
               <div className="mt-1.5 space-y-1">
                 <div className="h-1 w-full rounded bg-slate-300" />
                 <div className="h-1 w-11/12 rounded bg-slate-200" />
@@ -1202,7 +1018,8 @@ function AuroraTiltCard({ children, className = "", onClick }) {
             ? {}
             : { rotateX, rotateY, transformStyle: "preserve-3d" }
         }
-        whileHover={prefersReducedMotion ? {} : { y: -5 }}
+        whileHover={prefersReducedMotion ? {} : { y: -6, scale: 1.01 }}
+        whileTap={prefersReducedMotion ? {} : { scale: 0.985 }}
         transition={{ type: "spring", stiffness: 300, damping: 24 }}
         className={`relative overflow-hidden rounded-3xl transition-all duration-300 ${className}`}
       >
@@ -1210,7 +1027,7 @@ function AuroraTiltCard({ children, className = "", onClick }) {
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: spotlight.opacity,
-            background: `radial-gradient(420px circle at ${spotlight.x}% ${spotlight.y}%, rgba(56, 189, 248, 0.16), transparent 75%)`,
+            background: `radial-gradient(420px circle at ${spotlight.x}% ${spotlight.y}%, rgba(56, 189, 248, 0.18), transparent 75%)`,
           }}
         />
         <div className="relative z-10 h-full">{children}</div>
@@ -1260,29 +1077,27 @@ export default function BUBTAcademicResourceHub() {
   const prefersReducedMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
 
-  // Default to Dark Navy Glassmorphism (#070b16 & #0d1428)
+  // Modern Dark Glassmorphism Default
   const [darkMode, setDarkMode] = useState(true);
-  const [activeNav, setActiveNav] = useState("step-flow");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  // Step-by-Step Flow States:
-  // Step 1: Department -> Step 2: Semester -> Step 3: Visual PDFs
+  // Strict 3-Stage Navigation States:
+  // Stage 1: selectedDepartment === null -> ONLY Departments shown
+  // Stage 2: selectedDepartment !== null && selectedSemester === null -> ONLY 12 Semesters shown
+  // Stage 3: selectedDepartment !== null && selectedSemester !== null -> Resources + Bottom 5-Chart Dashboard shown
   const [selectedDepartment, setSelectedDepartment] = useState(null);
   const [selectedSemester, setSelectedSemester] = useState(null);
+
   const [selectedSubject, setSelectedSubject] = useState("ALL");
   const [selectedCategory, setSelectedCategory] = useState("ALL");
-
-  // Search, View & Reader States
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState("grid");
   const [sortBy, setSortBy] = useState("newest");
-  const [questionTab, setQuestionTab] = useState("MIDTERM");
+
   const [previewResource, setPreviewResource] = useState(null);
   const [readerZoom, setReaderZoom] = useState(100);
   const [readerPage, setReaderPage] = useState(1);
 
-  // Persisted Student Bookmarks & Download Counters
   const [bookmarks, setBookmarks] = useState(["res-106", "res-101", "res-114"]);
   const [downloadCounts, setDownloadCounts] = useState({});
   const [toast, setToast] = useState(null);
@@ -1290,8 +1105,8 @@ export default function BUBTAcademicResourceHub() {
   useEffect(() => {
     setMounted(true);
     try {
-      const savedBookmarks = localStorage.getItem("bubt_hub_bookmarks_v5");
-      const savedTheme = localStorage.getItem("bubt_hub_theme_v5");
+      const savedBookmarks = localStorage.getItem("bubt_hub_bookmarks_v6");
+      const savedTheme = localStorage.getItem("bubt_hub_theme_v6");
       if (savedBookmarks) {
         const parsed = JSON.parse(savedBookmarks);
         if (Array.isArray(parsed)) setBookmarks(parsed);
@@ -1309,8 +1124,8 @@ export default function BUBTAcademicResourceHub() {
   useEffect(() => {
     if (!mounted) return;
     try {
-      localStorage.setItem("bubt_hub_bookmarks_v5", JSON.stringify(bookmarks));
-      localStorage.setItem("bubt_hub_theme_v5", darkMode ? "dark" : "light");
+      localStorage.setItem("bubt_hub_bookmarks_v6", JSON.stringify(bookmarks));
+      localStorage.setItem("bubt_hub_theme_v6", darkMode ? "dark" : "light");
     } catch {
       // Ignore storage errors
     }
@@ -1322,58 +1137,40 @@ export default function BUBTAcademicResourceHub() {
 
   useEffect(() => {
     if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 3400);
+    const timer = setTimeout(() => setToast(null), 3200);
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const scrollToElement = (elementId, navKey = elementId) => {
-    setActiveNav(navKey);
-    setMobileMenuOpen(false);
-    setTimeout(() => {
-      const el = document.getElementById(elementId);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 88;
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-      }
-    }, 120);
-  };
-
-  // Step 1 Handler: Select Department -> Reveal Semester Selector
+  // Stage 1 -> Stage 2
   const handleSelectDepartment = (deptCode) => {
     setSelectedDepartment(deptCode);
     setSelectedSemester(null);
     setSelectedSubject("ALL");
     setSelectedCategory("ALL");
-    triggerToast(
-      `Step 1: ${deptCode} Selected`,
-      `Now select your Semester (1–12) to unlock ${deptCode} PDFs.`
-    );
-    scrollToElement("semester-step", "step-flow");
+    setSearchQuery("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Step 2 Handler: Select Semester -> Reveal All Resources & Visual PDFs
+  // Stage 2 -> Stage 3
   const handleSelectSemester = (semNum) => {
     setSelectedSemester(semNum);
     setSelectedSubject("ALL");
     setSelectedCategory("ALL");
-    triggerToast(
-      `Step 2: Semester ${semNum} Unlocked`,
-      `Showing all Books, Notes, Assignments, Labs & Exam PDFs for ${selectedDepartment} Sem ${semNum}.`
-    );
-    scrollToElement("resources-step", "resources");
+    setSearchQuery("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Instant Shortcut for CSE -> Semester 3
-  const handleQuickLaunchCseSem3 = () => {
-    setSelectedDepartment("CSE");
-    setSelectedSemester(3);
-    setSelectedSubject("ALL");
-    setSelectedCategory("ALL");
-    triggerToast(
-      "CSE → Semester 3 Loaded",
-      "Click any 3D PDF cover to read pages or download the real PDF."
-    );
-    scrollToElement("resources-step", "resources");
+  // Reset to Stage 1
+  const handleBackToDepartments = () => {
+    setSelectedDepartment(null);
+    setSelectedSemester(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Back to Stage 2
+  const handleBackToSemesters = () => {
+    setSelectedSemester(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const activeResources = useMemo(() => {
@@ -1446,7 +1243,6 @@ export default function BUBTAcademicResourceHub() {
     });
   };
 
-  // Downloads an actual valid multi-page .pdf file!
   const handleDownloadRealPdf = (resource) => {
     setDownloadCounts((prev) => ({
       ...prev,
@@ -1467,7 +1263,7 @@ export default function BUBTAcademicResourceHub() {
     URL.revokeObjectURL(url);
 
     triggerToast(
-      "Real PDF Downloaded",
+      "PDF Downloaded",
       `Saved "${resource.title}" (${resource.fileSize}) to your device.`
     );
   };
@@ -1480,19 +1276,11 @@ export default function BUBTAcademicResourceHub() {
 
   const currentDeptObj = DEPARTMENTS.find((d) => d.code === selectedDepartment);
 
-  // Dark Navy Glassmorphism Card Tokens (#0d1428)
   const surfaceCard = darkMode
     ? "bg-[#0d1428]/85 border-cyan-500/15 text-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
     : "bg-white/90 border-white text-slate-900 shadow-[0_18px_45px_rgba(99,102,241,0.08)]";
 
   const subText = darkMode ? "text-slate-400" : "text-slate-600";
-
-  const NAV_ITEMS = [
-    { key: "step-flow", label: "1. Department & Semester", icon: Building2 },
-    { key: "resources", label: "2. Visual PDF Vault", icon: FileText },
-    { key: "patterns", label: "3. Midterm & Final Qs", icon: Award },
-    { key: "analytics", label: "4. Statistical Reports", icon: BarChart3 },
-  ];
 
   return (
     <div
@@ -1502,31 +1290,38 @@ export default function BUBTAcademicResourceHub() {
           : "bg-[#F4F6FF] text-slate-900"
       }`}
     >
-      {/* Ambient 3D Neon Aurora Background Glows */}
+      {/* Ambient Modern Aurora Orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? {}
+              : { scale: [1, 1.08, 1], opacity: [0.22, 0.3, 0.22] }
+          }
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           className={`absolute -top-32 -left-24 w-[560px] h-[560px] rounded-full blur-[140px] ${
             darkMode
-              ? "bg-indigo-600/20"
+              ? "bg-indigo-600/25"
               : "bg-gradient-to-tr from-violet-400/35 via-fuchsia-300/30 to-cyan-300/35"
           }`}
         />
-        <div
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? {}
+              : { scale: [1, 1.1, 1], opacity: [0.18, 0.26, 0.18] }
+          }
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           className={`absolute top-1/3 -right-28 w-[520px] h-[520px] rounded-full blur-[140px] ${
             darkMode
-              ? "bg-cyan-500/15"
+              ? "bg-cyan-500/20"
               : "bg-gradient-to-bl from-cyan-400/35 via-sky-300/30 to-emerald-300/30"
-          }`}
-        />
-        <div
-          className={`absolute bottom-0 left-1/3 w-[480px] h-[480px] rounded-full blur-[150px] ${
-            darkMode ? "bg-fuchsia-600/15" : "bg-fuchsia-300/20"
           }`}
         />
       </div>
 
       {/* =====================================================================
-          FLOATING GLASSMORPHISM HEADER
+          MINIMAL MODERN GLASSMORPHISM TOP BAR
       ===================================================================== */}
       <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3">
         <div
@@ -1536,9 +1331,9 @@ export default function BUBTAcademicResourceHub() {
               : "bg-white/85 border-white shadow-[0_10px_35px_rgba(79,70,229,0.09)]"
           }`}
         >
-          {/* Brand Logo */}
+          {/* Logo */}
           <button
-            onClick={() => scrollToElement("hero-top", "step-flow")}
+            onClick={handleBackToDepartments}
             className="flex items-center gap-3 text-left group shrink-0"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 via-fuchsia-500 to-cyan-400 p-[2px] shadow-lg group-hover:scale-105 transition-transform">
@@ -1555,452 +1350,317 @@ export default function BUBTAcademicResourceHub() {
                 BUBT ACADEMIC HUB
               </span>
               <p className={`text-[11px] font-medium hidden sm:block ${subText}`}>
-                Department &rarr; Semester &rarr; 3D Visual PDFs
+                {!selectedDepartment
+                  ? "Step 1: Choose Department"
+                  : !selectedSemester
+                  ? `Step 2: ${selectedDepartment} • Choose Semester`
+                  : `Step 3: ${selectedDepartment} • Semester ${selectedSemester}`}
               </p>
             </div>
           </button>
 
-          {/* Desktop Navigation Pills */}
-          <nav className="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-white/5 border border-white/5">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeNav === item.key;
-              return (
+          {/* Interactive Breadcrumb Trail */}
+          <div className="hidden md:flex items-center gap-2 text-xs font-extrabold">
+            <button
+              onClick={handleBackToDepartments}
+              className={`px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all ${
+                !selectedDepartment
+                  ? "bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow"
+                  : darkMode
+                  ? "bg-white/5 text-slate-300 hover:bg-white/10"
+                  : "bg-slate-100 text-slate-700"
+              }`}
+            >
+              <Home className="w-3.5 h-3.5" />
+              Departments
+            </button>
+
+            {selectedDepartment && (
+              <>
+                <ChevronRight className="w-4 h-4 text-slate-500" />
                 <button
-                  key={item.key}
-                  onClick={() => scrollToElement(item.key, item.key)}
-                  className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${
-                    isActive
-                      ? "text-white"
+                  onClick={handleBackToSemesters}
+                  className={`px-3 py-1.5 rounded-xl transition-all ${
+                    selectedDepartment && !selectedSemester
+                      ? "bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow"
                       : darkMode
-                      ? "text-slate-300 hover:text-cyan-300"
-                      : "text-slate-600 hover:text-slate-950"
+                      ? "bg-white/5 text-cyan-300 hover:bg-white/10"
+                      : "bg-slate-100 text-indigo-700"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 shadow-md"
-                    />
-                  )}
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    <Icon className="w-3.5 h-3.5" />
-                    {item.label}
-                  </span>
+                  {selectedDepartment} (12 Semesters)
                 </button>
-              );
-            })}
-          </nav>
+              </>
+            )}
 
-          {/* Theme Switcher & Mobile Menu */}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setDarkMode((d) => !d)}
-              className={`p-2 rounded-xl border transition-all hover:scale-105 ${
-                darkMode
-                  ? "bg-[#070b16] border-cyan-500/30 text-amber-300"
-                  : "bg-gradient-to-tr from-amber-100 to-violet-100 border-violet-200/60 text-violet-700"
-              }`}
-              title="Toggle Dark Navy / Light Mode"
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
-            <button
-              onClick={() => setMobileMenuOpen((m) => !m)}
-              className="lg:hidden p-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow"
-            >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
+            {selectedDepartment && selectedSemester && (
+              <>
+                <ChevronRight className="w-4 h-4 text-slate-500" />
+                <span className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow">
+                  Semester {selectedSemester}
+                </span>
+              </>
+            )}
           </div>
-        </div>
 
-        {/* Mobile Drawer */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className={`lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl border p-3 backdrop-blur-2xl overflow-hidden ${
-                darkMode
-                  ? "bg-[#0d1428]/95 border-cyan-500/20"
-                  : "bg-white/95 border-violet-100 shadow-xl"
-              }`}
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {NAV_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={item.key}
-                      onClick={() => scrollToElement(item.key, item.key)}
-                      className={`p-2.5 rounded-xl text-xs font-bold flex items-center gap-2 ${
-                        darkMode
-                          ? "bg-white/5 text-slate-200"
-                          : "bg-slate-100 text-slate-800"
-                      }`}
-                    >
-                      <Icon className="w-4 h-4 text-cyan-400" />
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+          {/* Theme Toggle */}
+          <button
+            onClick={() => setDarkMode((d) => !d)}
+            className={`p-2.5 rounded-xl border transition-all hover:scale-105 ${
+              darkMode
+                ? "bg-[#070b16] border-cyan-500/30 text-amber-300"
+                : "bg-gradient-to-tr from-amber-100 to-violet-100 border-violet-200/60 text-violet-700"
+            }`}
+            title="Switch Dark / Light Theme"
+          >
+            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+        </div>
       </header>
 
       {/* =====================================================================
-          MAIN CONTAINER
+          PROGRESSIVE 3-STAGE ANIMATED VIEWPORT
       ===================================================================== */}
-      <main id="hero-top" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-12">
-        {/* ===================================================================
-            HERO BANNER + 3-STEP LIVE PROGRESS TRACKER
-        =================================================================== */}
-        <section>
-          <motion.div
-            initial={prefersReducedMotion ? {} : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="rounded-3xl p-6 sm:p-9 relative overflow-hidden text-white shadow-2xl border border-cyan-400/20 bg-gradient-to-br from-[#131c3a] via-[#1b1444] to-[#0b2a3d]"
-          >
-            <div className="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none" />
-            <div className="absolute left-1/3 -bottom-16 w-64 h-64 rounded-full bg-fuchsia-500/20 blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="space-y-3.5 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 backdrop-blur-md border border-cyan-400/30 text-xs font-bold text-cyan-300">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                  <span>BUBT Next-Gen 3D Academic Portal &amp; Visual PDF Library</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12]">
-                  Select Department &rarr; Semester &rarr; Read &amp; Download Real PDFs.
-                </h1>
-
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Choose your <strong className="text-white">Department</strong> (e.g., CSE), pick your{" "}
-                  <strong className="text-white">Semester</strong>, and explore 3D visual book &amp; document covers for{" "}
-                  <strong className="text-cyan-300">Books, Notes, Assignments, Lab Reports, Midterm &amp; Final Questions</strong>.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    onClick={handleQuickLaunchCseSem3}
-                    className="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-cyan-500/25 hover:scale-[1.03] transition-transform flex items-center gap-2"
-                  >
-                    <Flame className="w-4 h-4 text-slate-950" />
-                    Instant Demo: CSE &rarr; Semester 3
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    onClick={() => scrollToElement("analytics", "analytics")}
-                    className="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white font-bold text-xs sm:text-sm transition-all flex items-center gap-2"
-                  >
-                    <BarChart3 className="w-4 h-4 text-amber-300" />
-                    Statistical Reports (5 Charts)
-                  </button>
-                </div>
-              </div>
-
-              {/* Live 3-Step Interactive Stepper Card */}
-              <div className="lg:w-96 rounded-2xl bg-[#070b16]/75 backdrop-blur-xl border border-cyan-500/25 p-5 space-y-3 shadow-xl">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-                  <Layers3 className="w-3.5 h-3.5" /> Live Step-by-Step Progress
-                </p>
-
-                {/* Step 1 */}
-                <div
-                  onClick={() => scrollToElement("step-flow", "step-flow")}
-                  className="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-cyan-400/40 transition-colors"
-                >
-                  <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${
-                      selectedDepartment
-                        ? "bg-emerald-400 text-slate-950"
-                        : "bg-cyan-400 text-slate-950"
-                    }`}
-                  >
-                    {selectedDepartment ? <Check className="w-4 h-4" /> : "1"}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] text-slate-400 font-semibold">Step 1: Department</p>
-                    <p className="text-xs font-black truncate text-white">
-                      {selectedDepartment ? `${selectedDepartment} Active` : "Select Department Below"}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Step 2 */}
-                <div
-                  onClick={() =>
-                    selectedDepartment && scrollToElement("semester-step", "step-flow")
-                  }
-                  className={`flex items-center gap-3 p-2.5 rounded-xl border transition-colors ${
-                    selectedDepartment
-                      ? "bg-white/5 border-white/10 cursor-pointer hover:border-cyan-400/40"
-                      : "bg-white/[0.02] border-white/5 opacity-55"
-                  }`}
-                >
-                  <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${
-                      selectedSemester
-                        ? "bg-emerald-400 text-slate-950"
-                        : "bg-white/15 text-white"
-                    }`}
-                  >
-                    {selectedSemester ? <Check className="w-4 h-4" /> : "2"}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] text-slate-400 font-semibold">Step 2: Semester</p>
-                    <p className="text-xs font-black truncate text-white">
-                      {selectedSemester
-                        ? `Semester ${selectedSemester} Selected`
-                        : selectedDepartment
-                        ? `Pick ${selectedDepartment} Semester`
-                        : "Waiting for Department"}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Step 3 */}
-                <div
-                  onClick={() =>
-                    selectedSemester && scrollToElement("resources-step", "resources")
-                  }
-                  className={`flex items-center gap-3 p-2.5 rounded-xl border transition-colors ${
-                    selectedSemester
-                      ? "bg-white/5 border-white/10 cursor-pointer hover:border-cyan-400/40"
-                      : "bg-white/[0.02] border-white/5 opacity-55"
-                  }`}
-                >
-                  <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${
-                      selectedSemester
-                        ? "bg-amber-300 text-slate-950"
-                        : "bg-white/15 text-white"
-                    }`}
-                  >
-                    3
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] text-slate-400 font-semibold">
-                      Step 3: Visual PDF Vault
-                    </p>
-                    <p className="text-xs font-black truncate text-white">
-                      {selectedSemester
-                        ? `${activeResources.length} Visual PDFs Ready`
-                        : "Locked until Semester selected"}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* ===================================================================
-            STEP 1: SELECT BUBT DEPARTMENT
-        =================================================================== */}
-        <section id="step-flow" className="space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-400 border border-cyan-500/25">
-                STEP 1 OF 3
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight mt-2">
-                Select Your BUBT Department
-              </h2>
-            </div>
-            <p className={`text-xs sm:text-sm ${subText}`}>
-              Click <strong className="text-cyan-400">CSE</strong> (or any department) to open the 3D Semester selector.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {DEPARTMENTS.map((dept) => {
-              const isSelected = selectedDepartment === dept.code;
-              return (
-                <AuroraTiltCard
-                  key={dept.id}
-                  onClick={() => handleSelectDepartment(dept.code)}
-                  className={`p-5 cursor-pointer border backdrop-blur-xl transition-all ${
-                    isSelected
-                      ? "ring-2 ring-cyan-400 border-transparent bg-gradient-to-br " +
-                        dept.softBg +
-                        (darkMode ? " bg-[#0d1428]" : " bg-white")
-                      : surfaceCard
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div
-                      className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${dept.gradient} text-white flex items-center justify-center shadow-lg`}
-                    >
-                      {renderDynamicIcon(dept.iconName, "w-6 h-6")}
-                    </div>
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
-                        isSelected
-                          ? `bg-gradient-to-r ${dept.gradient} text-white shadow`
-                          : darkMode
-                          ? "bg-white/10 text-slate-300"
-                          : "bg-slate-100 text-slate-600"
-                      }`}
-                    >
-                      {isSelected ? "Selected ✓" : dept.badge}
-                    </span>
-                  </div>
-
-                  <div className="mt-4">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-black">{dept.code}</h3>
-                      <span className="text-xs font-bold text-cyan-400">
-                        {dept.resources} PDFs
-                      </span>
-                    </div>
-                    <p className="text-xs font-bold mt-0.5 line-clamp-1">{dept.name}</p>
-                    <p className={`text-xs mt-1.5 line-clamp-2 ${subText}`}>
-                      {dept.shortDesc}
-                    </p>
-                  </div>
-                </AuroraTiltCard>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ===================================================================
-            STEP 2: ANIMATED 3D SEMESTER SELECTOR
-        =================================================================== */}
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-24">
         <AnimatePresence mode="wait">
-          {selectedDepartment && (
+          {/* =================================================================
+              STAGE 1: ONLY DEPARTMENTS VISIBLE (CLEAN & FOCUSED)
+          ================================================================= */}
+          {!selectedDepartment && (
             <motion.section
-              id="semester-step"
-              key={`sem-selector-${selectedDepartment}`}
-              initial={prefersReducedMotion ? {} : { opacity: 0, y: 24, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ type: "spring", stiffness: 260, damping: 24 }}
-              className={`rounded-3xl p-6 sm:p-8 border backdrop-blur-xl space-y-6 ${surfaceCard}`}
+              key="stage-1-departments"
+              initial={prefersReducedMotion ? {} : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? {} : { opacity: 0, y: -24, scale: 0.98 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-8"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                  <div
-                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${
-                      currentDeptObj?.gradient || "from-violet-600 to-cyan-500"
-                    } text-white flex items-center justify-center shadow-lg shrink-0`}
+              {/* Clean Modern Title Header */}
+              <div className="text-center max-w-2xl mx-auto space-y-3 pt-2">
+                <motion.div
+                  initial={prefersReducedMotion ? {} : { opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.1 }}
+                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-400 text-xs font-extrabold"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                  <span>BUBT DIGITAL ACADEMIC PORTAL</span>
+                </motion.div>
+
+                <h1 className="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">
+                  Select Your Department
+                </h1>
+                <p className={`text-sm sm:text-base ${subText}`}>
+                  যেকোনো একটি ডিপার্টমেন্ট সিলেক্ট করুন — এরপর ১২টি সেমিস্টার ও সব স্টাডি রিসোর্স দেখতে পাবেন।
+                </p>
+              </div>
+
+              {/* Department Cards Grid (ONLY Departments Shown) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {DEPARTMENTS.map((dept, index) => (
+                  <motion.div
+                    key={dept.id}
+                    initial={prefersReducedMotion ? {} : { opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: Math.min(index * 0.05, 0.35),
+                      type: "spring",
+                      stiffness: 260,
+                      damping: 22,
+                    }}
                   >
-                    {renderDynamicIcon(currentDeptObj?.iconName || "Cpu", "w-6 h-6")}
+                    <AuroraTiltCard
+                      onClick={() => handleSelectDepartment(dept.code)}
+                      className={`p-6 cursor-pointer border backdrop-blur-xl h-full flex flex-col justify-between group ${surfaceCard}`}
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div
+                            className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${dept.gradient} text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                          >
+                            {renderDynamicIcon(dept.iconName, "w-7 h-7")}
+                          </div>
+                          <span
+                            className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+                              darkMode
+                                ? "bg-white/10 text-cyan-300"
+                                : "bg-slate-100 text-slate-700"
+                            }`}
+                          >
+                            {dept.badge}
+                          </span>
+                        </div>
+
+                        <div className="mt-5">
+                          <div className="flex items-center justify-between">
+                            <h2 className="text-2xl font-black tracking-tight group-hover:text-cyan-400 transition-colors">
+                              {dept.code}
+                            </h2>
+                            <span className="text-xs font-extrabold text-cyan-400">
+                              12 Semesters &rarr;
+                            </span>
+                          </div>
+                          <p className="text-xs font-bold mt-1">{dept.name}</p>
+                          <p className={`text-xs mt-2 leading-relaxed ${subText}`}>
+                            {dept.shortDesc}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-extrabold">
+                        <span className={subText}>{dept.resources}+ Study PDFs</span>
+                        <span className="text-cyan-400 group-hover:translate-x-1 transition-transform">
+                          Open &rarr;
+                        </span>
+                      </div>
+                    </AuroraTiltCard>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.section>
+          )}
+
+          {/* =================================================================
+              STAGE 2: ONLY 12 SEMESTERS VISIBLE AFTER CLICKING DEPARTMENT
+          ================================================================= */}
+          {selectedDepartment && !selectedSemester && (
+            <motion.section
+              key={`stage-2-semesters-${selectedDepartment}`}
+              initial={prefersReducedMotion ? {} : { opacity: 0, y: 26, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={prefersReducedMotion ? {} : { opacity: 0, y: -24, scale: 0.98 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-8"
+            >
+              {/* Back Bar + Department Banner */}
+              <div
+                className={`rounded-3xl p-6 sm:p-8 border backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${surfaceCard}`}
+              >
+                <div className="flex items-center gap-4">
+                  <div
+                    className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${
+                      currentDeptObj?.gradient || "from-violet-600 to-cyan-500"
+                    } text-white flex items-center justify-center shadow-xl shrink-0`}
+                  >
+                    {renderDynamicIcon(currentDeptObj?.iconName || "Cpu", "w-7 h-7")}
                   </div>
                   <div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-fuchsia-500/15 text-fuchsia-400 border border-fuchsia-500/25">
-                      STEP 2 OF 3 • {selectedDepartment} DEPARTMENT
+                    <span className="px-3 py-1 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-400 border border-cyan-500/25">
+                      {selectedDepartment} DEPARTMENT
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black mt-1">
-                      Select Your Semester (1 to 12)
-                    </h2>
+                    <h1 className="text-2xl sm:text-3xl font-black mt-1.5">
+                      Select Your Semester (1 – 12)
+                    </h1>
+                    <p className={`text-xs sm:text-sm mt-0.5 ${subText}`}>
+                      {currentDeptObj?.name} • যেকোনো সেমিস্টারে ক্লিক করলে সব PDF ও ড্যাশবোর্ড রিপোর্ট ওপেন হবে।
+                    </p>
                   </div>
                 </div>
 
                 <button
-                  onClick={() => {
-                    setSelectedDepartment(null);
-                    setSelectedSemester(null);
-                  }}
-                  className="text-xs font-bold text-slate-400 hover:text-rose-400 flex items-center gap-1 self-start sm:self-auto"
+                  onClick={handleBackToDepartments}
+                  className="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold flex items-center gap-2 self-start sm:self-auto transition-all hover:-translate-x-0.5"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" /> Change Department
+                  <ArrowLeft className="w-4 h-4 text-cyan-400" />
+                  Back to Departments
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
-                {Array.from({ length: 12 }, (_, idx) => idx + 1).map((sem) => {
-                  const isActive = selectedSemester === sem;
+              {/* 12 Semesters Animated Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                {Array.from({ length: 12 }, (_, idx) => idx + 1).map((sem, index) => {
                   const isFeatured = selectedDepartment === "CSE" && sem === 3;
                   return (
-                    <motion.button
+                    <motion.div
                       key={sem}
-                      whileHover={prefersReducedMotion ? {} : { scale: 1.05, y: -3 }}
-                      whileTap={prefersReducedMotion ? {} : { scale: 0.97 }}
-                      onClick={() => handleSelectSemester(sem)}
-                      className={`p-4 rounded-2xl border text-left transition-all relative overflow-hidden ${
-                        isActive
-                          ? "bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 text-white border-transparent shadow-xl shadow-cyan-500/20"
-                          : darkMode
-                          ? "bg-[#070b16]/80 border-white/10 hover:border-cyan-400 text-slate-200"
-                          : "bg-slate-50 border-slate-200/90 hover:border-violet-400 text-slate-800"
-                      }`}
+                      initial={prefersReducedMotion ? {} : { opacity: 0, y: 20, scale: 0.94 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{
+                        delay: Math.min(index * 0.035, 0.4),
+                        type: "spring",
+                        stiffness: 280,
+                        damping: 22,
+                      }}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-black uppercase opacity-80">
-                          Sem {sem}
-                        </span>
-                        {isFeatured && (
-                          <span
-                            className={`px-1.5 py-0.5 rounded text-[9px] font-black ${
-                              isActive
-                                ? "bg-white/25 text-white"
-                                : "bg-amber-400/20 text-amber-300"
-                            }`}
-                          >
-                            Full Pack
+                      <AuroraTiltCard
+                        onClick={() => handleSelectSemester(sem)}
+                        className={`p-5 cursor-pointer border backdrop-blur-xl h-full flex flex-col justify-between group ${surfaceCard}`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between">
+                            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-white font-black text-sm flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                              {sem}
+                            </span>
+                            {isFeatured && (
+                              <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                                Popular
+                              </span>
+                            )}
+                          </div>
+
+                          <h3 className="text-lg font-black mt-4 group-hover:text-cyan-400 transition-colors">
+                            Semester {sem}
+                          </h3>
+                          <p className={`text-xs mt-1 ${subText}`}>
+                            {isFeatured ? "14 Verified PDFs" : "7 Course PDFs"}
+                          </p>
+                        </div>
+
+                        <div className="mt-4 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-extrabold text-cyan-400">
+                          <span>View Resources</span>
+                          <span className="group-hover:translate-x-1 transition-transform">
+                            &rarr;
                           </span>
-                        )}
-                      </div>
-                      <p className="text-base font-black mt-1">Semester {sem}</p>
-                      <p className="text-[11px] opacity-80 mt-0.5">
-                        {isFeatured ? "14 Visual PDFs" : "7 Study PDFs"}
-                      </p>
-                    </motion.button>
+                        </div>
+                      </AuroraTiltCard>
+                    </motion.div>
                   );
                 })}
               </div>
             </motion.section>
           )}
-        </AnimatePresence>
 
-        {/* ===================================================================
-            STEP 3: VISUAL 3D PDF LIBRARY (BOOKS, NOTES, ASSIGNMENTS, LABS, EXAMS)
-        =================================================================== */}
-        <div id="resources">
-          <AnimatePresence mode="wait">
-            {selectedDepartment && selectedSemester ? (
-              <motion.section
-                id="resources-step"
-                key={`vault-${selectedDepartment}-${selectedSemester}`}
-                initial={prefersReducedMotion ? {} : { opacity: 0, y: 28 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.45 }}
-                className="space-y-6"
-              >
-                {/* Header & Controls */}
+          {/* =================================================================
+              STAGE 3: ALL RESOURCES + BOTTOM 5-CHART STATISTICAL DASHBOARD
+          ================================================================= */}
+          {selectedDepartment && selectedSemester && (
+            <motion.div
+              key={`stage-3-resources-${selectedDepartment}-${selectedSemester}`}
+              initial={prefersReducedMotion ? {} : { opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? {} : { opacity: 0, y: -20 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-14"
+            >
+              {/* Top Resource Header & Filters */}
+              <section className="space-y-6">
                 <div
                   className={`rounded-3xl p-6 border backdrop-blur-xl space-y-5 ${surfaceCard}`}
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
-                          STEP 3 OF 3 • UNLOCKED
-                        </span>
-                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-violet-600 to-cyan-500 text-white">
-                          {selectedDepartment} — Semester {selectedSemester}
+                        <button
+                          onClick={handleBackToSemesters}
+                          className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-extrabold flex items-center gap-1.5 transition-colors"
+                        >
+                          <ArrowLeft className="w-3.5 h-3.5 text-cyan-400" />
+                          All 12 Semesters
+                        </button>
+                        <span className="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow">
+                          {selectedDepartment} • Semester {selectedSemester}
                         </span>
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-black mt-2">
-                        Books, Notes, Assignments, Labs &amp; Exam PDFs
-                      </h2>
+
+                      <h1 className="text-2xl sm:text-3xl font-black mt-3">
+                        Books, Notes, Assignments, Labs &amp; Exam Questions
+                      </h1>
                       <p className={`text-xs sm:text-sm mt-0.5 ${subText}`}>
-                        Click any 3D book/document cover to open the multi-page PDF Reader or download the real PDF file.
+                        যেকোনো PDF কভারে ক্লিক করে পড়ুন অথবা সরাসরি ডাউনলোড করুন।
                       </p>
                     </div>
 
-                    {/* Search & View Controls */}
+                    {/* Search, Sort & Layout Switcher */}
                     <div className="flex flex-wrap items-center gap-2.5">
                       <div className="relative flex-1 sm:w-60">
                         <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-cyan-400" />
@@ -2056,11 +1716,11 @@ export default function BUBTAcademicResourceHub() {
                     </div>
                   </div>
 
-                  {/* Subject Filter Chips (for CSE Sem 3) */}
+                  {/* Subject Filter Pills (CSE Sem 3) */}
                   {selectedDepartment === "CSE" && selectedSemester === 3 && (
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       <span className={`text-xs font-extrabold mr-1 ${subText}`}>
-                        Subjects:
+                        Courses:
                       </span>
                       <button
                         onClick={() => setSelectedSubject("ALL")}
@@ -2116,7 +1776,7 @@ export default function BUBTAcademicResourceHub() {
                   </div>
                 </div>
 
-                {/* Visual 3D PDF Cards Grid */}
+                {/* Resource Cards Grid */}
                 {filteredResources.length === 0 ? (
                   <div
                     className={`rounded-3xl p-12 border text-center space-y-3 ${surfaceCard}`}
@@ -2133,7 +1793,7 @@ export default function BUBTAcademicResourceHub() {
                       }}
                       className="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-extrabold"
                     >
-                      Show All {selectedDepartment} Sem {selectedSemester} PDFs
+                      Reset Filters
                     </button>
                   </div>
                 ) : (
@@ -2155,21 +1815,19 @@ export default function BUBTAcademicResourceHub() {
                         <motion.div
                           key={res.id}
                           layout
-                          initial={prefersReducedMotion ? {} : { opacity: 0, y: 16 }}
+                          initial={prefersReducedMotion ? {} : { opacity: 0, y: 18 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: Math.min(idx * 0.04, 0.35) }}
                         >
                           <AuroraTiltCard
-                            className={`p-4 border backdrop-blur-xl flex flex-col justify-between gap-4 ${surfaceCard}`}
+                            className={`p-4 border backdrop-blur-xl flex flex-col justify-between gap-4 h-full ${surfaceCard}`}
                           >
                             <div className="space-y-3.5">
-                              {/* 3D Book / Document Visual Cover */}
                               <Visual3DPdfCover
                                 resource={res}
                                 onPreview={() => openPdfReader(res)}
                               />
 
-                              {/* Category Pill & Bookmark */}
                               <div className="flex items-center justify-between gap-2">
                                 <span
                                   className={`px-3 py-1 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r ${catStyle.badge} shadow-sm`}
@@ -2196,7 +1854,6 @@ export default function BUBTAcademicResourceHub() {
                                 </button>
                               </div>
 
-                              {/* Title & Summary */}
                               <div>
                                 <p className="text-[11px] font-extrabold text-cyan-400">
                                   {res.courseCode} • {res.subject}
@@ -2210,7 +1867,6 @@ export default function BUBTAcademicResourceHub() {
                               </div>
                             </div>
 
-                            {/* Action Buttons */}
                             <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
                               <div
                                 className={`text-[11px] font-semibold flex items-center gap-3 ${subText}`}
@@ -2235,7 +1891,7 @@ export default function BUBTAcademicResourceHub() {
                                   }`}
                                 >
                                   <Eye className="w-3.5 h-3.5" />
-                                  View PDF
+                                  View
                                 </button>
                                 <button
                                   onClick={() => handleDownloadRealPdf(res)}
@@ -2252,413 +1908,317 @@ export default function BUBTAcademicResourceHub() {
                     })}
                   </motion.div>
                 )}
+              </section>
+
+              {/* ===============================================================
+                  BOTTOM DASHBOARD OVERVIEW & 5 INTERACTIVE STATISTICAL CHARTS
+              =============================================================== */}
+              <motion.section
+                initial={prefersReducedMotion ? {} : { opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.5 }}
+                className="space-y-6 pt-6 border-t border-white/10"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                      <BarChart3 className="w-3.5 h-3.5" />
+                      DASHBOARD ANALYTICS &amp; STATISTICAL OVERVIEW
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-black tracking-tight mt-2">
+                      BUBT Academic Hub Complete Statistical Report (5 Charts)
+                    </h2>
+                  </div>
+                  <p className={`text-xs sm:text-sm ${subText}`}>
+                    সব ডিপার্টমেন্ট, সেমিস্টার ও ক্যাটাগরির লাইভ পরিসংখ্যান ও ভিজ্যুয়াল চার্ট।
+                  </p>
+                </div>
+
+                {/* 4 KPI Summary Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    {
+                      label: "Total Verified PDFs",
+                      value: 1250,
+                      badge: "Books, Notes & Labs",
+                      gradient: "from-violet-600 to-indigo-600",
+                      icon: Database,
+                    },
+                    {
+                      label: "Total Student Downloads",
+                      value: 20250,
+                      badge: "+28% Growth",
+                      gradient: "from-cyan-500 to-blue-600",
+                      icon: TrendingUp,
+                    },
+                    {
+                      label: "Active Departments",
+                      value: 8,
+                      badge: "96 Semesters Covered",
+                      gradient: "from-fuchsia-500 to-pink-600",
+                      icon: Building2,
+                    },
+                    {
+                      label: "Midterm & Final Qs",
+                      value: 340,
+                      badge: "Official Exam Bank",
+                      gradient: "from-emerald-500 to-teal-600",
+                      icon: Award,
+                    },
+                  ].map((stat, idx) => {
+                    const Icon = stat.icon;
+                    return (
+                      <AuroraTiltCard
+                        key={idx}
+                        className={`p-5 border backdrop-blur-xl ${surfaceCard}`}
+                      >
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <p className={`text-xs font-bold ${subText}`}>{stat.label}</p>
+                            <p className="text-2xl sm:text-3xl font-black mt-1.5">
+                              <AnimatedCounter value={stat.value} />
+                            </p>
+                          </div>
+                          <div
+                            className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${stat.gradient} text-white flex items-center justify-center shadow-lg`}
+                          >
+                            <Icon className="w-5 h-5" />
+                          </div>
+                        </div>
+                        <div className="mt-3">
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r ${stat.gradient} text-white`}
+                          >
+                            {stat.badge}
+                          </span>
+                        </div>
+                      </AuroraTiltCard>
+                    );
+                  })}
+                </div>
+
+                {/* 5 Interactive Charts Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  {/* Chart 1: Pie Chart */}
+                  <div className={`lg:col-span-5 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
+                    <div className="flex items-center justify-between mb-1">
+                      <h3 className="text-base font-black">1. Resource Share (Pie Chart)</h3>
+                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400">
+                        100% Share
+                      </span>
+                    </div>
+                    <p className={`text-xs mb-4 ${subText}`}>
+                      Books, Notes, Assignments, Labs &amp; Exam PDFs distribution
+                    </p>
+                    <div className="h-64 w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={DISTRIBUTION_DATA}
+                            dataKey="value"
+                            nameKey="name"
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={52}
+                            outerRadius={86}
+                            paddingAngle={4}
+                          >
+                            {DISTRIBUTION_DATA.map((entry, idx) => (
+                              <Cell key={idx} fill={entry.color} />
+                            ))}
+                          </Pie>
+                          <Tooltip
+                            content={<CustomChartTooltip suffix="%" darkMode={darkMode} />}
+                          />
+                          <Legend wrapperStyle={{ fontSize: "11px" }} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                  {/* Chart 2: Bar Chart */}
+                  <div className={`lg:col-span-7 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
+                    <div className="flex items-center justify-between mb-1">
+                      <h3 className="text-base font-black">
+                        2. Department-Wise PDF Volume (Bar Chart)
+                      </h3>
+                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-400">
+                        8 Departments
+                      </span>
+                    </div>
+                    <p className={`text-xs mb-4 ${subText}`}>
+                      Total uploaded PDFs across CSE, EEE, BBA, Textile &amp; other faculties
+                    </p>
+                    <div className="h-64 w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={DEPARTMENT_ANALYTICS_DATA}>
+                          <CartesianGrid
+                            strokeDasharray="3 3"
+                            stroke={darkMode ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)"}
+                          />
+                          <XAxis
+                            dataKey="department"
+                            tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
+                          />
+                          <YAxis
+                            tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
+                          />
+                          <Tooltip content={<CustomChartTooltip darkMode={darkMode} />} />
+                          <Bar dataKey="resources" name="Total PDFs" radius={[10, 10, 0, 0]}>
+                            {DEPARTMENT_ANALYTICS_DATA.map((entry, index) => (
+                              <Cell key={index} fill={entry.fill} />
+                            ))}
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                  {/* Chart 3: Area Chart */}
+                  <div className={`lg:col-span-4 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
+                    <h3 className="text-base font-black mb-1">
+                      3. Resource Growth (Area Chart)
+                    </h3>
+                    <p className={`text-xs mb-4 ${subText}`}>
+                      Bi-monthly growth of Notes &amp; Books
+                    </p>
+                    <div className="h-60 w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={GROWTH_DATA}>
+                          <defs>
+                            <linearGradient id="areaNotes" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#6366f1" stopOpacity={0.45} />
+                              <stop offset="95%" stopColor="#6366f1" stopOpacity={0.0} />
+                            </linearGradient>
+                            <linearGradient id="areaBooks" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.45} />
+                              <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.0} />
+                            </linearGradient>
+                          </defs>
+                          <CartesianGrid
+                            strokeDasharray="3 3"
+                            stroke={darkMode ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)"}
+                          />
+                          <XAxis
+                            dataKey="month"
+                            tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
+                          />
+                          <YAxis
+                            tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
+                          />
+                          <Tooltip content={<CustomChartTooltip darkMode={darkMode} />} />
+                          <Legend wrapperStyle={{ fontSize: "11px" }} />
+                          <Area
+                            type="monotone"
+                            dataKey="Notes"
+                            stroke="#6366f1"
+                            strokeWidth={2.5}
+                            fill="url(#areaNotes)"
+                          />
+                          <Area
+                            type="monotone"
+                            dataKey="Books"
+                            stroke="#06b6d4"
+                            strokeWidth={2.5}
+                            fill="url(#areaBooks)"
+                          />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                  {/* Chart 4: Line Chart */}
+                  <div className={`lg:col-span-4 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
+                    <h3 className="text-base font-black mb-1">
+                      4. Semester Downloads (Line Chart)
+                    </h3>
+                    <p className={`text-xs mb-4 ${subText}`}>
+                      Student download activity across Semesters 1–8
+                    </p>
+                    <div className="h-60 w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={SEMESTER_COMPARISON_DATA}>
+                          <CartesianGrid
+                            strokeDasharray="3 3"
+                            stroke={darkMode ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)"}
+                          />
+                          <XAxis
+                            dataKey="sem"
+                            tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
+                          />
+                          <YAxis
+                            tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
+                          />
+                          <Tooltip content={<CustomChartTooltip darkMode={darkMode} />} />
+                          <Legend wrapperStyle={{ fontSize: "11px" }} />
+                          <Line
+                            type="monotone"
+                            dataKey="Downloads"
+                            stroke="#ec4899"
+                            strokeWidth={3}
+                            dot={{ r: 4, fill: "#f59e0b" }}
+                          />
+                          <Line
+                            type="monotone"
+                            dataKey="PDFs"
+                            stroke="#10b981"
+                            strokeWidth={2.5}
+                            dot={{ r: 3, fill: "#10b981" }}
+                          />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                  {/* Chart 5: Radar Chart */}
+                  <div className={`lg:col-span-4 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
+                    <h3 className="text-base font-black mb-1">
+                      5. Subject Coverage (Radar Chart)
+                    </h3>
+                    <p className={`text-xs mb-4 ${subText}`}>
+                      Syllabus completeness &amp; exam readiness (%)
+                    </p>
+                    <div className="h-60 w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <RadarChart data={SUBJECT_COVERAGE_RADAR}>
+                          <PolarGrid
+                            stroke={darkMode ? "rgba(255,255,255,0.15)" : "rgba(15,23,42,0.15)"}
+                          />
+                          <PolarAngleAxis
+                            dataKey="subject"
+                            tick={{ fontSize: 10, fill: darkMode ? "#cbd5e1" : "#334155" }}
+                          />
+                          <PolarRadiusAxis
+                            angle={30}
+                            domain={[0, 100]}
+                            tick={{ fontSize: 9, fill: "#94a3b8" }}
+                          />
+                          <Tooltip content={<CustomChartTooltip suffix="%" darkMode={darkMode} />} />
+                          <Legend wrapperStyle={{ fontSize: "11px" }} />
+                          <Radar
+                            name="Syllabus %"
+                            dataKey="coverage"
+                            stroke="#06b6d4"
+                            fill="#06b6d4"
+                            fillOpacity={0.35}
+                          />
+                          <Radar
+                            name="Exam Prep %"
+                            dataKey="examPrep"
+                            stroke="#a855f7"
+                            fill="#a855f7"
+                            fillOpacity={0.3}
+                          />
+                        </RadarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+                </div>
               </motion.section>
-            ) : (
-              /* Prompt Card Before Department & Semester Selection */
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className={`rounded-3xl p-8 sm:p-10 border border-dashed text-center space-y-4 ${
-                  darkMode
-                    ? "bg-[#0d1428]/60 border-cyan-500/35"
-                    : "bg-white/60 border-violet-300"
-                }`}
-              >
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-violet-600 to-cyan-500 text-white flex items-center justify-center mx-auto shadow-lg">
-                  <BookOpen className="w-7 h-7" />
-                </div>
-                <h3 className="text-xl font-black">
-                  Select a Department &amp; Semester Above to Unlock Visual 3D PDFs
-                </h3>
-                <p className={`text-xs sm:text-sm max-w-lg mx-auto ${subText}`}>
-                  Click <strong className="text-cyan-400">CSE</strong> in Step 1 and <strong className="text-cyan-400">Semester 3</strong> in Step 2 to view 3D visual book covers, notes, assignments, lab reports, and exam PDFs.
-                </p>
-                <button
-                  onClick={handleQuickLaunchCseSem3}
-                  className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 text-xs font-black shadow-lg hover:scale-105 transition-transform"
-                >
-                  Open CSE &rarr; Semester 3 Now
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {/* ===================================================================
-            MIDTERM & FINAL EXAM QUESTION PATTERN BLUEPRINT
-        =================================================================== */}
-        <section
-          id="patterns"
-          className={`rounded-3xl p-6 sm:p-8 border backdrop-blur-xl space-y-6 ${surfaceCard}`}
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-pink-400">
-                Midterm &amp; Final Exam Structure
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black mt-1">
-                BUBT Semester Question Patterns
-              </h2>
-            </div>
-
-            <div className="inline-flex p-1.5 rounded-2xl bg-white/5 border border-white/10 self-start">
-              {["MIDTERM", "FINAL"].map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setQuestionTab(tab)}
-                  className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                    questionTab === tab
-                      ? "bg-gradient-to-r from-pink-500 via-violet-600 to-cyan-500 text-white shadow-md"
-                      : subText
-                  }`}
-                >
-                  {tab === "MIDTERM"
-                    ? "Midterm Pattern (30 Marks)"
-                    : "Final Pattern (40 Marks)"}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {QUESTION_PATTERNS[questionTab].map((item) => (
-              <div
-                key={item.id}
-                className={`rounded-2xl p-4 border flex flex-col justify-between gap-3 transition-transform hover:-translate-y-1 ${
-                  darkMode
-                    ? "bg-[#070b16]/85 border-white/10"
-                    : "bg-slate-50/90 border-slate-200/80"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-black text-white bg-gradient-to-r ${item.gradient}`}
-                    >
-                      {item.qNum}
-                    </span>
-                    <span className="text-xs font-black text-cyan-400">
-                      {item.marks} Marks
-                    </span>
-                  </div>
-                  <h3 className="text-xs font-black mt-3 line-clamp-2">
-                    {item.subject}
-                  </h3>
-                  <p className={`text-[11px] mt-1.5 leading-relaxed ${subText}`}>
-                    {item.topic}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-white/10 space-y-1">
-                  <p className="text-[10px] font-bold text-pink-400">
-                    Bloom: {item.bloomLevel}
-                  </p>
-                  <p className={`text-[10px] ${subText}`}>{item.breakdown}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ===================================================================
-            FINAL STATISTICAL REPORTS (PIE, BAR, AREA, LINE & RADAR CHARTS)
-        =================================================================== */}
-        <section id="analytics" className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
-                FINAL STATISTICAL REPORT
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight mt-2">
-                BUBT Resource Hub Statistical Report &amp; Visual Charts
-              </h2>
-            </div>
-            <p className={`text-xs sm:text-sm ${subText}`}>
-              Complete multi-chart analytics across all 8 departments, 12 semesters &amp; PDF categories.
-            </p>
-          </div>
-
-          {/* 4 Summary Metric Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                label: "Total Verified PDFs",
-                value: 1250,
-                badge: "Books, Notes & Labs",
-                gradient: "from-violet-600 to-indigo-600",
-                icon: Database,
-              },
-              {
-                label: "Total Student Downloads",
-                value: 20250,
-                badge: "+28% This Semester",
-                gradient: "from-cyan-500 to-blue-600",
-                icon: TrendingUp,
-              },
-              {
-                label: "Active Departments",
-                value: 8,
-                badge: "96 Total Semesters",
-                gradient: "from-fuchsia-500 to-pink-600",
-                icon: Building2,
-              },
-              {
-                label: "Midterm & Final Qs",
-                value: 340,
-                badge: "Official Exam Archive",
-                gradient: "from-emerald-500 to-teal-600",
-                icon: Award,
-              },
-            ].map((stat, idx) => {
-              const Icon = stat.icon;
-              return (
-                <AuroraTiltCard
-                  key={idx}
-                  className={`p-5 border backdrop-blur-xl ${surfaceCard}`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className={`text-xs font-bold ${subText}`}>{stat.label}</p>
-                      <p className="text-2xl sm:text-3xl font-black mt-1.5">
-                        <AnimatedCounter value={stat.value} />
-                      </p>
-                    </div>
-                    <div
-                      className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${stat.gradient} text-white flex items-center justify-center shadow-lg`}
-                    >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                  </div>
-                  <div className="mt-3">
-                    <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r ${stat.gradient} text-white`}
-                    >
-                      {stat.badge}
-                    </span>
-                  </div>
-                </AuroraTiltCard>
-              );
-            })}
-          </div>
-
-          {/* 5-Chart Statistical Dashboard Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* 1. PIE CHART: Category Share */}
-            <div className={`lg:col-span-5 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
-              <div className="flex items-center justify-between mb-1">
-                <h3 className="text-base font-black">1. Resource Share (Pie Chart)</h3>
-                <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400">
-                  100% Share
-                </span>
-              </div>
-              <p className={`text-xs mb-4 ${subText}`}>
-                Percentage breakdown of Books, Notes, Assignments, Labs &amp; Exam PDFs
-              </p>
-              <div className="h-64 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={DISTRIBUTION_DATA}
-                      dataKey="value"
-                      nameKey="name"
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={52}
-                      outerRadius={86}
-                      paddingAngle={4}
-                    >
-                      {DISTRIBUTION_DATA.map((entry, idx) => (
-                        <Cell key={idx} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip
-                      content={<CustomChartTooltip suffix="%" darkMode={darkMode} />}
-                    />
-                    <Legend wrapperStyle={{ fontSize: "11px" }} />
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* 2. BAR CHART: Department-wise Resource Volume */}
-            <div className={`lg:col-span-7 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
-              <div className="flex items-center justify-between mb-1">
-                <h3 className="text-base font-black">
-                  2. Department-Wise PDF Count (Bar Chart)
-                </h3>
-                <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-400">
-                  8 Faculties
-                </span>
-              </div>
-              <p className={`text-xs mb-4 ${subText}`}>
-                Total uploaded academic PDFs across CSE, EEE, BBA, Textile &amp; more
-              </p>
-              <div className="h-64 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={DEPARTMENT_ANALYTICS_DATA}>
-                    <CartesianGrid
-                      strokeDasharray="3 3"
-                      stroke={darkMode ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)"}
-                    />
-                    <XAxis
-                      dataKey="department"
-                      tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
-                    />
-                    <YAxis
-                      tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
-                    />
-                    <Tooltip content={<CustomChartTooltip darkMode={darkMode} />} />
-                    <Bar dataKey="resources" name="Total PDFs" radius={[10, 10, 0, 0]}>
-                      {DEPARTMENT_ANALYTICS_DATA.map((entry, index) => (
-                        <Cell key={index} fill={entry.fill} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* 3. AREA CHART: Resource Upload Growth */}
-            <div className={`lg:col-span-4 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
-              <h3 className="text-base font-black mb-1">
-                3. Resource Growth (Area Chart)
-              </h3>
-              <p className={`text-xs mb-4 ${subText}`}>
-                Bi-monthly expansion of Notes, Books &amp; Labs
-              </p>
-              <div className="h-60 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={GROWTH_DATA}>
-                    <defs>
-                      <linearGradient id="areaNotes" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#6366f1" stopOpacity={0.45} />
-                        <stop offset="95%" stopColor="#6366f1" stopOpacity={0.0} />
-                      </linearGradient>
-                      <linearGradient id="areaBooks" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.45} />
-                        <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid
-                      strokeDasharray="3 3"
-                      stroke={darkMode ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)"}
-                    />
-                    <XAxis
-                      dataKey="month"
-                      tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
-                    />
-                    <YAxis
-                      tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
-                    />
-                    <Tooltip content={<CustomChartTooltip darkMode={darkMode} />} />
-                    <Legend wrapperStyle={{ fontSize: "11px" }} />
-                    <Area
-                      type="monotone"
-                      dataKey="Notes"
-                      stroke="#6366f1"
-                      strokeWidth={2.5}
-                      fill="url(#areaNotes)"
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="Books"
-                      stroke="#06b6d4"
-                      strokeWidth={2.5}
-                      fill="url(#areaBooks)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* 4. LINE CHART: Semester Engagement */}
-            <div className={`lg:col-span-4 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
-              <h3 className="text-base font-black mb-1">
-                4. Semester Downloads (Line Chart)
-              </h3>
-              <p className={`text-xs mb-4 ${subText}`}>
-                Student download volume across Semesters 1–8
-              </p>
-              <div className="h-60 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={SEMESTER_COMPARISON_DATA}>
-                    <CartesianGrid
-                      strokeDasharray="3 3"
-                      stroke={darkMode ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)"}
-                    />
-                    <XAxis
-                      dataKey="sem"
-                      tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
-                    />
-                    <YAxis
-                      tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#475569" }}
-                    />
-                    <Tooltip content={<CustomChartTooltip darkMode={darkMode} />} />
-                    <Legend wrapperStyle={{ fontSize: "11px" }} />
-                    <Line
-                      type="monotone"
-                      dataKey="Downloads"
-                      stroke="#ec4899"
-                      strokeWidth={3}
-                      dot={{ r: 4, fill: "#f59e0b" }}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="PDFs"
-                      stroke="#10b981"
-                      strokeWidth={2.5}
-                      dot={{ r: 3, fill: "#10b981" }}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* 5. RADAR CHART: Syllabus & Exam Preparation Index */}
-            <div className={`lg:col-span-4 rounded-3xl p-6 border backdrop-blur-xl ${surfaceCard}`}>
-              <h3 className="text-base font-black mb-1">
-                5. Subject Coverage (Radar Chart)
-              </h3>
-              <p className={`text-xs mb-4 ${subText}`}>
-                Syllabus completeness &amp; exam readiness score (%)
-              </p>
-              <div className="h-60 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RadarChart data={SUBJECT_COVERAGE_RADAR}>
-                    <PolarGrid
-                      stroke={darkMode ? "rgba(255,255,255,0.15)" : "rgba(15,23,42,0.15)"}
-                    />
-                    <PolarAngleAxis
-                      dataKey="subject"
-                      tick={{ fontSize: 10, fill: darkMode ? "#cbd5e1" : "#334155" }}
-                    />
-                    <PolarRadiusAxis
-                      angle={30}
-                      domain={[0, 100]}
-                      tick={{ fontSize: 9, fill: "#94a3b8" }}
-                    />
-                    <Tooltip content={<CustomChartTooltip suffix="%" darkMode={darkMode} />} />
-                    <Legend wrapperStyle={{ fontSize: "11px" }} />
-                    <Radar
-                      name="Syllabus %"
-                      dataKey="coverage"
-                      stroke="#06b6d4"
-                      fill="#06b6d4"
-                      fillOpacity={0.35}
-                    />
-                    <Radar
-                      name="Exam Prep %"
-                      dataKey="examPrep"
-                      stroke="#a855f7"
-                      fill="#a855f7"
-                      fillOpacity={0.3}
-                    />
-                  </RadarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-          </div>
-        </section>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
 
       {/* =====================================================================
@@ -2684,11 +2244,10 @@ export default function BUBTAcademicResourceHub() {
                   : "bg-white border-violet-100 text-slate-900"
               }`}
             >
-              {/* Top Reader Toolbar */}
               <div className="px-5 py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-violet-600/20 via-indigo-600/15 to-cyan-500/20">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="px-2.5 py-1 rounded-lg text-[11px] font-black text-white bg-rose-600">
-                    REAL PDF READER
+                    PDF READER
                   </span>
                   <h3 className="text-sm font-black truncate">
                     {previewResource.title}
@@ -2699,7 +2258,6 @@ export default function BUBTAcademicResourceHub() {
                   <button
                     onClick={() => setReaderZoom((z) => Math.max(85, z - 10))}
                     className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20"
-                    title="Zoom Out"
                   >
                     <ZoomOut className="w-4 h-4" />
                   </button>
@@ -2707,7 +2265,6 @@ export default function BUBTAcademicResourceHub() {
                   <button
                     onClick={() => setReaderZoom((z) => Math.min(125, z + 10))}
                     className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20"
-                    title="Zoom In"
                   >
                     <ZoomIn className="w-4 h-4" />
                   </button>
@@ -2720,7 +2277,6 @@ export default function BUBTAcademicResourceHub() {
                 </div>
               </div>
 
-              {/* Rendered Realistic PDF Document Page */}
               <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-950/90">
                 <div
                   style={{
@@ -2729,7 +2285,6 @@ export default function BUBTAcademicResourceHub() {
                   }}
                   className="max-w-2xl mx-auto bg-white text-slate-900 rounded-xl shadow-2xl border border-slate-300 p-6 sm:p-10 space-y-6 transition-transform"
                 >
-                  {/* Official Academic Header */}
                   <div className="border-b-2 border-indigo-600 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                       <p className="text-[11px] font-black uppercase tracking-widest text-indigo-600">
@@ -2744,12 +2299,11 @@ export default function BUBTAcademicResourceHub() {
                         {previewResource.courseCode}
                       </span>
                       <p className="text-[11px] font-bold text-slate-500 mt-1">
-                        Preview Page {readerPage} of 2 ({previewResource.pages} Total Pages)
+                        Page {readerPage} of 2 ({previewResource.pages} Total Pages)
                       </p>
                     </div>
                   </div>
 
-                  {/* Metadata Strip */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                     <div>
                       <p className="text-[10px] font-bold text-slate-400 uppercase">Department</p>
@@ -2769,7 +2323,6 @@ export default function BUBTAcademicResourceHub() {
                     </div>
                   </div>
 
-                  {/* Page Switcher Content */}
                   {(() => {
                     const styleObj =
                       CATEGORY_STYLES[previewResource.category] ||
@@ -2808,7 +2361,6 @@ export default function BUBTAcademicResourceHub() {
                     );
                   })()}
 
-                  {/* PDF Page Footer */}
                   <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-400 font-semibold">
                     <span>Author: {previewResource.author}</span>
                     <span>BUBT Academic Resource Hub • Verified PDF</span>
@@ -2816,7 +2368,6 @@ export default function BUBTAcademicResourceHub() {
                 </div>
               </div>
 
-              {/* Bottom Reader Controls: Page Switcher + Download */}
               <div className="px-5 py-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <button
@@ -2848,9 +2399,7 @@ export default function BUBTAcademicResourceHub() {
         )}
       </AnimatePresence>
 
-      {/* =====================================================================
-          TOAST NOTIFICATION & SCROLL-TO-TOP BUTTON
-      ===================================================================== */}
+      {/* Toast & Scroll-to-Top */}
       <AnimatePresence>
         {toast && (
           <motion.div
