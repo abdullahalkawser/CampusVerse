@@ -3781,7 +3781,7 @@ function AcademicDocumentsModule({ documents, onUploadDocument, onDeleteDocument
 // 11. MAIN APPLICATION SHELL (SIDEBAR, TOPBAR, GLOBAL SEARCH, TOASTS)
 // ============================================================================
 
-export default function App() {
+export default function Academic() {
   // Persistent State with Safe LocalStorage Initialization
   const [darkMode, setDarkMode] = useState(() => {
     try {

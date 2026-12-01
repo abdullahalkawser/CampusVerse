@@ -9,7 +9,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import AcademicManagementView from "@/components/modules/academic/academic";
+import Academic from "@/components/modules/academic/academic";
 import PerformanceAnalyticsView from "@/components/modules/analytics/PerformanceAnalyticsView";
 import StudentCommunityView from "@/components/modules/community/StudentCommunityView";
 import MentorshipNetworkingView from "@/components/modules/mentorship/MentorshipNetworkingView";
@@ -123,7 +123,7 @@ export default function CareerHubPage() {
         {/* Active Module Details View */}
         <section>
           {activeModule === "academic-management" && (
-            <AcademicManagementView notify={notify} />
+            <Academic notify={notify} />
           )}
           {activeModule === "performance-analytics" && (
             <PerformanceAnalyticsView notify={notify} />
