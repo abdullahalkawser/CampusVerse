@@ -1222,9 +1222,9 @@ function OverviewModule({
 
   // Today's classes (fallback to Saturday if today is Friday)
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const todayName = dayNames[new Date().getDay()];
-  const effectiveDay = todayName === 'Friday' ? 'Saturday' : todayName;
-  const todaysClasses = routine.filter((r) => r.day === effectiveDay);
+
+
+
 
   // 1. Pie/Donut Data: Credit & Course Category Distribution
   const categoryDistribution = useMemo(() => {
@@ -1538,7 +1538,7 @@ function OverviewModule({
               <p className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 tracking-tight">
                 <AnimatedNumber value={card.value} decimals={card.decimals} suffix={card.suffix} />
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">{card.sub}</p>
+          
             </motion.div>
           );
         })}
@@ -1906,15 +1906,8 @@ function OverviewModule({
         {/* Today's Class Schedule */}
         <GlassCard className="lg:col-span-2 p-6">
           <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-cyan-500" />
-                {todayName === 'Friday' ? "Saturday's Upcoming Classes" : `Today's Schedule (${effectiveDay})`}
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {todayName === 'Friday' ? 'Friday is weekly university holiday at BUBT' : 'Real-time classroom & faculty schedule'}
-              </p>
-            </div>
+         
+          
             <button
               onClick={() => onNavigate('routine')}
               className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
@@ -1923,40 +1916,7 @@ function OverviewModule({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {todaysClasses.length === 0 ? (
-              <p className="text-sm text-slate-500 py-6 text-center col-span-2">No scheduled classes for this day.</p>
-            ) : (
-              todaysClasses.map((cls, i) => (
-                <div
-                  key={cls.id}
-                  className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between gap-2.5"
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge variant={cls.type === 'Lab' ? 'emerald' : 'indigo'}>{cls.courseCode}</Badge>
-                      <Badge variant={i === 0 ? 'emerald' : 'cyan'}>{i === 0 ? 'Next / Active' : 'Upcoming'}</Badge>
-                    </div>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white pt-1">{cls.courseTitle}</p>
-                  </div>
-                  <div className="space-y-1 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
-                    <div className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-indigo-500" />
-                      <span className="font-semibold text-slate-700 dark:text-slate-200">{cls.time}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-cyan-500" />
-                      <span>{cls.room}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5 text-violet-500" />
-                      <span>{cls.teacher}</span>
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
+        
         </GlassCard>
 
         {/* Attendance Circular Overview */}

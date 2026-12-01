@@ -13,7 +13,7 @@ import {
 import PocketCampusView from "@/components/modules/pocket-campus/PocketCampusView";
 import FindItAIView from "@/components/modules/find-it/FindItAIView";
 import Hostel from "@/components/modules/hostel/hostelFiinder";
-import BUBTCampusVerse3D from "@/components/modules/campus-iq/ampusIQView";
+// import BUBTCampusVerse3D from "@/components/modules/campus-iq/ampusIQView";
 
 
 // 4th module placeholder view (jodi alada file thake, tahole direct import kore nite parbe)
@@ -168,7 +168,7 @@ function Page() {
 
         {/* Active Module Details View */}
         <section>
-          {activeModule === "campus-iq" && <BUBTCampusVerse3D notify={notify} />}
+          {/* {activeModule === "campus-iq" && <BUBTCampusVerse3D notify={notify} />} */}
           {activeModule === "pocket-campus" && <PocketCampusView notify={notify} />}
           {activeModule === "listing-form" && <Hostel notify={notify} />}
           {activeModule === "find-it" && <FindItAIView notify={notify} />}
