@@ -319,8 +319,8 @@ export default function BUBTCampusVerseAuthPage() {
   const [toast, setToast] = useState(null);
 
   // Login Form State
-  const [loginIdentifier, setLoginIdentifier] = useState("");
-  const [loginPassword, setLoginPassword] = useState("");
+  const [loginIdentifier, setLoginIdentifier] = useState("24357101057@cse.bubt.edu.bd");
+  const [loginPassword, setLoginPassword] = useState("BubtCampus2026");
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [loginLoading, setLoginLoading] = useState(false);
@@ -412,45 +412,92 @@ export default function BUBTCampusVerseAuthPage() {
   const handleFillDemoStudent = async () => {
     setDemoLoading(true);
     setLoginError("");
+
     try {
       const demoId = "24357101057";
       const demoEmail = "24357101057@cse.bubt.edu.bd";
       const demoPass = "BubtCampus2026";
       const demoHash = await hashPassword(demoPass);
-
       const students = getStoredStudents();
-      const exists = students.some(
-        (s) => s?.profile?.studentId?.toLowerCase() === demoId.toLowerCase()
+
+      // Create the demo student if it does not exist; otherwise refresh its
+      // demo profile and password so the one-click demo always works.
+      const existingIndex = students.findIndex(
+        (student) =>
+          student?.profile?.studentId?.toLowerCase() === demoId.toLowerCase()
       );
 
-      if (!exists) {
-        const demoRecord = {
-          id: "bubt_demo_student",
-          profile: {
-            fullName: "Abdullah Al Kawser",
-            studentId: demoId,
-            universityEmail: demoEmail,
-            personalEmail: "abdullahalkawser1@gmail.com",
-            department: "Computer Science & Engineering (CSE)",
-            intake: "57",
-            section: "4",
-            phone: "+8801700000000",
-            joinedAt: new Date().toISOString(),
-          },
-          credentials: {
-            passwordHash: demoHash,
-            algorithm: "SHA-256",
-            updatedAt: new Date().toISOString(),
-          },
-        };
+      const demoRecord = {
+        ...(existingIndex >= 0 ? students[existingIndex] : {}),
+        id: existingIndex >= 0 ? students[existingIndex].id : "bubt_demo_student",
+        profile: {
+          ...(existingIndex >= 0 ? students[existingIndex]?.profile : {}),
+          fullName: "Abdullah Al Kawser",
+          studentId: demoId,
+          universityEmail: demoEmail,
+          personalEmail: "abdullahalkawser1@gmail.com",
+          department: "Computer Science & Engineering (CSE)",
+          intake: "57",
+          section: "4",
+          phone: "+8801700000000",
+          joinedAt:
+            existingIndex >= 0
+              ? students[existingIndex]?.profile?.joinedAt || new Date().toISOString()
+              : new Date().toISOString(),
+        },
+        credentials: {
+          ...(existingIndex >= 0 ? students[existingIndex]?.credentials : {}),
+          passwordHash: demoHash,
+          algorithm: "SHA-256",
+          updatedAt: new Date().toISOString(),
+        },
+      };
+
+      if (existingIndex >= 0) {
+        const updatedStudents = [...students];
+        updatedStudents[existingIndex] = demoRecord;
+        saveStoredStudents(updatedStudents);
+      } else {
         saveStoredStudents([...students, demoRecord]);
       }
 
-      setLoginIdentifier(demoId);
+      // Keep the email and password visible in the login input fields.
+      setLoginIdentifier(demoEmail);
       setLoginPassword(demoPass);
-      triggerToast("info", "Demo Credentials Loaded", `ID: ${demoId} • Click Sign In to enter.`);
-    } catch {
-      setLoginError("Could not initialize demo student credentials.");
+      setRememberMe(true);
+
+      const profile = {
+        fullName: demoRecord.profile.fullName,
+        studentId: demoRecord.profile.studentId,
+        universityEmail: demoRecord.profile.universityEmail,
+        department: demoRecord.profile.department,
+        intake: demoRecord.profile.intake,
+        section: demoRecord.profile.section,
+        phone: demoRecord.profile.phone || "Not provided",
+      };
+
+      // One click creates a persistent local demo session and opens Home.
+      const sessionPayload = {
+        authenticated: true,
+        rememberMe: true,
+        loginAt: new Date().toISOString(),
+        profile,
+      };
+
+      localStorage.setItem(
+        STORAGE_KEYS.AUTH_SESSION,
+        JSON.stringify(sessionPayload)
+      );
+      sessionStorage.removeItem(STORAGE_KEYS.TEMP_SESSION);
+
+      setWelcomeProfile(profile);
+      triggerToast("success", "Demo Login Successful", "Opening CampusVerse Home...");
+
+      setTimeout(() => {
+        router.push("/home");
+      }, 1200);
+    } catch (error) {
+      setLoginError("Could not start the demo session. Please try again.");
     } finally {
       setDemoLoading(false);
     }
