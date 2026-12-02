@@ -11,26 +11,27 @@ import {
 } from "framer-motion";
 import {
   Search, ArrowRight, ArrowUpRight, ChevronDown, X,
-  Sparkles, GraduationCap, Building2, Wallet, Car,
-  House, Target, Repeat2, BriefcaseBusiness, Mic, Rocket,
+  Sparkles, GraduationCap, Building2, Wallet,
+  House, Target, Mic, Rocket,
   Users, FileText, CalendarDays, ChartNoAxesCombined,
-  MessageCircle, Network, ScanText, BookOpen, Library,
-  ClipboardList, BrainCircuit, Layers, Zap, CheckCircle2,
-  Code2, Database, Cloud, BookMarked, Lightbulb, Cpu, ShieldCheck
+  MessageCircle, Network, BookOpen, Library,
+  BrainCircuit, Layers, Zap, CheckCircle2,
+  Code2, Database, Cloud, BookMarked, Lightbulb, Cpu, ShieldCheck,ClipboardList,
+  Receipt, HelpCircle
 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 
 /* ----------------------------------
-   DATA: 4 CATEGORIES & ALL 23 FEATURES
+   DATA: 4 CORE MODULES & ALL FEATURES
 ---------------------------------- */
 
 const categories = [
   {
     id: "campus",
-    number: "01",
-    name: "Smart Campus Life",
-    bangla: "ক্যাম্পাস লাইফ",
-    description: "ক্যাম্পাসের প্রয়োজনীয় তথ্য, যাতায়াত, খরচ এবং দৈনন্দিন সুবিধা এক জায়গায়।",
+    number: "MODULE 01",
+    name: "Campus Life & Daily Utility",
+    bangla: "স্মার্ট ক্যাম্পাস লাইফ",
+    description: "প্রতিদিনের খরচ হিসাব, বিল স্প্লিট, হারানো জিনিস খোঁজা, হোস্টেল/মেস ফাইন্ডার এবং BUBT ইভেন্ট ম্যানেজমেন্ট সিস্টেম।",
     image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80",
     icon: Building2,
     color: "cyan",
@@ -38,108 +39,93 @@ const categories = [
     glow: "bg-cyan-500/20",
     features: [
       {
-        name: "CampusIQ",
-        subtitle: "AI Campus Guide",
-        icon: BrainCircuit,
-        phase: 1,
-        tag: "AI Powered",
-        description: "একটি AI-powered campus assistant, যেখানে শিক্ষার্থীরা বিশ্ববিদ্যালয়ের যেকোনো তথ্য প্রশ্ন করে জানতে পারবে।",
-        example: "CSE Lab কোথায়? আগামীকাল কোন ক্লাস? Midterm notice প্রকাশ হয়েছে কি?",
-        features: [
-          "AI Campus Chatbot — ক্যাম্পাস সম্পর্কিত প্রশ্নের উত্তর",
-          "Classroom & Lab Locator — রুম, ফ্লোর ও লোকেশন খোঁজা",
-          "Teacher Information — শিক্ষকের যোগাযোগ ও অফিস সময়",
-          "Department & Course Information",
-          "Notice Intelligence — বড় নোটিশের সহজ summary",
-          "Campus Event Finder — ইভেন্ট ও reminder",
-          "Bangla + English Voice Assistant",
-          "Live Campus Map Navigation"
-        ]
-      },
-      {
-        name: "PocketCampus",
-        subtitle: "Student Finance Manager",
+        name: "Easy Expense Tracker",
+        subtitle: "Smart Student Budget & Daily Cost",
         icon: Wallet,
-        phase: 2,
+        phase: 1,
         tag: "Finance",
-        description: "শিক্ষার্থীদের ব্যক্তিগত খরচ, মাসিক বাজেট, সঞ্চয় এবং tuition fee পরিচালনার স্মার্ট ব্যবস্থা।",
-        example: "এই মাসে কত টাকা খরচ হয়েছে? আগামী মাসের সম্ভাব্য খরচ কত?",
+        description: "শিক্ষার্থীদের প্রতিদিনের নাশতা, যাতায়াত, বই ও টিউশন ফির খরচ সহজে ট্র্যাক এবং মাসিক বাজেট নিয়ন্ত্রণের স্মার্ট সিস্টেম।",
+        example: "এই সপ্তাহে কত টাকা খরচ হয়েছে এবং মাসের বাকি দিনগুলোতে প্রতিদিন সর্বোচ্চ কত খরচ করা যাবে তা অটোমেটিক দেখাবে।",
         features: [
-          "Daily Expense Tracking — প্রতিদিনের খরচ লিখে রাখা",
-          "AI Budget Planner — মাসিক বাজেট তৈরি",
-          "Monthly Expense Prediction",
-          "Tuition Fee Reminder",
-          "Shared Group Expenses — বন্ধুদের সঙ্গে বিল ভাগ",
-          "Financial Analytics — খরচের চার্ট",
-          "Savings Goals & Challenges",
-          "Receipt Scanner (OCR)"
+          "Daily Expense & Income Logging",
+          "Category-wise Spending Analytics (Food, Transport, Study)",
+          "Monthly Budget Alert & Limit Setter",
+          "Semester Tuition Fee Installment Reminder",
+          "Visual Expense Charts & Savings Goal"
         ]
       },
       {
-        name: "FindIt AI",
-        subtitle: "Campus Lost & Found",
+        name: "Smart Bill Split",
+        subtitle: "Group & Mess Bill Splitter",
+        icon: Receipt,
+        phase: 1,
+        tag: "Utility",
+        description: "বন্ধুদের সাথে রেস্টুরেন্ট বিল, ট্যুরের খরচ কিংবা মেসের বাজার ও ইউটিলিটি বিল ঝামেলা ছাড়াই সমানভাবে ভাগ করার টুল।",
+        example: "ক্যাম্পাস ক্যান্টিনে ৫ বন্ধুর বিল ৮৫০ টাকা হলে কে কত টাকা দেবে এবং কার কাছে কত পাওনা আছে তা এক ক্লিকে হিসাব করবে।",
+        features: [
+          "Instant Group Bill Splitting",
+          "Mess Meal & Utility Cost Calculator",
+          "Who-Owes-Whom Debt Simplifier",
+          "bKash / Nagad Payment Note Tracker",
+          "Split History & Group Settlement"
+        ]
+      },
+      {
+        name: "BUBT Lost & Found",
+        subtitle: "Campus Item Recovery Hub",
         icon: Search,
         phase: 1,
         tag: "AI Vision",
-        description: "ক্যাম্পাসে হারানো বা পাওয়া জিনিসের ছবি ও লোকেশন দিয়ে খুঁজে পাওয়ার প্ল্যাটফর্ম।",
-        example: "লাইব্রেরিতে Wallet হারিয়েছে। ছবি upload করলে সম্ভাব্য matching item দেখাবে।",
+        description: "ক্যাম্পাস প্রাঙ্গণ, লাইব্রেরি বা ল্যাবে হারানো আইডি কার্ড, মানিব্যাগ, ডিভাইস বা বই দ্রুত খুঁজে পাওয়ার প্ল্যাটফর্ম।",
+        example: "Annex-2 এর ৪০৩ নম্বর রুমে তোমার আইডি কার্ড বা ক্যালকুলেটর ফেলে আসলে ছবি ও লোকেশনসহ পোস্ট করে সহজেই ফিরে পাবে।",
         features: [
-          "Lost Item Reporting — হারানো জিনিসের রিপোর্ট",
-          "AI Image Matching — ছবির মিল খোঁজা",
-          "Found Item Upload",
-          "Smart Matching Notifications",
-          "Claim Verification — মালিকানা যাচাই",
-          "Location-based Search",
-          "QR Tags for Valuables",
-          "Campus Lost-item Heatmap"
+          "Lost & Found Item Reporting with Photo",
+          "Building & Floor-wise Location Filter",
+          "AI Visual & Keyword Item Matching",
+          "Owner Verification before Handover",
+          "Instant Campus Alert Notification"
         ]
       },
       {
-        name: "UniRide",
-        subtitle: "Smart Campus Shuttle & Carpool",
-        icon: Car,
-        phase: 3,
-        tag: "New · Mobility",
-        description: "বিশ্ববিদ্যালয়ের বাসের রিয়েল-টাইম লোকেশন ট্র্যাকিং এবং একই রুটের শিক্ষার্থীদের সাথে নিরাপদ রাইড শেয়ারিং।",
-        example: "মিরপুর-১০ থেকে সকাল ৮টার ক্যাম্পাস বাস এখন কোথায় আছে এবং কয়টি সিট খালি আছে তা দেখাবে।",
-        features: [
-          "Live University Bus GPS Tracking",
-          "Route & Schedule Alerts",
-          "Verified Student Carpooling",
-          "Fare & Fuel Cost Splitter",
-          "Emergency SOS & Trip Sharing",
-          "Seat Availability Indicator",
-          "Female-only Ride Filter",
-          "Carbon Footprint Tracker"
-        ]
-      },
-      {
-        name: "StayMate",
-        subtitle: "Student Accommodation Finder",
+        name: "Hostel & Mess Finder",
+        subtitle: "Verified Student Accommodation",
         icon: House,
-        phase: 3,
+        phase: 1,
         tag: "Accommodation",
-        description: "বিশ্ববিদ্যালয়ের কাছে mess, hostel, বাসা এবং roommate খুঁজে পাওয়ার ব্যবস্থা।",
-        example: "৩,০০০–৫,০০০ টাকার মধ্যে ক্যাম্পাসের কাছে একটি mess খুঁজে পাওয়া।",
+        description: "রূপনগর ও মিরপুর-২ ক্যাম্পাসের আশেপাশে বাজেট অনুযায়ী নিরাপদ হোস্টেল, মেস, সিট এবং রুমমেট খুঁজে পাওয়ার ব্যবস্থা।",
+        example: "রূপনগর আবাসিক এলাকায় ৩,৫০০–৪,৫০০ টাকার মধ্যে ওয়াইফাই ও মিল সুবিধাসহ খালি সিট খুঁজে বের করা।",
         features: [
-          "Mess & Hostel Search",
-          "Roommate Matching",
-          "Budget-based Filtering",
-          "Campus Distance Filter",
-          "Verified Accommodation Listings",
-          "AI Accommodation Assistant",
-          "Virtual 360° Room Tour",
-          "Rent & Bill Splitter"
+          "Rupnagar & Mirpur-2 Area Filter",
+          "Seat Rent & Meal Cost Comparison",
+          "Male & Female Separate Hostel Listings",
+          "Roommate Matching by Department & Batch",
+          "Direct Landlord / Seat Owner Contact"
+        ]
+      },
+      {
+        name: "BUBT Event Management System",
+        subtitle: "Club Events, Seminars & Tech Fest",
+        icon: CalendarDays,
+        phase: 1,
+        tag: "Campus Events",
+        description: "BUBT-এর সকল ক্লাব প্রোগ্রাম, টেক ফেস্ট, সেমিনার, ওয়ার্কশপ ও কালচারাল ইভেন্টের রেজিস্ট্রেশন ও আপডেট এক জায়গায়।",
+        example: "BUBT EEE Tech Fest বা CSE Programming Contest-এর রেজিস্ট্রেশন, সিডিউল ও ডিজিটাল পাস সরাসরি এখান থেকেই নেওয়া যাবে।",
+        features: [
+          "Centralized BUBT Club & Dept Event Feed",
+          "One-Click Team & Solo Registration",
+          "QR Code Digital Event Entry Pass",
+          "Event Deadline & Schedule Reminders",
+          "Certificate & Winner Archive"
         ]
       }
     ]
   },
   {
     id: "career",
-    number: "02",
-    name: "AI Career & Skill Development",
-    bangla: "ক্যারিয়ার ও স্কিল",
-    description: "নিজের দক্ষতা তৈরি, career planning, interview practice ও project collaboration।",
+    number: "MODULE 02",
+    name: "AI Career & Team Builder",
+    bangla: "AI ক্যারিয়ার ও স্কিল",
+    description: "BUBT-এর সকল ডিপার্টমেন্টের জন্য AI ক্যারিয়ার পাথ, প্র্যাকটিস ইন্টারভিউ এবং প্রজেক্ট টিম ফাইন্ডার।",
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
     icon: Target,
     color: "purple",
@@ -147,108 +133,61 @@ const categories = [
     glow: "bg-purple-500/20",
     features: [
       {
-        name: "CareerDNA",
-        subtitle: "AI Career Intelligence",
+        name: "AI Career Path (All BUBT Depts)",
+        subtitle: "Department-wise Career Roadmap",
         icon: Target,
         phase: 1,
         tag: "AI Powered",
-        description: "শিক্ষার্থীর বর্তমান দক্ষতা, আগ্রহ এবং লক্ষ্য বিশ্লেষণ করে উপযুক্ত career path ও learning roadmap তৈরি করবে।",
-        example: "একজন CSE student Data Analyst হতে চাইলে কোন skill শিখতে হবে এবং কীভাবে শুরু করবে তা দেখাবে।",
+        description: "CSE, EEE, BBA, English, Law, Textile ও Economics সহ BUBT-এর সকল ডিপার্টমেন্টের শিক্ষার্থীদের জন্য পার্সোনালাইজড AI ক্যারিয়ার রোডম্যাপ।",
+        example: "একজন CSE বা BBA শিক্ষার্থী নিজের আগ্রহ অনুযায়ী কোন স্কিল শিখবে, কী প্রজেক্ট করবে এবং কোন জব সেক্টরে যাবে তার ধাপে ধাপে গাইডলাইন।",
         features: [
-          "Skill Assessment — নিজের দক্ষতা যাচাই",
-          "AI Career Prediction",
-          "Career Roadmap — ধাপে ধাপে পরিকল্পনা",
-          "Skill Gap Analysis",
-          "Job Role Recommendation",
-          "Progress Tracking",
-          "Live Job & Internship Feed",
-          "Course & Certificate Suggestions"
+          "All BUBT Departments Support (CSE, EEE, BBA, Law, Textile, Eng)",
+          "AI Skill-Gap & Interest Assessment",
+          "Semester-by-Semester Career Roadmap",
+          "Industry-aligned Course & Tool Suggestions",
+          "Internship & Job Role Matching"
         ]
       },
       {
-        name: "SkillSwap",
-        subtitle: "Peer-to-Peer Skill Exchange",
-        icon: Repeat2,
-        phase: 2,
-        tag: "New · Community",
-        description: "টাকা ছাড়াই একজন শিক্ষার্থী আরেকজনকে নিজের জানা স্কিল শিখিয়ে বিনিময়ে নতুন স্কিল শিখতে পারবে।",
-        example: "তুমি UI/UX Design শেখাবে এবং বিনিময়ে অন্যজনের কাছ থেকে Python বা Video Editing শিখবে।",
-        features: [
-          "AI Skill-Pair Matchmaking",
-          "1-on-1 Live Skill Exchange Sessions",
-          "Skill Barter Credit System",
-          "Verified Skill Badges",
-          "Mini-Project Challenges Together",
-          "Session Scheduling & Reminders",
-          "Peer Endorsements & Reviews",
-          "Campus Skill Leaderboard"
-        ]
-      },
-      {
-        name: "PortfolioX",
-        subtitle: "AI Smart Portfolio Builder",
-        icon: BriefcaseBusiness,
-        phase: 2,
-        tag: "New · Showcase",
-        description: "GitHub প্রজেক্ট, সার্টিফিকেট এবং একাডেমিক অর্জন থেকে এক ক্লিকে আধুনিক ৩ডি পোর্টফোলিও ওয়েবসাইট তৈরি।",
-        example: "তোমার GitHub লিংক ও প্রজেক্টগুলো দিলে AI স্বয়ংক্রিয়ভাবে একটি প্রফেশনাল পোর্টফোলিও তৈরি করবে।",
-        features: [
-          "One-Click GitHub & Behance Sync",
-          "AI Project Case-Study Writer",
-          "Custom Shareable Portfolio Link",
-          "Interactive 3D & Modern Templates",
-          "Recruiter View Analytics",
-          "Verified Academic & Hackathon Badges",
-          "Direct Contact & Resume Download",
-          "SEO & LinkedIn Preview Ready"
-        ]
-      },
-      {
-        name: "InterviewX",
-        subtitle: "AI Interview Simulator",
+        name: "AI Practice Interview",
+        subtitle: "Mock Technical & HR Simulator",
         icon: Mic,
         phase: 2,
         tag: "AI Practice",
-        description: "বাস্তব চাকরির interview-এর মতো voice ও technical interview practice করার ব্যবস্থা।",
-        example: "AI interviewer প্রশ্ন করবে, তুমি উত্তর দেবে এবং শেষে feedback পাবে।",
+        description: "চাকরি বা ইন্টার্নশিপের আগে বাস্তব ইন্টারভিউয়ের অভিজ্ঞতা নিতে AI ইন্টারভিউয়ারের সাথে টেকনিক্যাল ও ভাইভা প্র্যাকটিস।",
+        example: "Software Engineer বা Management Trainee পদের জন্য AI প্রশ্ন করবে, তোমার উত্তর বিশ্লেষণ করে ভুলগুলো শুধরে দেবে।",
         features: [
-          "Voice Interview Practice",
-          "Technical Interview Questions",
-          "Behavioral & HR Questions",
-          "AI Answer Evaluation",
-          "Confidence & Communication Analysis",
-          "Interview Performance Report",
-          "Company-specific Question Sets",
-          "Bangla & English Interview Modes"
+          "Department & Role-Specific Mock Interviews",
+          "Technical, Viva & HR Question Bank",
+          "Real-Time AI Answer Evaluation & Scoring",
+          "Communication & Confidence Feedback",
+          "Bangla & English Interview Practice Mode"
         ]
       },
       {
-        name: "ProjectHub",
-        subtitle: "Student Innovation Network",
+        name: "Project Team Finder",
+        subtitle: "Hackathon & SDP Teammate Matcher",
         icon: Rocket,
-        phase: 3,
-        tag: "Innovation",
-        description: "শিক্ষার্থীরা নিজেদের project idea, research এবং innovation প্রকাশ করবে এবং team তৈরি করতে পারবে।",
-        example: "একজন ML developer খুঁজছে, অন্যজন Flutter developer খুঁজছে—AI তাদের team match করবে।",
+        phase: 1,
+        tag: "Collaboration",
+        description: "Software Development Project (SDP), থিসিস, হ্যাকাথন বা রিসার্চের জন্য দক্ষ টিমমেট খুঁজে পাওয়ার স্মার্ট প্ল্যাটফর্ম।",
+        example: "তোমার প্রজেক্টের জন্য একজন Frontend Developer ও একজন UI/UX Designer প্রয়োজন—স্কিল ফিল্টার করে সহজেই টিম গঠন করো।",
         features: [
-          "Project Publishing",
-          "Team Member Finding",
-          "AI Team Matching",
-          "Project Tasks, Chat & File Sharing",
-          "GitHub Integration",
-          "Innovation Leaderboard",
-          "Hackathon & Competition Finder",
-          "AI Idea Validation Score"
+          "Skill & Tech-Stack Based Teammate Search",
+          "SDP, Thesis & Hackathon Team Recruitment",
+          "Project Idea Pitch & Role Listing",
+          "Cross-Department Collaboration (CSE + BBA + EEE)",
+          "In-App Team Request & Profile Preview"
         ]
       }
     ]
   },
   {
-    id: "learning",
-    number: "03",
-    name: "Smart Learning & Academics",
-    bangla: "লার্নিং ও একাডেমিক",
-    description: "পড়াশোনা, academic performance, document analysis এবং student collaboration-এর স্মার্ট টুলস।",
+    id: "academic",
+    number: "MODULE 03",
+    name: "Academic & Alumni Network",
+    bangla: "একাডেমিক ও কমিউনিটি",
+    description: "একাডেমিক ম্যানেজমেন্ট, পারফরম্যান্স অ্যানালাইসিস এবং স্টুডেন্ট-অ্যালামনাই কমিউনিটি ও মেন্টরশিপ নেটওয়ার্ক।",
     image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80",
     icon: GraduationCap,
     color: "blue",
@@ -256,165 +195,77 @@ const categories = [
     glow: "bg-blue-500/20",
     features: [
       {
-        name: "TutorConnect",
-        subtitle: "Peer Learning Network",
-        icon: Users,
-        phase: 2,
-        tag: "Learning",
-        description: "একই বিশ্ববিদ্যালয়ের ভালো শিক্ষার্থী বা tutor-এর কাছ থেকে বিষয়ভিত্তিক সাহায্য পাওয়ার ব্যবস্থা।",
-        example: "Data Structures বুঝতে সমস্যা হলে অভিজ্ঞ senior-এর সঙ্গে tutoring session বুক করতে পারবে।",
-        features: [
-          "Find Student Tutors",
-          "Subject-wise Matching",
-          "Session Booking",
-          "Online Tutoring & Video Sessions",
-          "Tutor Rating & Reviews",
-          "AI Tutor Matching",
-          "Group Study Rooms",
-          "Tutor Verification by Results"
-        ]
-      },
-      {
-        name: "DocuMind",
-        subtitle: "AI Document Intelligence",
-        icon: FileText,
-        phase: 2,
-        tag: "AI Powered",
-        description: "PDF, বই, lecture notes ও academic documents upload করে সেগুলোর তথ্য খোঁজা এবং বুঝতে সাহায্য করবে।",
-        example: "১০০ পৃষ্ঠার PDF upload করে জিজ্ঞেস করবে: Deadlock কী? উত্তর ও page reference দেখাবে।",
-        features: [
-          "PDF Intelligence — PDF upload ও analysis",
-          "Document Comparison",
-          "Semantic Smart Search",
-          "Information Extraction",
-          "Document Classification",
-          "AI Q&A with Page References",
-          "Bangla & English Summaries",
-          "Flashcards & Quiz Maker"
-        ]
-      },
-      {
-        name: "TaskFlow AI",
-        subtitle: "Autonomous Student Workflow",
+        name: "Academic Management",
+        subtitle: "Routine, Attendance & Deadline Tracker",
         icon: ClipboardList,
-        phase: 3,
-        tag: "Productivity",
-        description: "AI-এর সাহায্যে assignment, deadline, study plan এবং দৈনন্দিন কাজ গুছিয়ে রাখবে।",
-        example: "সকালে কোন assignment জমা দিতে হবে এবং কোন chapter পড়তে হবে—একটি daily briefing দেবে।",
+        phase: 1,
+        tag: "Management",
+        description: "ক্লাস রুটিন, অ্যাসাইনমেন্ট ডেডলাইন, প্রেজেন্টেশন সিডিউল এবং ল্যাব রিপোর্ট জমা দেওয়ার সব তথ্য এক ড্যাশবোর্ডে।",
+        example: "আগামীকাল কোন রুমে কয়টায় ক্লাস এবং কোন কোর্সের অ্যাসাইনমেন্ট জমা দেওয়ার শেষ সময়—তা অটোমেটিক রিমাইন্ডার দেবে।",
         features: [
-          "Smart Task Scheduling",
-          "Deadline Monitoring & Alerts",
-          "Workflow Automation",
-          "Teacher Email Draft Assistant",
-          "Calendar Integration",
-          "Daily AI Briefing",
-          "Focus Mode & Pomodoro Timer",
-          "Mobile Reminders"
+          "Intake & Section-wise Class Routine",
+          "Assignment, Quiz & Lab Deadline Alerts",
+          "Attendance Percentage Calculator",
+          "Course Outline & Faculty Office Hours",
+          "CR Notice & Academic Announcement Board"
         ]
       },
       {
-        name: "Academic Performance Tracker",
-        subtitle: "Results & CGPA Analytics",
+        name: "Performance Analysis",
+        subtitle: "CGPA & Course Analytics Engine",
         icon: ChartNoAxesCombined,
         phase: 1,
         tag: "Analytics",
-        description: "Semester-wise result, GPA, CGPA এবং course performance track করার ব্যবস্থা।",
-        example: "CGPA 3.62 থেকে 3.75 করতে পরের semester-এ কত GPA প্রয়োজন তা হিসাব করবে।",
+        description: "প্রতি সেমিস্টারের রেজাল্ট, মিডটার্ম মার্কস ও CGPA গ্রাফ বিশ্লেষণ করে কোন বিষয়ে বেশি গুরুত্ব দিতে হবে তা নির্ণয় করা।",
+        example: "বর্তমান CGPA থেকে টার্গেট CGPA অর্জন করতে পরবর্তী সেমিস্টারে প্রতিটি কোর্সে কত গ্রেড পেতে হবে তা ক্যালকুলেট করবে।",
         features: [
-          "CGPA Calculator",
-          "Semester-wise Results",
-          "Grade Tracking",
-          "Course Performance Analysis",
-          "Weak Subject Detection",
-          "Academic Progress Analytics",
-          "Target CGPA Planner",
-          "Shareable Progress Report"
+          "BUBT Grading Scale CGPA Calculator",
+          "Semester-wise GPA Progress Graph",
+          "Weak Subject & Low-Mark Detection",
+          "Target CGPA Simulator & Study Advice",
+          "Midterm vs Final Performance Comparison"
         ]
       },
       {
-        name: "Student Discussion Forum",
-        subtitle: "Course-wise Q&A Community",
-        icon: MessageCircle,
+        name: "Student-Alumni Community",
+        subtitle: "BUBT Campus Social & Q&A Hub",
+        icon: Users,
         phase: 2,
         tag: "Community",
-        description: "প্রতিটি course-এর জন্য আলাদা discussion space, যেখানে প্রশ্ন, উত্তর ও academic discussion হবে।",
-        example: "Dijkstra algorithm বুঝতে সমস্যা হলে প্রশ্ন post করে senior ও classmates-এর উত্তর পাবে।",
+        description: "বর্তমান শিক্ষার্থী এবং দেশ-বিদেশে কর্মরত BUBT অ্যালামনাইদের সাথে যুক্ত হওয়া, অভিজ্ঞতা শেয়ার ও একাডেমিক আলোচনার প্ল্যাটফর্ম।",
+        example: "কোর্স সিলেকশন, থিসিস টপিক বা ইন্ডাস্ট্রি ট্রেন্ড নিয়ে সিনিয়র ও অ্যালামনাইদের প্রশ্ন করে সরাসরি পরামর্শ পাওয়া।",
         features: [
-          "Course-wise Discussion",
-          "Ask Questions with Images",
-          "Answer Sharing",
-          "Senior-Junior Help",
-          "Upvote & Best Answer",
-          "AI Answer Assistant",
-          "Anonymous Posting",
-          "Reputation Points & Badges"
+          "Department & Intake-wise Discussion Forum",
+          "Verified BUBT Alumni Directory",
+          "Academic & Career Q&A Thread",
+          "Higher Study & Job Referral Updates",
+          "Peer Knowledge Sharing & Upvote System"
         ]
       },
       {
-        name: "Senior-Junior Connect",
-        subtitle: "Student Mentorship Network",
+        name: "Network & Mentorship",
+        subtitle: "1-on-1 Senior & Alumni Guidance",
         icon: Network,
-        phase: 3,
-        tag: "Mentorship",
-        description: "Senior, alumni ও junior শিক্ষার্থীদের মধ্যে mentorship এবং অভিজ্ঞতা বিনিময়ের সুযোগ তৈরি করবে।",
-        example: "একজন junior database course বা internship নিয়ে senior-এর সঙ্গে ৩০ মিনিটের session বুক করবে।",
-        features: [
-          "Senior Mentor Search",
-          "Subject-wise Mentorship",
-          "Experience Sharing",
-          "One-to-one Mentor Booking",
-          "Verified Student Profiles",
-          "Alumni Career Stories",
-          "Group Q&A Sessions",
-          "Mentor Rating & Feedback"
-        ]
-      },
-      {
-        name: "Resume & CV Intelligence",
-        subtitle: "AI Resume Analyzer",
-        icon: FileText,
         phase: 2,
-        tag: "Career AI",
-        description: "CV upload করে ATS compatibility, keyword, formatting এবং job description অনুযায়ী উন্নতির পরামর্শ দেবে।",
-        example: "একটি job post দিয়ে CV check করলে কোন keyword বা skill যোগ করা উচিত তা দেখাবে।",
+        tag: "Mentorship",
+        description: "অভিজ্ঞ সিনিয়র ও অ্যালামনাই মেন্টরদের কাছ থেকে প্রোগ্রামিং, রিসার্চ, কর্পোরেট ক্যারিয়ার ও স্কিল ডেভেলপমেন্টে সরাসরি মেন্টরশিপ।",
+        example: "AI/ML বা Software Engineering সেক্টরে কর্মরত একজন BUBT অ্যালামনাইয়ের সাথে সিভি রিভিউ বা গাইডলাইন সেশন বুক করা।",
         features: [
-          "Resume Upload & Parsing",
-          "ATS Score Checker",
-          "Keyword Optimization",
-          "AI Rewrite Suggestions",
-          "Professional CV Templates",
-          "Job Description Matching",
-          "Cover Letter Generator",
-          "LinkedIn Profile Optimizer"
-        ]
-      },
-      {
-        name: "Handwritten Note Scanner",
-        subtitle: "Notes to Searchable Text",
-        icon: ScanText,
-        phase: 3,
-        tag: "OCR",
-        description: "হাতে লেখা class note-এর ছবি থেকে text বের করে digital, searchable ও shareable note তৈরি করবে।",
-        example: "Stack ও Queue-এর handwritten note-এর ছবি দিলে typed text এবং summary তৈরি করবে।",
-        features: [
-          "Camera & Photo Capture",
-          "Bangla and English Handwriting OCR",
-          "Auto Crop, Clean-up & Enhancement",
-          "Searchable Digital Notes",
-          "AI Note Summary",
-          "Export to PDF",
-          "Lecture Voice-to-Note",
-          "Private Classmate Note Sharing"
+          "Domain-based Mentor Matching",
+          "1-on-1 Mentorship Session Booking",
+          "CV, Portfolio & Thesis Review Support",
+          "Alumni Success Stories & Roadmap Talks",
+          "Direct Professional Networking"
         ]
       }
     ]
   },
   {
     id: "resources",
-    number: "04",
-    name: "Study Resource Hub",
-    bangla: "স্টাডি রিসোর্স হাব",
-    description: "Semester-wise notes, books, previous questions ও exam preparation-এর সম্পূর্ণ resource center।",
+    number: "MODULE 04",
+    name: "BUBT Resource Hub & Exam AI",
+    bangla: "রিসোর্স হাব ও Exam AI",
+    description: "সকল ডিপার্টমেন্টের সেমিস্টার-ওয়াইজ নোট, লেকচার, বই, প্রিভিয়াস কোয়েশ্চেন এবং BUBT Exam AI Quiz ও Question Maker।",
     image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",
     icon: Library,
     color: "pink",
@@ -422,98 +273,67 @@ const categories = [
     glow: "bg-pink-500/20",
     features: [
       {
-        name: "Semester-wise Notes",
-        subtitle: "Academic Notes Library",
+        name: "Semester-wise Notes & Lectures",
+        subtitle: "All Departments Organized Archive",
         icon: BookOpen,
         phase: 1,
         tag: "Resources",
-        description: "Semester 1 থেকে 12 পর্যন্ত course-wise, chapter-wise notes এবং learning resources সাজিয়ে রাখবে।",
-        example: "Semester 5 নির্বাচন করে Algorithms course-এর chapter notes ও senior notes download করতে পারবে।",
+        description: "BUBT-এর সকল ডিপার্টমেন্টের ১ম থেকে শেষ সেমিস্টার পর্যন্ত কোর্সভিত্তিক হ্যান্ডনোট, ফ্যাকাল্টি লেকচার স্লাইড ও শর্ট সাজেশন।",
+        example: "CSE 3rd Semester সিলেক্ট করলে Data Structures বা Algorithms কোর্সের সব লেকচার শিট ও টপারদের নোট এক ক্লিকে ডাউনলোড করা যাবে।",
         features: [
-          "Semester 1–12 Organization",
-          "Course-wise PDF Notes",
-          "Chapter-wise Notes",
-          "Senior Student Notes",
-          "AI Notes Summarizer",
-          "Offline Download Mode",
-          "Note Rating & Contributor Points",
-          "Bookmarks & Highlights"
+          "All BUBT Departments & Semesters (1st–12th)",
+          "Course Code-wise Lecture Slides & PDFs",
+          "Verified Top-Scorer Handwritten Notes",
+          "Chapter-wise Quick Revision Sheets",
+          "Bookmark & Offline Reading Support"
         ]
       },
       {
-        name: "Book Recommendation",
-        subtitle: "Smart Reading Guide",
+        name: "E-Books & Reference Library",
+        subtitle: "Course Textbooks & Guides",
         icon: BookMarked,
-        phase: 2,
-        tag: "Books",
-        description: "Course, topic ও skill level অনুযায়ী উপযুক্ত textbook, reference book এবং free learning resources সাজেস্ট করবে।",
-        example: "CSE 221 নির্বাচন করে Beginner, Intermediate অথবা Advanced level-এর বই খুঁজে পাবে।",
-        features: [
-          "Recommended Books by Course",
-          "Beginner to Advanced Levels",
-          "Reference Book Collection",
-          "Free Legal E-books & Resources",
-          "AI Book Recommendation",
-          "Reading Progress Tracker",
-          "Library Availability Check",
-          "Wishlists & Shared Lists"
-        ]
-      },
-      {
-        name: "Midterm & Final Preparation",
-        subtitle: "Exam Preparation Center",
-        icon: CalendarDays,
         phase: 1,
-        tag: "Exam Prep",
-        description: "Midterm ও final পরীক্ষার জন্য previous questions, important topics এবং personalized study plan তৈরি করবে।",
-        example: "Exam date দিলে প্রতিদিন কোন chapter পড়তে হবে তার একটি preparation plan দেখাবে।",
+        tag: "Books",
+        description: "প্রতিটি কোর্সের সিলেবাস অনুযায়ী প্রয়োজনীয় টেক্সটবুক, রেফারেন্স বই এবং সমাধান গাইডের ডিজিটাল সংগ্রহশালা।",
+        example: "সিলেবাসের রেফারেন্স বই খুঁজতে আর ওয়েবসাইটে ঘুরতে হবে না—কোর্স কোড দিলেই মূল বইয়ের PDF পাওয়া যাবে।",
         features: [
-          "Midterm Question Collection",
-          "Final Exam Question Collection",
-          "Previous Year Questions",
-          "Important Topic Identification",
-          "Chapter-wise Preparation Guide",
-          "AI Day-by-day Study Plan",
-          "Exam Countdown & Reminders",
-          "Mock Exam Timer Mode"
+          "Syllabus-Matched Course Textbooks",
+          "Solution Manuals & Lab Guides",
+          "Instant In-Browser PDF Reader",
+          "Topic-wise Book Chapter Indexing",
+          "Student Recommended Study Guides"
         ]
       },
       {
-        name: "Question Bank",
-        subtitle: "Practice & Generate",
-        icon: Library,
-        phase: 2,
-        tag: "Practice",
-        description: "Course ও topic অনুযায়ী MCQ, short question, broad question এবং previous exam questions-এর collection।",
-        example: "Data Structures থেকে ১০টি MCQ quiz দিয়ে সঙ্গে সঙ্গে result ও explanation পাবে।",
+        name: "Previous Exam Question Bank",
+        subtitle: "Midterm & Final Question Archive",
+        icon: FileText,
+        phase: 1,
+        tag: "Question Bank",
+        description: "বিগত সেমিস্টারগুলোর মিডটার্ম ও ফাইনাল পরীক্ষার প্রশ্নপত্র, সল্যুশন এবং রিপিটেড টপিক বিশ্লেষণের ভান্ডার।",
+        example: "গত ৫ সেমিস্টারের ফাইনাল প্রশ্ন দেখে কোন অধ্যায় থেকে বারবার প্রশ্ন আসে তা সহজেই বুঝে নেওয়া যাবে।",
         features: [
-          "Course-wise Questions",
-          "Topic-wise Questions",
-          "MCQ with Instant Checking",
-          "Short Questions",
-          "Broad / Descriptive Questions",
-          "Previous Exam Questions",
-          "AI Question Generator",
-          "Timed Practice Tests"
+          "Semester-wise Midterm & Final Questions",
+          "Department & Course Code Filter",
+          "Solved Previous Questions Archive",
+          "Most Repeated Topic Highlighter",
+          "Easy Print & PDF Download"
         ]
       },
       {
-        name: "Question Pattern Analysis",
-        subtitle: "Exam Intelligence",
-        icon: ChartNoAxesCombined,
-        phase: 2,
-        tag: "AI Analysis",
-        description: "আগের বছরের প্রশ্ন বিশ্লেষণ করে কোন chapter থেকে বেশি প্রশ্ন আসে এবং কোন topic গুরুত্বপূর্ণ তা দেখাবে।",
-        example: "গত ৮ বছরের প্রশ্ন বিশ্লেষণ করে কোন chapter থেকে বেশি marks এসেছে তা বুঝতে পারবে।",
+        name: "BUBT Exam AI (Quiz & Question Maker)",
+        subtitle: "AI Self-Test & Custom Question Generator",
+        icon: BrainCircuit,
+        phase: 1,
+        tag: "Exam AI",
+        description: "যেকোনো লেকচার PDF বা টপিক আপলোড করলে AI অটোমেটিক BUBT পরীক্ষার প্যাটার্নে কুইজ, MCQ ও ব্রড কোয়েশ্চেন তৈরি করে পরীক্ষা নেবে।",
+        example: "তোমার কোর্সের লেকচার স্লাইড দিয়ে বলবে 'মিডটার্মের জন্য ১০টি MCQ ও ৫টি সৃজনশীল প্রশ্ন দাও'—AI সাথে সাথে কুইজ নিয়ে রেজাল্ট ও ব্যাখ্যা দেবে।",
         features: [
-          "Previous Year Question Analysis",
-          "Frequently Repeated Questions",
-          "Chapter-wise Question Frequency",
-          "Marks Distribution",
-          "Midterm vs Final Pattern",
-          "Important Topic Identification",
-          "Predicted Questions with Probability",
-          "Personal Weak-topic Advice"
+          "Upload Lecture PDF/Notes to Generate Questions",
+          "Interactive Timed MCQ & Short Quiz Mode",
+          "BUBT Midterm & Final Pattern Question Maker",
+          "Instant Answer Evaluation with Explanations",
+          "Weak Topic Detection before Exam"
         ]
       }
     ]
@@ -538,127 +358,98 @@ const allFeatures = categories.flatMap((category) =>
 const phases = [
   {
     number: "PHASE 01",
-    title: "MVP — Core Demo",
-    subtitle: "প্রথমে যে ফিচারগুলো তৈরি হবে",
+    title: "MVP — Core Campus & Exam AI",
+    subtitle: "প্রাথমিক ধাপে লাইভ হওয়া মূল ফিচারসমূহ",
     color: "from-cyan-400 to-blue-500",
     items: [
-      "CampusIQ",
-      "FindIt AI",
-      "CareerDNA",
-      "Academic Performance Tracker",
-      "Semester-wise Notes",
-      "Midterm & Final Preparation"
+      "Easy Expense Tracker & Bill Split",
+      "BUBT Lost & Found & Hostel Finder",
+      "BUBT Event Management System",
+      "AI Career Path & Project Team Finder",
+      "Academic Management & Performance Analysis",
+      "Semester-wise Notes, Question Bank & BUBT Exam AI"
     ]
   },
   {
     number: "PHASE 02",
-    title: "Growth — AI & Community",
-    subtitle: "পরবর্তী ধাপে যুক্ত হবে",
+    title: "Growth — AI Interview & Mentorship",
+    subtitle: "দ্বিতীয় ধাপে যুক্ত হওয়া অ্যাডভান্সড ফিচার",
     color: "from-purple-400 to-pink-500",
     items: [
-      "PocketCampus",
-      "SkillSwap",
-      "PortfolioX",
-      "InterviewX",
-      "TutorConnect",
-      "DocuMind",
-      "Student Discussion Forum",
-      "Resume & CV Intelligence",
-      "Book Recommendation",
-      "Question Bank",
-      "Question Pattern Analysis"
+      "AI Practice Interview Simulator",
+      "Student-Alumni Community Forum",
+      "1-on-1 Network & Mentorship Booking",
+      "AI Question Pattern Prediction"
     ]
   },
   {
     number: "PHASE 03",
-    title: "Scale — Advanced",
-    subtitle: "সম্পূর্ণ ecosystem সম্প্রসারণ",
+    title: "Scale — Full BUBT Ecosystem",
+    subtitle: "সম্পূর্ণ ক্যাম্পাস অটোমেশন ও মোবাইল অ্যাপ",
     color: "from-emerald-400 to-cyan-500",
     items: [
-      "UniRide",
-      "StayMate",
-      "ProjectHub",
-      "TaskFlow AI",
-      "Senior-Junior Connect",
-      "Handwritten Note Scanner"
+      "Real-time Campus Shuttle & Notice Sync",
+      "Alumni Job & Internship Portal",
+      "AI Personalized Study Planner",
+      "Dedicated Android & iOS Mobile App"
     ]
   }
 ];
 
 const technologies = [
-  { name: "Next.js", desc: "Frontend Framework", icon: Code2 },
-  { name: "React", desc: "Interactive UI", icon: Layers },
-  { name: "Tailwind CSS", desc: "Modern Styling", icon: Zap },
-  { name: "Node.js", desc: "Backend Services", icon: Database },
-  { name: "PostgreSQL", desc: "Database", icon: Database },
-  { name: "Firebase", desc: "Authentication & Storage", icon: Cloud },
-  { name: "AI / ML", desc: "Intelligent Features", icon: BrainCircuit },
-  { name: "OCR", desc: "Text Recognition", icon: ScanText }
+  { name: "Next.js", desc: "Full-Stack Web Framework", icon: Code2 },
+  { name: "React", desc: "Interactive Component UI", icon: Layers },
+  { name: "Tailwind CSS", desc: "Modern Responsive Design", icon: Zap },
+  { name: "Framer Motion", desc: "3D & Smooth Animations", icon: Sparkles },
+  { name: "Node.js", desc: "REST API & Backend", icon: Database },
+  { name: "PostgreSQL", desc: "Relational Data Storage", icon: Database },
+  { name: "Firebase", desc: "Auth & Cloud Storage", icon: Cloud },
+  { name: "Generative AI", desc: "Exam AI & Career Engine", icon: BrainCircuit }
 ];
 
 const faqs = [
   {
-    q: "What is CampusVerse?",
-    a: "CampusVerse is an AI-powered student ecosystem that aims to connect campus services, academic resources, career development and student communities in one platform."
+    q: "এই সফটওয়্যারটি কাদের জন্য তৈরি করা হয়েছে?",
+    a: "এটি বিশেষভাবে BUBT-এর সকল ডিপার্টমেন্টের (CSE, EEE, BBA, Textile, Law, English, Economics) শিক্ষার্থীদের দৈনন্দিন ক্যাম্পাস লাইফ, একাডেমিক পড়াশোনা, রিসোর্স সংগ্রহ এবং ক্যারিয়ার প্রস্তুতি সহজ করার জন্য তৈরি করা হয়েছে।"
   },
   {
-    q: "How many features are planned?",
-    a: "The proposal includes 23 complete features divided into four categories: Smart Campus Life, AI Career & Skill Development, Smart Learning & Academics and Study Resource Hub."
+    q: "BUBT Exam AI কীভাবে কাজ করে?",
+    a: "শিক্ষার্থীরা তাদের কোর্সের লেকচার স্লাইড, নোট PDF বা নির্দিষ্ট টপিক সিলেক্ট করলে AI স্বয়ংক্রিয়ভাবে MCQ কুইজ, শর্ট কোয়েশ্চেন ও সম্ভাব্য পরীক্ষার প্রশ্ন তৈরি করে এবং পরীক্ষা শেষে তাৎক্ষণিক ফলাফল ও ব্যাখ্যা দেয়।"
   },
   {
-    q: "Will all features be available at launch?",
-    a: "No. The development plan is divided into three phases. Phase 1 focuses on a working MVP, Phase 2 expands AI and community tools, and Phase 3 introduces advanced campus services."
+    q: "সকল ডিপার্টমেন্টের নোট ও প্রশ্ন কি পাওয়া যাবে?",
+    a: "হ্যাঁ, Study Resource Hub মডিউলে BUBT-এর সকল ডিপার্টমেন্টের ১ম থেকে শেষ সেমিস্টার পর্যন্ত কোর্সভিত্তিক নোট, লেকচার স্লাইড, বই এবং বিগত বছরের মিডটার্ম ও ফাইনাল প্রশ্ন সাজানো থাকবে।"
   },
   {
-    q: "Will the platform support Bangla?",
-    a: "Bangla support is planned for relevant AI tools, including the campus assistant, document summaries, interview practice and handwriting recognition."
-  },
-  {
-    q: "Can students use the platform on mobile?",
-    a: "The website is fully responsive for desktop, tablet and mobile screens. Dedicated mobile app support can be added as the project grows."
-  },
-  {
-    q: "Are the AI features already connected?",
-    a: "The homepage currently presents the proposed features and their intended functionality. AI APIs, authentication, database and individual modules are structured for phased deployment."
+    q: "ক্যারিয়ার ও প্রজেক্ট টিম ফাইন্ডার কীভাবে সাহায্য করবে?",
+    a: "AI Career Path ডিপার্টমেন্ট অনুযায়ী জব রোডম্যাপ দেবে, Practice Interview মক ভাইভা নেবে এবং Project Team Finder-এর মাধ্যমে SDP, থিসিস বা হ্যাকাথনের জন্য দক্ষ টিমমেট খুঁজে পাওয়া যাবে।"
   }
 ];
 
 const heroHighlights = [
   {
-    title: "২৩টি স্মার্ট মডিউল",
-    desc: "ক্যাম্পাস গাইড, লস্ট অ্যান্ড ফাউন্ড, UniRide ও মেস খোঁজা।",
-    icon: Sparkles,
+    title: "Module 1: Campus Life",
+    desc: "Expense Tracker, Bill Split, Lost & Found, Hostel Finder ও BUBT Event System।",
+    icon: Building2,
     accent: "text-cyan-400"
   },
   {
-    title: "AI ক্যারিয়ার ইঞ্জিন",
-    desc: "CareerDNA, মক ইন্টারভিউ, রিজিউমি বিশ্লেষণ ও PortfolioX।",
-    icon: BrainCircuit,
+    title: "Module 2: AI Career",
+    desc: "সকল ডিপার্টমেন্টের AI Career Path, Practice Interview ও Project Team Finder।",
+    icon: Target,
     accent: "text-purple-400"
   },
   {
-    title: "একাডেমিক ও রিসোর্স হাব",
-    desc: "সেমিস্টার নোটস, প্রশ্নব্যাংক, প্যাটার্ন অ্যানালাইসিস ও CGPA ট্র্যাকার।",
+    title: "Module 3: Academic & Alumni",
+    desc: "Academic Management, CGPA Analysis, Student-Alumni Community ও Mentorship।",
     icon: GraduationCap,
     accent: "text-blue-400"
   },
   {
-    title: "স্মার্ট নোট ও বাজেট",
-    desc: "হাতে লেখা নোট OCR, PDF সামারি ও স্টুডেন্ট খরচ হিসাব।",
-    icon: ScanText,
-    accent: "text-emerald-400"
-  },
-  {
-    title: "SkillSwap ও মেন্টরশিপ",
-    desc: "পিয়ার স্কিল বিনিময়, সিনিয়র-জুনিয়র কানেক্ট ও প্রশ্নোত্তর।",
-    icon: Users,
+    title: "Module 4: Resource & Exam AI",
+    desc: "সেমিস্টার নোটস, বই, প্রিভিয়াস প্রশ্ন এবং BUBT Exam AI Quiz & Question Maker।",
+    icon: BrainCircuit,
     accent: "text-pink-400"
-  },
-  {
-    title: "বাংলা ও ইংরেজি সাপোর্ট",
-    desc: "সহজ ইন্টারফেস, ভয়েস অ্যাসিস্ট্যান্ট ও রেসপন্সিভ ড্যাশবোর্ড।",
-    icon: Zap,
-    accent: "text-amber-400"
   }
 ];
 
@@ -741,7 +532,6 @@ function SectionTitle({ label, title, description }) {
 
 function FeatureCard({ feature, onOpen, index }) {
   const Icon = feature.icon;
-  const isNew = feature.tag?.startsWith("New");
 
   return (
     <motion.div
@@ -772,20 +562,9 @@ function FeatureCard({ feature, onOpen, index }) {
             >
               <Icon size={26} />
             </div>
-            <div className="flex flex-col items-end gap-1.5">
-              <span className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[10px] font-bold text-slate-300">
-                {feature.phase === 1
-                  ? "PHASE 01"
-                  : feature.phase === 2
-                  ? "PHASE 02"
-                  : "PHASE 03"}
-              </span>
-              {isNew && (
-                <span className="rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-slate-950">
-                  NEW ADDED
-                </span>
-              )}
-            </div>
+            <span className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[10px] font-bold text-slate-300">
+              {feature.tag}
+            </span>
           </div>
 
           {/* Content */}
@@ -807,10 +586,10 @@ function FeatureCard({ feature, onOpen, index }) {
           {/* Footer */}
           <div className="relative mt-auto flex w-full items-center justify-between border-t border-white/10 pt-5">
             <span className="rounded-md bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-400">
-              {feature.tag}
+              {feature.category}
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white transition group-hover:translate-x-0.5 group-hover:text-cyan-300">
-              Explore Details <ArrowUpRight size={15} />
+              Details & Example <ArrowUpRight size={15} />
             </span>
           </div>
         </button>
@@ -871,7 +650,7 @@ function FeatureModal({ feature, onClose }) {
 
           <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
             <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-300">
-              <Lightbulb size={15} /> What is this feature?
+              <Lightbulb size={15} /> ফিচারটি কীভাবে কাজ করবে?
             </div>
             <p className="text-sm leading-8 text-slate-300">
               {feature.description}
@@ -880,7 +659,7 @@ function FeatureModal({ feature, onClose }) {
 
           <div className="mt-5 rounded-2xl border border-purple-400/20 bg-purple-400/[0.06] p-5">
             <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-300">
-              <MessageCircle size={15} /> Example Use Case
+              <MessageCircle size={15} /> বাস্তব উদাহরণ (Real Example)
             </div>
             <p className="text-sm leading-7 text-slate-300">
               {feature.example}
@@ -889,9 +668,9 @@ function FeatureModal({ feature, onClose }) {
 
           <div className="mt-8">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-lg font-bold text-white">What You Can Do</h3>
+              <h3 className="text-lg font-bold text-white">মূল সুবিধাসমূহ (Key Capabilities)</h3>
               <span className={`rounded-full bg-gradient-to-r ${feature.categoryGradient} px-3 py-1.5 text-[10px] font-bold text-white`}>
-                {feature.phase === 1 ? "MVP · PHASE 1" : feature.phase === 2 ? "GROWTH · PHASE 2" : "SCALE · PHASE 3"}
+                {feature.category}
               </span>
             </div>
 
@@ -908,12 +687,12 @@ function FeatureModal({ feature, onClose }) {
           </div>
 
           <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
-            <span className="text-xs text-slate-500">{feature.category}</span>
+            <span className="text-xs text-slate-500">BUBT Smart Student Ecosystem</span>
             <button
               onClick={onClose}
               className="rounded-xl bg-white px-5 py-3 text-xs font-bold text-slate-950 transition hover:bg-cyan-200"
             >
-              Close Details
+              বন্ধ করুন
             </button>
           </div>
         </div>
@@ -931,6 +710,10 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedFeature, setSelectedFeature] = useState(null);
   const [activeFaq, setActiveFaq] = useState(0);
+
+  // Interactive Live Demo State for BUBT Exam AI Preview
+  const [demoSubject, setDemoSubject] = useState("CSE 221 · Algorithms");
+  const [selectedOption, setSelectedOption] = useState(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -965,22 +748,31 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#060a14] text-white selection:bg-cyan-400/30">
-         {/* <Navbar /> */}
+      {/* <Navbar /> */}
+
       {/* TOP SCROLL PROGRESS LINE */}
       <motion.div
         style={{ scaleX }}
         className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500"
       />
 
-      {/* CLEAN AMBIENT GLOW BACKGROUND (WITHOUT GRID BOXES) */}
+      {/* AMBIENT ANIMATED GLOW ORBS */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-cyan-500/12 blur-[140px]" />
-        <div className="absolute right-0 top-1/4 h-[540px] w-[540px] rounded-full bg-purple-600/12 blur-[150px]" />
+        <motion.div
+          animate={{ scale: [1, 1.12, 1], opacity: [0.12, 0.2, 0.12] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-cyan-500 blur-[140px]"
+        />
+        <motion.div
+          animate={{ scale: [1, 1.15, 1], opacity: [0.12, 0.18, 0.12] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-0 top-1/4 h-[540px] w-[540px] rounded-full bg-purple-600 blur-[150px]"
+        />
         <div className="absolute bottom-0 left-1/3 h-[460px] w-[460px] rounded-full bg-blue-600/12 blur-[140px]" />
       </div>
 
       {/* =================================================================
-          HEADER / HERO SECTION (3D ANIMATED SHOWCASE + REAL VISUALS)
+          HEADER / HERO SECTION (4 MODULES + 3D INTERACTIVE SHOWCASE)
       ================================================================== */}
       <section className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid items-center gap-14 lg:grid-cols-12">
@@ -993,42 +785,46 @@ export default function Home() {
           >
             <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 backdrop-blur-xl">
               <Sparkles size={14} className="text-cyan-400" />
-              <span>Team Byteslab · BUBT CSE 57 (Section 4)</span>
+              <span>BUBT Smart Student Ecosystem · 4 Core Modules</span>
             </div>
 
             <h1 className="text-3xl font-black leading-[1.18] tracking-tight text-white sm:text-5xl">
-              কেন আমরা{" "}
+              ক্যাম্পাস লাইফ থেকে{" "}
               <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-                CampusVerse
+                AI Exam & Career
               </span>{" "}
-              সফটওয়্যারটি তৈরি করেছি?
+              — সব এক প্ল্যাটফর্মে
             </h1>
 
             <p className="mt-5 text-sm leading-8 text-slate-300 sm:text-base">
-              বিশ্ববিদ্যালয় জীবনে শিক্ষার্থীদের প্রতিদিনের একাডেমিক পড়াশোনা, ক্যাম্পাস তথ্য, নোট সংগ্রহ, খরচ ব্যবস্থাপনা এবং ক্যারিয়ার প্রস্তুতি—সবকিছু ভিন্ন ভিন্ন জায়গায় ছড়িয়ে থাকায় অনেক সময় নষ্ট হয়।{" "}
+              BUBT শিক্ষার্থীদের প্রতিদিনের খরচ হিসাব, বিল স্প্লিট, হোস্টেল খোঁজা ও ইভেন্ট ম্যানেজমেন্ট থেকে শুরু করে সকল ডিপার্টমেন্টের AI ক্যারিয়ার পাথ, অ্যালামনাই মেন্টরশিপ, সেমিস্টার নোটস এবং{" "}
               <span className="font-semibold text-cyan-300">
-                “Turning Ideas into Impact”
+                BUBT Exam AI Quiz & Question Maker
               </span>{" "}
-              লক্ষ্য নিয়ে আমরা এমন একটি অল-ইন-ওয়ান AI স্টুডেন্ট ইকোসিস্টেম তৈরি করেছি, যেখানে একটি প্ল্যাটফর্মেই ক্যাম্পাস লাইফ থেকে শুরু করে জব প্রিপারেশন পর্যন্ত সব সমাধান মিলবে।
+              নিয়ে তৈরি একটি পূর্ণাঙ্গ ওয়েব সফটওয়্যার।
             </p>
 
-            {/* HIGHLIGHTS BOX */}
+            {/* 4 MODULES HIGHLIGHTS BOX */}
             <div className="mt-7 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-2xl sm:p-6">
               <div className="mb-4 flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-300">
-                  <Cpu size={16} /> এই সফটওয়্যারে যা যা করা হয়েছে
+                  <Cpu size={16} /> ৪টি মূল মডিউলের সংক্ষিপ্ত বিবরণ
                 </span>
                 <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-0.5 text-[10px] font-bold text-cyan-300">
-                  23 COMPLETE MODULES
+                  4 MODULES · 16 TOOLS
                 </span>
               </div>
 
               <div className="grid gap-3.5 sm:grid-cols-2">
-                {heroHighlights.map((item) => {
+                {heroHighlights.map((item, index) => {
                   const Icon = item.icon;
                   return (
-                    <div
+                    <motion.div
                       key={item.title}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.15 + index * 0.08 }}
+                      whileHover={{ y: -2, scale: 1.01 }}
                       className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3 transition hover:border-cyan-400/30 hover:bg-white/[0.05]"
                     >
                       <Icon size={18} className={`mt-0.5 shrink-0 ${item.accent}`} />
@@ -1036,7 +832,7 @@ export default function Home() {
                         <p className="text-xs font-bold text-white">{item.title}</p>
                         <p className="mt-0.5 text-[11px] leading-5 text-slate-400">{item.desc}</p>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -1049,20 +845,20 @@ export default function Home() {
                 onClick={() => goTo("features-section")}
                 className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:scale-[1.03] hover:from-cyan-400 hover:to-blue-500"
               >
-                সব ২৩টি ফিচার দেখুন <ArrowRight size={17} />
+                সব ফিচার এক্সপ্লোর করুন <ArrowRight size={17} />
               </button>
 
               <button
                 type="button"
-                onClick={() => goTo("roadmap-section")}
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.05] px-6 py-3.5 text-sm font-bold text-slate-200 backdrop-blur-xl transition hover:border-white/30 hover:bg-white/10"
+                onClick={() => goTo("exam-ai-demo")}
+                className="inline-flex items-center gap-2 rounded-2xl border border-pink-400/30 bg-pink-500/10 px-6 py-3.5 text-sm font-bold text-pink-200 backdrop-blur-xl transition hover:border-pink-400/60 hover:bg-pink-500/20"
               >
-                ডেভেলপমেন্ট রোডম্যাপ
+                <BrainCircuit size={17} className="text-pink-400" /> BUBT Exam AI লাইভ ডেমো
               </button>
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN: 3D ORBITAL RINGS, FLOATING BADGES & REAL IMAGE SHOWCASE */}
+          {/* RIGHT COLUMN: 3D ORBITAL SHOWCASE */}
           <motion.div
             initial={{ opacity: 0, x: 35 }}
             animate={{ opacity: 1, x: 0 }}
@@ -1070,7 +866,7 @@ export default function Home() {
             className="lg:col-span-6"
           >
             <div className="relative mx-auto max-w-2xl py-6 [perspective:1400px]">
-              {/* Ambient Glow & Rotating 3D Aura Rings Behind Image */}
+              {/* Ambient Glow & Rotating 3D Aura Rings */}
               <div className="pointer-events-none absolute -inset-5 rounded-[40px] bg-gradient-to-r from-cyan-500/25 via-blue-600/20 to-purple-600/25 blur-2xl" />
 
               <motion.div
@@ -1097,7 +893,7 @@ export default function Home() {
                 style={{ transformStyle: "preserve-3d" }}
                 className="relative overflow-hidden rounded-[28px] border border-cyan-400/35 bg-[#0d1527]/95 p-2.5 shadow-[0_30px_80px_-15px_rgba(6,182,212,0.4)] backdrop-blur-2xl"
               >
-                {/* Top Browser/Showcase Header Bar */}
+                {/* Top Browser Header Bar */}
                 <div className="mb-2.5 flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2">
                   <div className="flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
@@ -1105,18 +901,18 @@ export default function Home() {
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                   </div>
                   <span className="text-[11px] font-bold tracking-wider text-cyan-300">
-                    TEAM BYTESLAB · SOFTWARE SHOWCASE
+                    BUBT SMART CAMPUS · UNIFIED PORTAL
                   </span>
                   <motion.span
                     animate={{ opacity: [0.65, 1, 0.65] }}
                     transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="rounded-md bg-cyan-500/20 px-2 py-0.5 text-[10px] font-semibold text-cyan-200"
+                    className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300"
                   >
-                    LIVE VISION
+                    ALL DEPTS
                   </motion.span>
                 </div>
 
-                {/* Main Real Image Showcase */}
+                {/* Main Image Showcase */}
                 <div className="relative overflow-hidden rounded-2xl bg-[#070d1a]">
                   <img
                     src="/1.png"
@@ -1125,27 +921,30 @@ export default function Home() {
                       e.currentTarget.src =
                         "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85";
                     }}
-                    alt="Team Byteslab - Software Showcase Team (BUBT CSE 57 Section 4)"
-                    className="block h-auto max-h-[380px] w-full object-cover transition duration-500 hover:scale-[1.03]"
+                    alt="BUBT Smart Student Ecosystem"
+                    className="block h-auto max-h-[360px] w-full object-cover transition duration-500 hover:scale-[1.03]"
                   />
-
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070b16] via-[#070b16]/40 to-transparent" />
                 </div>
 
-                {/* Image Bottom Caption Strip */}
-                <div className="mt-2.5 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-center">
-                  <motion.div whileHover={{ y: -2 }} className="transition">
-                    <div className="text-xs font-black text-emerald-400">PLAN</div>
-                    <div className="text-[11px] text-slate-400">Project Strategy</div>
-                  </motion.div>
-                  <motion.div whileHover={{ y: -2 }} className="border-x border-white/10 transition">
-                    <div className="text-xs font-black text-cyan-400">BUILD</div>
-                    <div className="text-[11px] text-slate-400">Full-Stack & AI</div>
-                  </motion.div>
-                  <motion.div whileHover={{ y: -2 }} className="transition">
-                    <div className="text-xs font-black text-purple-400">INNOVATE</div>
-                    <div className="text-[11px] text-slate-400">UI/UX & System</div>
-                  </motion.div>
+                {/* 4 Modules Quick Strip */}
+                <div className="mt-2.5 grid grid-cols-4 gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-center">
+                  <div>
+                    <div className="text-[11px] font-black text-cyan-400">MOD 01</div>
+                    <div className="text-[10px] text-slate-400">Campus Life</div>
+                  </div>
+                  <div className="border-l border-white/10">
+                    <div className="text-[11px] font-black text-purple-400">MOD 02</div>
+                    <div className="text-[10px] text-slate-400">AI Career</div>
+                  </div>
+                  <div className="border-l border-white/10">
+                    <div className="text-[11px] font-black text-blue-400">MOD 03</div>
+                    <div className="text-[10px] text-slate-400">Academic</div>
+                  </div>
+                  <div className="border-l border-white/10">
+                    <div className="text-[11px] font-black text-pink-400">MOD 04</div>
+                    <div className="text-[10px] text-slate-400">Exam AI Hub</div>
+                  </div>
                 </div>
               </motion.div>
 
@@ -1153,14 +952,14 @@ export default function Home() {
               <motion.div
                 animate={{ y: [0, 8, 0], rotate: [-1, 1.5, -1] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -right-3 top-1 hidden rounded-2xl border border-purple-400/35 bg-[#111a30]/95 px-4 py-2.5 shadow-xl backdrop-blur-xl sm:flex sm:items-center sm:gap-2.5"
+                className="absolute -right-3 top-1 hidden rounded-2xl border border-pink-400/35 bg-[#111a30]/95 px-4 py-2.5 shadow-xl backdrop-blur-xl sm:flex sm:items-center sm:gap-2.5"
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 text-white">
-                  <ShieldCheck size={16} />
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 text-white">
+                  <BrainCircuit size={16} />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold text-white">23 AI Modules</div>
-                  <div className="text-[10px] text-cyan-300">Built for Students</div>
+                  <div className="text-[11px] font-bold text-white">BUBT Exam AI</div>
+                  <div className="text-[10px] text-pink-300">Quiz & Question Maker</div>
                 </div>
               </motion.div>
 
@@ -1171,18 +970,18 @@ export default function Home() {
                 className="absolute -bottom-1 -left-3 hidden rounded-2xl border border-cyan-400/35 bg-[#111a30]/95 px-4 py-2.5 shadow-xl backdrop-blur-xl sm:flex sm:items-center sm:gap-2.5"
               >
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 text-white">
-                  <BrainCircuit size={16} />
+                  <ShieldCheck size={16} />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold text-white">BUBT CSE 57 · Sec 4</div>
-                  <div className="text-[10px] text-emerald-300">Smart Campus Vision</div>
+                  <div className="text-[11px] font-bold text-white">All BUBT Depts</div>
+                  <div className="text-[10px] text-emerald-300">Notes, Books & Career</div>
                 </div>
               </motion.div>
             </div>
           </motion.div>
         </div>
 
-        {/* LIVE IMPACT STATS BAR */}
+        {/* LIVE STATS BAR */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -1191,13 +990,13 @@ export default function Home() {
           className="mt-16 grid grid-cols-2 gap-4 rounded-3xl border border-white/10 bg-[#0e1628]/80 p-6 backdrop-blur-2xl sm:grid-cols-4"
         >
           {[
-            { value: "23+", label: "Integrated AI Modules", color: "text-cyan-400" },
-            { value: "04", label: "Core Campus Pillars", color: "text-purple-400" },
-            { value: "100%", label: "Bangla & English AI", color: "text-emerald-400" },
-            { value: "03", label: "Structured Rollout Phases", color: "text-blue-400" }
+            { value: "04", label: "Core Software Modules", color: "text-cyan-400" },
+            { value: "16+", label: "Specialized Student Tools", color: "text-purple-400" },
+            { value: "All Depts", label: "Semester Notes & AI Path", color: "text-emerald-400" },
+            { value: "Exam AI", label: "Auto Quiz & Question Maker", color: "text-pink-400" }
           ].map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className={`text-2xl font-black sm:text-4xl ${stat.color}`}>{stat.value}</div>
+              <div className={`text-2xl font-black sm:text-3xl ${stat.color}`}>{stat.value}</div>
               <div className="mt-1 text-xs font-medium text-slate-400">{stat.label}</div>
             </div>
           ))}
@@ -1205,13 +1004,13 @@ export default function Home() {
       </section>
 
       {/* =================================================================
-          CATEGORY OVERVIEW CARDS (WITH REAL IMAGES & 3D TILT)
+          4 CORE MODULES OVERVIEW CARDS (3D TILT)
       ================================================================== */}
       <section id="pillars-section" className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionTitle
-          label="ECOSYSTEM PILLARS"
-          title="চারটি মূল বিভাগে সাজানো সম্পূর্ণ প্ল্যাটফর্ম"
-          description="ক্যাম্পাস জীবন থেকে শুরু করে পড়াশোনা, রিসোর্স ও ক্যারিয়ার গঠনের প্রতিটি ধাপকে আলাদা চারটি ক্যাটাগরিতে ভাগ করা হয়েছে।"
+          label="4 CORE MODULES"
+          title="চারটি মূল মডিউলে সাজানো সম্পূর্ণ সফটওয়্যার"
+          description="প্রতিটি মডিউলে ক্লিক করলে নিচের ডিরেক্টরিতে শুধুমাত্র সেই মডিউলের ফিচারগুলো ফিল্টার হয়ে দেখাবে।"
         />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -1235,7 +1034,6 @@ export default function Home() {
                     }}
                     className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#10182a]/90 text-left backdrop-blur-2xl transition hover:border-cyan-400/40"
                   >
-                    {/* Real Image Banner */}
                     <div className="relative h-36 w-full overflow-hidden">
                       <img
                         src={cat.image}
@@ -1248,7 +1046,7 @@ export default function Home() {
                       >
                         <Icon size={21} />
                       </div>
-                      <span className="absolute right-4 top-3 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[10px] font-black tracking-widest text-white backdrop-blur-md">
+                      <span className="absolute right-4 top-3 rounded-full border border-white/15 bg-black/60 px-2.5 py-1 text-[10px] font-black tracking-widest text-white backdrop-blur-md">
                         {cat.number}
                       </span>
                     </div>
@@ -1263,9 +1061,9 @@ export default function Home() {
                       </p>
 
                       <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 text-xs font-bold text-slate-300">
-                        <span>{cat.features.length} Features</span>
+                        <span>{cat.features.length} Core Tools</span>
                         <span className="inline-flex items-center gap-1 text-cyan-300">
-                          Filter <ArrowUpRight size={14} />
+                          Explore <ArrowUpRight size={14} />
                         </span>
                       </div>
                     </div>
@@ -1278,16 +1076,141 @@ export default function Home() {
       </section>
 
       {/* =================================================================
-          ALL 23 FEATURES EXPLORER (SEARCH + FILTER + 3D GRID)
+          INTERACTIVE BUBT EXAM AI LIVE PREVIEW SECTION
+      ================================================================== */}
+      <section id="exam-ai-demo" className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="overflow-hidden rounded-[32px] border border-pink-500/25 bg-gradient-to-br from-[#121a2f] via-[#0e1526] to-[#17112b] p-6 shadow-2xl sm:p-10">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-pink-400/30 bg-pink-500/15 px-3.5 py-1.5 text-xs font-bold text-pink-300">
+                <BrainCircuit size={15} /> MODULE 04 HIGHLIGHT · BUBT EXAM AI
+              </div>
+              <h2 className="mt-4 text-2xl font-black leading-snug text-white sm:text-4xl">
+                লেকচার নোট থেকেই তৈরি হবে{" "}
+                <span className="bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
+                  AI Quiz & Exam Question
+                </span>
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-slate-300">
+                মিডটার্ম বা ফাইনাল পরীক্ষার আগে তোমার কোর্সের লেকচার স্লাইড, নোট বা প্রিভিয়াস কোয়েশ্চেন সিলেক্ট করলে{" "}
+                <strong className="text-white">BUBT Exam AI</strong> সাথে সাথেই MCQ কুইজ ও সম্ভাব্য সৃজনশীল প্রশ্ন তৈরি করে তোমার প্রস্তুতি যাচাই করবে।
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {["CSE 221 · Algorithms", "EEE 101 · Circuits", "BBA 203 · Marketing"].map((sub) => (
+                  <button
+                    key={sub}
+                    type="button"
+                    onClick={() => {
+                      setDemoSubject(sub);
+                      setSelectedOption(null);
+                    }}
+                    className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                      demoSubject === sub
+                        ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg"
+                        : "border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                    }`}
+                  >
+                    {sub}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Quiz Card */}
+            <div className="lg:col-span-7">
+              <div className="rounded-3xl border border-white/10 bg-[#090e1a]/90 p-6 backdrop-blur-xl">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-cyan-300">
+                    <HelpCircle size={16} /> AI Generated Sample Quiz · {demoSubject}
+                  </div>
+                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold text-emerald-300">
+                    INSTANT CHECK
+                  </span>
+                </div>
+
+                <p className="mt-5 text-sm font-bold text-white sm:text-base">
+                  {demoSubject.startsWith("CSE")
+                    ? "Q1. Dijkstra's Shortest Path Algorithm কোন ধরনের গ্রাফের ক্ষেত্রে সঠিক ফলাফল দিতে ব্যর্থ হয়?"
+                    : demoSubject.startsWith("EEE")
+                    ? "Q1. একটি আদর্শ ভোল্টেজ সোর্সের (Ideal Voltage Source) অভ্যন্তরীণ রোধ (Internal Resistance) কত?"
+                    : "Q1. মার্কেটিং মিক্সের (4Ps of Marketing) অন্তর্ভুক্ত উপাদান কোনটি নয়?"}
+                </p>
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {(demoSubject.startsWith("CSE")
+                    ? [
+                        { id: "A", text: "Directed Acyclic Graph", correct: false },
+                        { id: "B", text: "Negative Weight Edge Graph", correct: true },
+                        { id: "C", text: "Undirected Weighted Graph", correct: false },
+                        { id: "D", text: "Connected Sparse Graph", correct: false }
+                      ]
+                    : demoSubject.startsWith("EEE")
+                    ? [
+                        { id: "A", text: "Zero (0 Ω)", correct: true },
+                        { id: "B", text: "Infinite (∞ Ω)", correct: false },
+                        { id: "C", text: "100 Ω", correct: false },
+                        { id: "D", text: "Variable", correct: false }
+                      ]
+                    : [
+                        { id: "A", text: "Product & Price", correct: false },
+                        { id: "B", text: "Place & Promotion", correct: false },
+                        { id: "C", text: "Production Cost", correct: true },
+                        { id: "D", text: "সবগুলোই 4Ps এর অংশ", correct: false }
+                      ]
+                  ).map((opt) => {
+                    const isPicked = selectedOption === opt.id;
+                    let style = "border-white/10 bg-white/[0.03] text-slate-300 hover:border-cyan-400/40";
+                    if (selectedOption) {
+                      if (opt.correct) {
+                        style = "border-emerald-400 bg-emerald-500/20 text-emerald-200";
+                      } else if (isPicked && !opt.correct) {
+                        style = "border-rose-400 bg-rose-500/20 text-rose-200";
+                      }
+                    }
+
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setSelectedOption(opt.id)}
+                        className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left text-xs font-semibold transition ${style}`}
+                      >
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white/10 font-black">
+                          {opt.id}
+                        </span>
+                        <span>{opt.text}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {selectedOption && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mt-4 rounded-2xl border border-cyan-400/25 bg-cyan-500/10 p-3.5 text-xs text-cyan-200"
+                  >
+                    <strong>AI Explanation:</strong> এভাবেই প্রতিটি অধ্যায়ের লেকচার থেকে আনলিমিটেড MCQ ও ব্রড কোয়েশ্চেন জেনারেট করে পরীক্ষার প্রস্তুতি নেওয়া যাবে।
+                  </motion.div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================
+          ALL MODULES & FEATURES EXPLORER (SEARCH + FILTER + 3D GRID)
       ================================================================== */}
       <section id="features-section" className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
-          label="FEATURE DIRECTORY"
-          title="সকল ২৩টি ফিচার ও বিস্তারিত কার্যকারিতা"
-          description="নতুন যুক্ত হওয়া UniRide, SkillSwap ও PortfolioX সহ প্রতিটি ফিচার কার্ডে ক্লিক করে বাস্তব উদাহরণ দেখুন।"
+          label="COMPLETE FEATURE DIRECTORY"
+          title="সবগুলো মডিউল ও ফিচারের বিস্তারিত তালিকা"
+          description="যেকোনো কার্ডে ক্লিক করে ফিচারটির কাজ এবং ক্যাম্পাস জীবনের বাস্তব উদাহরণ দেখুন।"
         />
 
-        {/* SEARCH & CATEGORY FILTER BAR */}
+        {/* SEARCH & MODULE FILTER BAR */}
         <div className="mb-10 flex flex-col gap-4 rounded-3xl border border-white/10 bg-[#10182a]/85 p-4 backdrop-blur-2xl lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             <button
@@ -1299,7 +1222,7 @@ export default function Home() {
                   : "border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10"
               }`}
             >
-              All ({allFeatures.length})
+              All Modules ({allFeatures.length})
             </button>
 
             {categories.map((cat) => (
@@ -1324,7 +1247,7 @@ export default function Home() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="ফিচার বা টপিক খুঁজুন (যেমন: UniRide, SkillSwap)..."
+              placeholder="খুঁজুন (যেমন: Bill Split, Exam AI, Hostel)..."
               className="w-full rounded-xl border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-9 text-xs text-white placeholder-slate-400 outline-none transition focus:border-cyan-400/50 focus:bg-white/[0.08]"
             />
             {search && (
@@ -1354,7 +1277,7 @@ export default function Home() {
           </div>
         ) : (
           <div className="rounded-3xl border border-white/10 bg-[#10182a]/70 p-12 text-center backdrop-blur-xl">
-            <p className="text-base font-bold text-white">কোনো ফিচার খুঁজে পাওয়া যায়নি</p>
+            <p className="text-base font-bold text-white">কোনো ফিচার খুঁজে পাওয়া যায়নি</p>
             <p className="mt-2 text-xs text-slate-400">অন্য কোনো শব্দ দিয়ে সার্চ করুন অথবা ফিল্টার রিসেট করুন।</p>
             <button
               type="button"
@@ -1371,76 +1294,13 @@ export default function Home() {
       </section>
 
       {/* =================================================================
-          REAL CAMPUS VISUAL EXPERIENCE GALLERY
-      ================================================================== */}
-      <section id="experience-section" className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle
-          label="REAL CAMPUS EXPERIENCE"
-          title="বাস্তব ক্যাম্পাস জীবনের ডিজিটাল রূপান্তর"
-          description="ক্লাসরুম, লাইব্রেরি, যাতায়াত এবং টিম কোলাবোরেশনের প্রতিটি মুহূর্তকে স্মার্ট প্রযুক্তির সাথে যুক্ত করা হয়েছে।"
-        />
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            {
-              title: "AI-Assisted Study & Research",
-              subtitle: "DocuMind & Question Pattern Intelligence",
-              image:
-                "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
-              badge: "Smart Academics"
-            },
-            {
-              title: "Peer SkillSwap & Innovation",
-              subtitle: "ProjectHub & PortfolioX Collaboration",
-              image:
-                "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
-              badge: "Career & Community"
-            },
-            {
-              title: "Connected Campus Mobility",
-              subtitle: "UniRide Live Bus & CampusIQ Navigation",
-              image:
-                "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
-              badge: "Smart Campus"
-            }
-          ].map((card, idx) => (
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.1 }}
-            >
-              <Tilt3DCard>
-                <div className="group relative h-80 overflow-hidden rounded-3xl border border-white/10 bg-[#10182a]">
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#060a14] via-[#060a14]/45 to-transparent" />
-                  <span className="absolute left-5 top-5 rounded-full border border-cyan-400/30 bg-black/55 px-3 py-1 text-[10px] font-bold text-cyan-300 backdrop-blur-md">
-                    {card.badge}
-                  </span>
-                  <div className="absolute inset-x-0 bottom-0 p-6">
-                    <h3 className="text-lg font-bold text-white">{card.title}</h3>
-                    <p className="mt-1 text-xs text-slate-300">{card.subtitle}</p>
-                  </div>
-                </div>
-              </Tilt3DCard>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* =================================================================
           DEVELOPMENT ROADMAP (3 PHASES)
       ================================================================== */}
       <section id="roadmap-section" className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           label="IMPLEMENTATION ROADMAP"
-          title="তিনটি ধাপে বাস্তবায়ন পরিকল্পনা"
-          description="সম্পূর্ণ প্ল্যাটফর্মটি ধাপে ধাপে তৈরি করা হবে যাতে শুরু থেকেই কার্যকর MVP ব্যবহার করা যায়।"
+          title="তিনটি ধাপে ডেভেলপমেন্ট পরিকল্পনা"
+          description="ধাপে ধাপে প্রতিটি মডিউল ও AI ফিচার যুক্ত করে একটি সম্পূর্ণ ক্যাম্পাস ইকোসিস্টেম গড়ে তোলা হয়েছে।"
         />
 
         <div className="grid gap-6 lg:grid-cols-3">
@@ -1485,8 +1345,8 @@ export default function Home() {
       <section className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           label="ARCHITECTURE & STACK"
-          title="আধুনিক ও স্কেলেবল টেকনোলজি স্ট্যাক"
-          description="দ্রুতগতির পারফরম্যান্স, রিয়েল-টাইম ডেটা এবং AI ইন্টিগ্রেশনের জন্য নির্বাচিত প্রযুক্তিসমূহ।"
+          title="ব্যবহৃত আধুনিক টেকনোলজি স্ট্যাক"
+          description="দ্রুতগতির পারফরম্যান্স, রিয়েল-টাইম ডেটা এবং AI ইন্টিগ্রেশনের জন্য নির্বাচিত প্রযুক্তিসমূহ।"
         />
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -1522,7 +1382,7 @@ export default function Home() {
         <SectionTitle
           label="FREQUENTLY ASKED QUESTIONS"
           title="সাধারণ জিজ্ঞাসা ও উত্তর"
-          description="CampusVerse-এর পরিকল্পনা, ফিচার এবং ভবিষ্যৎ রোডম্যাপ সম্পর্কে প্রয়োজনীয় তথ্য।"
+          description="সফটওয়্যারটির ৪টি মডিউল, BUBT Exam AI এবং ব্যবহারবিধি সম্পর্কে প্রয়োজনীয় তথ্য।"
         />
 
         <div className="space-y-4">
@@ -1573,14 +1433,14 @@ export default function Home() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <div>
             <div className="text-lg font-black tracking-tight text-white">
-              Campus<span className="text-cyan-400">Verse</span>
+              Campus<span className="text-cyan-400">Verse</span> · BUBT Edition
             </div>
             <p className="mt-1 text-xs text-slate-400">
-              AI-Powered Unified Student Ecosystem & Smart Campus Platform
+              Smart Campus Life, AI Career, Academic Network & BUBT Exam AI Resource Hub
             </p>
           </div>
           <p className="text-xs text-slate-500">
-            © 2026 Team Byteslab · BUBT CSE 57 (Section 4). All rights reserved.
+            © 2026 BUBT Smart Student Ecosystem. All rights reserved.
           </p>
         </div>
       </footer>
